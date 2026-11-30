@@ -9,7 +9,7 @@
 | **Analisar vídeos do YouTube** (imagem + som) | Firecrawl `youtube/read` (vídeo + áudio) + `analisar_video.py` | ✅ Kallaway, 15 min, 1080p |
 | **Analisar reels e posts do Instagram** | ScrapeCreators `instagram/post` → MP4 + análise | ✅ Reel "Yax to toast" |
 | **Analisar vídeos do TikTok** | ScrapeCreators `tiktok/search-videos` / `tiktok/video` → MP4 | ✅ Download de vídeo completo (2:53, 720×1280, com som) |
-| **Publicar e agendar nas redes** | Metricool: IG @yax_afroberd, FB, TikTok, YouTube, Pinterest | ✅ Leitura · ✅ rascunho com imagem criado (30/11, id 447683465) · ⏳ falta uma publicação real |
+| **Publicar e agendar nas redes** | Metricool: IG @yax_afroberd, FB, TikTok, YouTube, Pinterest | ✅ Leitura · ✅ rascunho com imagem criado (30/11) · ⏳ falta uma publicação real · ⚠️ o conector **não consegue apagar** posts: apagar à mão na app Metricool |
 | **Pesquisa web, scraping, dados** | Firecrawl | ✅ |
 | **Design** | Canva, Figma | ✅ ligados |
 | **Apresentações / docs** | Gamma | ✅ ligado |
