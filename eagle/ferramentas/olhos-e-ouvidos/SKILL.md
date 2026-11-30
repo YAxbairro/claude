@@ -69,6 +69,17 @@ Guardar a análise final em `eagle/aprendizagens/<tema>/<nome-do-video>.md`. Se 
 
 Exemplo feito: `eagle/aprendizagens/conteudo-hooks/kallaway-4-erros-hooks.md`
 
+## Instagram (reels e posts): análise COMPLETA também na cloud ✅
+
+1. Firecrawl Alexandria:
+   - para um post: `scrapecreators` → `instagram/post` com `{"url": "<link do reel>"}`;
+   - para os últimos posts de uma conta: `instagram/user-posts` com `{"handle": "..."}`.
+   A resposta traz o `video_url` (o MP4 direto), a legenda, os likes, os comentários e as visualizações.
+2. Passar esse `video_url` ao script, que descarrega o MP4 e faz a análise toda (imagem + som):
+   `python eagle/ferramentas/olhos-e-ouvidos/analisar_video.py "<video_url>" --fps 2 --saida eagle/analises`
+3. ⚠️ **Crioulo:** o Whisper não conhece o crioulo cabo-verdiano. Transcreve-o como português "estragado". Pedir sempre ao Yax a letra ou o texto certo, e nunca citar a transcrição como se fosse exata.
+4. O link do MP4 expira ao fim de alguns dias. Usá-lo logo.
+
 ## Alternativa: Gemini
 
 Com créditos no Gemini, ele também "vê" vídeos do YouTube diretamente, sem descarregar (amostra 1 frame/s + áudio). Serve para uma segunda opinião rápida. O método acima é mais detalhado e não depende de créditos.
