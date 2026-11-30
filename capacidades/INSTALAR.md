@@ -39,10 +39,10 @@ Antes de recomendar, cada repositório foi clonado e lido:
 | 7 | **logo-design** ⭐ | `kaankiziltug/logo-design-skill` | Processo completo de logótipo: brief, conceitos, construção SVG geométrica, testes, apresentação e manual. Traz uma **biblioteca de 1400+ logos** classificados para pesquisa. É o mais útil para a ABI e para os clientes de branding. | ✅ Seguro. Os scripts são Python local e só convertem SVG em PNG (rsvg/inkscape/browser). Não fazem pedidos à internet. ~24 MB. |
 | 8 | **motion-3d-por-referencia** ⭐ | `Felpborges/motion-3d-por-referencia` | Motion graphics 3D em three.js a partir de uma referência, com um Atlas de 18 estilos. Em português. Resolve parte do "criar vídeo" que nos falta. | ✅ Seguro. O instalador só copia 2 pastas para `~/.claude/skills`. Os scripts são locais. Precisa de node, python3 (numpy, pillow, scipy) e ffmpeg. |
 | 9 | **emil** (Emil Kowalski) | `emilkowalski/skills` | Animação e polimento de interfaces (sites e apps): animate, gestures, improve-animations, revisão de design. | ✅ Seguro. Só ficheiros de texto, sem código nem hooks. |
-| 10 | **impeccable** (Paul Bakaus) | `pbakaus/impeccable` | 24 comandos de design para sites: `/impeccable polish`, `audit`, `critique`. Apanha o "ar de IA" antes de entregar. | ⚠️ Seguro, mas mais pesado. Traz **3 hooks** (início da sessão, depois de cada edição, fim) que correm um programa compilado, descarregado do GitHub do autor e verificado por checksum. Instalar só quando começarmos a fazer sites. |
-| 11 | **CGE Lite** (Shane Hummus, zip do Drive) | — | 6 skills de YouTube: ideias, guião, título + miniatura + intro, pós-upload, lançamento, monetização. | ✅ Seguro (só texto). ⚠️ Cada skill **acaba com publicidade** aos cursos do autor ("Save your seat here…"). Se as usarmos, apago esse parágrafo antes de instalar. |
-
-`three.js` (do documento "skills") não é uma skill: é a biblioteca 3D que a skill motion-3d usa.
+**Descartados** (não acrescentam valor ao que já temos):
+- **impeccable**: repete o frontend-design (#1) e o avoid-ai-writing (#4), e traz 3 hooks que correm um programa compilado;
+- **CGE Lite**: é só YouTube e cada skill acaba com publicidade; o marketing-skills (#2) e a análise do Kallaway já cobrem guiões e hooks;
+- **three.js**: não é uma skill, é a biblioteca que a motion-3d usa.
 
 ### Comandos (no Claude Code do PC, um de cada vez)
 
@@ -70,10 +70,6 @@ Antes de recomendar, cada repositório foi clonado e lido:
 
 /plugin marketplace add emilkowalski/skills
 /plugin install emil@emilkowalski
-
-# Só quando começarmos a fazer sites:
-/plugin marketplace add pbakaus/impeccable
-/plugin install impeccable@impeccable
 
 # Opcional, só quando os agentes do Eagle existirem:
 /plugin marketplace add GENERAL009/Agent-Office
