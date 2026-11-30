@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { normalizar, contar } from "@/utils/formatar";
 import { EstadoVazio } from "@/components/ui/EstadoVazio";
+import { escreverParametros, lerParametros } from "@/utils/endereco";
 
 export interface EntradaIndice {
   titulo: string;
@@ -19,7 +20,7 @@ export function PesquisaGlobal({ indice }: { indice: EntradaIndice[] }) {
   const [submetido, setSubmetido] = useState("");
 
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q") ?? "";
+    const q = lerParametros().get("q") ?? "";
     setTermo(q);
     setSubmetido(q);
   }, []);
@@ -42,8 +43,7 @@ export function PesquisaGlobal({ indice }: { indice: EntradaIndice[] }) {
         onSubmit={(e) => {
           e.preventDefault();
           setSubmetido(termo);
-          const qs = termo.trim() ? `?q=${encodeURIComponent(termo.trim())}` : "";
-          window.history.replaceState(null, "", `${window.location.pathname}${qs}`);
+          escreverParametros(termo.trim() ? `q=${encodeURIComponent(termo.trim())}` : "");
         }}
       >
         <label htmlFor="pesquisa-pagina" className="rotulo">

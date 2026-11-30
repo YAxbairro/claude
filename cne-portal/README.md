@@ -85,3 +85,13 @@ Verificações feitas no protótipo (Chromium, a 320 px e a 1280 px):
 - percursos completos automatizados: calendário de uma eleição, resultados por círculo com exportação CSV, pesquisa e abertura de um documento, menu móvel (incluindo fecho com a tecla Escape), consulta de locais de votação e estados sem resultados.
 
 Uma auditoria manual com leitores de ecrã (NVDA, VoiceOver, TalkBack) continua a ser necessária antes da publicação.
+
+## Versão em ficheiro único (pré-visualização)
+
+```bash
+npm run build && npm run ficheiro-unico
+```
+
+Gera `dist/cne-portal-prototipo.html`: o protótipo completo (páginas, filtros, exportação CSV e PDFs de teste) num só
+ficheiro HTML, com navegação por `#` (ex.: `#/resultados/?eleicao=legislativas-2026`). Usa as mesmas páginas e
+componentes; os adaptadores estão em `ficheiro-unico/`.

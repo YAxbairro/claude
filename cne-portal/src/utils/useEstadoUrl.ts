@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { escreverParametros, lerParametros } from "@/utils/endereco";
 
 /**
  * Mantém o estado dos filtros sincronizado com a barra de endereço
@@ -15,7 +16,7 @@ export function useEstadoUrl<T extends Record<string, string>>(padrao: T) {
   const [pronto, setPronto] = useState(false);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    const params = lerParametros();
     const lido = { ...padrao };
     for (const chave of Object.keys(padrao)) {
       const v = params.get(chave);
@@ -32,8 +33,7 @@ export function useEstadoUrl<T extends Record<string, string>>(padrao: T) {
         const novo = { ...anterior, ...alteracoes } as T;
         const params = new URLSearchParams();
         for (const [k, v] of Object.entries(novo)) if (v && v !== padrao[k]) params.set(k, v);
-        const qs = params.toString();
-        window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+        escreverParametros(params.toString());
         return novo;
       });
     },
