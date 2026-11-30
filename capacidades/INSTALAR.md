@@ -14,7 +14,8 @@
 | **Design** | Canva, Figma | ✅ ligados |
 | **Apresentações / docs** | Gamma | ✅ ligado |
 | **Sites** | Vercel (deploy), Supabase (base de dados), Jotform (formulários) | ✅ ligados |
-| **Vídeo e áudio** | HyperFrames (HeyGen), Higgsfield, Epidemic Sound (música), fal.run (modelos de imagem e vídeo) | ✅ ligados |
+| **Vídeo e áudio** | Epidemic Sound (música), fal.run (modelos de imagem e vídeo) | ✅ ligados · fal.run: imagem testada, **vídeo e voz ainda por testar** |
+| ⚠️ **HyperFrames e Higgsfield** | Conectores ligados, mas com limites | O HyperFrames **não cria vídeos a partir do Claude Code** (só no claude.ai; no PC precisa das skills locais `npx skills add heygen-com/hyperframes`). O conector Higgsfield **não gera** media: só vê o que já foi gerado e importa ficheiros. |
 | **Google** | Drive, Gmail, Calendar | ✅ ligados |
 
 ⚠️ O conteúdo de terceiros é descarregado só para estudo interno. Não se republica.
