@@ -1,0 +1,1379 @@
+[
+  {
+    "id": "ribeira-grande--povoacao",
+    "nome": "Povoação",
+    "concelhoId": "ribeira-grande",
+    "locais": [
+      {
+        "id": "ribeira-grande-povoacao-1",
+        "nome": "Escola Secundária de Povoação",
+        "morada": "Povoação (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "ribeira-grande--ponta-do-sol",
+    "nome": "Ponta do Sol",
+    "concelhoId": "ribeira-grande",
+    "locais": [
+      {
+        "id": "ribeira-grande-ponta-do-sol-1",
+        "nome": "Escola Secundária de Ponta do Sol",
+        "morada": "Ponta do Sol (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "ribeira-grande--coculi",
+    "nome": "Coculi",
+    "concelhoId": "ribeira-grande",
+    "locais": [
+      {
+        "id": "ribeira-grande-coculi-1",
+        "nome": "Centro Comunitário de Coculi",
+        "morada": "Coculi (morada demonstrativa)",
+        "mesas": [
+          "Mesa 008"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "ribeira-grande--cha-de-igreja",
+    "nome": "Chã de Igreja",
+    "concelhoId": "ribeira-grande",
+    "locais": [
+      {
+        "id": "ribeira-grande-cha-de-igreja-1",
+        "nome": "Escola Básica de Chã de Igreja (polo 1)",
+        "morada": "Chã de Igreja (morada demonstrativa)",
+        "mesas": [
+          "Mesa 009",
+          "Mesa 010",
+          "Mesa 011",
+          "Mesa 012"
+        ],
+        "acessivel": false
+      },
+      {
+        "id": "ribeira-grande-cha-de-igreja-2",
+        "nome": "Centro Comunitário de Chã de Igreja (polo 2)",
+        "morada": "Chã de Igreja (morada demonstrativa)",
+        "mesas": [
+          "Mesa 013"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "paul--pombas",
+    "nome": "Pombas",
+    "concelhoId": "paul",
+    "locais": [
+      {
+        "id": "paul-pombas-1",
+        "nome": "Polivalente de Pombas (polo 1)",
+        "morada": "Pombas (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "paul-pombas-2",
+        "nome": "Escola Secundária de Pombas (polo 2)",
+        "morada": "Pombas (morada demonstrativa)",
+        "mesas": [
+          "Mesa 003"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "paul--eito",
+    "nome": "Eito",
+    "concelhoId": "paul",
+    "locais": [
+      {
+        "id": "paul-eito-1",
+        "nome": "Centro Comunitário de Eito",
+        "morada": "Eito (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "paul--cabo-da-ribeira",
+    "nome": "Cabo da Ribeira",
+    "concelhoId": "paul",
+    "locais": [
+      {
+        "id": "paul-cabo-da-ribeira-1",
+        "nome": "Polivalente de Cabo da Ribeira (polo 1)",
+        "morada": "Cabo da Ribeira (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": null
+      },
+      {
+        "id": "paul-cabo-da-ribeira-2",
+        "nome": "Polivalente de Cabo da Ribeira (polo 2)",
+        "morada": "Cabo da Ribeira (morada demonstrativa)",
+        "mesas": [
+          "Mesa 006"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "porto-novo--porto-novo",
+    "nome": "Porto Novo",
+    "concelhoId": "porto-novo",
+    "locais": [
+      {
+        "id": "porto-novo-porto-novo-1",
+        "nome": "Polivalente de Porto Novo",
+        "morada": "Porto Novo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "porto-novo--ribeira-das-patas",
+    "nome": "Ribeira das Patas",
+    "concelhoId": "porto-novo",
+    "locais": [
+      {
+        "id": "porto-novo-ribeira-das-patas-1",
+        "nome": "Escola Secundária de Ribeira das Patas",
+        "morada": "Ribeira das Patas (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "porto-novo--lajedos",
+    "nome": "Lajedos",
+    "concelhoId": "porto-novo",
+    "locais": [
+      {
+        "id": "porto-novo-lajedos-1",
+        "nome": "Polivalente de Lajedos",
+        "morada": "Lajedos (morada demonstrativa)",
+        "mesas": [
+          "Mesa 003"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "porto-novo--tarrafal-de-monte-trigo",
+    "nome": "Tarrafal de Monte Trigo",
+    "concelhoId": "porto-novo",
+    "locais": [
+      {
+        "id": "porto-novo-tarrafal-de-monte-trigo-1",
+        "nome": "Escola Básica de Tarrafal de Monte Trigo",
+        "morada": "Tarrafal de Monte Trigo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "sao-vicente--mindelo",
+    "nome": "Mindelo",
+    "concelhoId": "sao-vicente",
+    "locais": [
+      {
+        "id": "sao-vicente-mindelo-1",
+        "nome": "Escola Secundária de Mindelo (polo 1)",
+        "morada": "Mindelo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "sao-vicente-mindelo-2",
+        "nome": "Centro Comunitário de Mindelo (polo 2)",
+        "morada": "Mindelo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "sao-vicente--sao-pedro",
+    "nome": "São Pedro",
+    "concelhoId": "sao-vicente",
+    "locais": [
+      {
+        "id": "sao-vicente-sao-pedro-1",
+        "nome": "Escola Secundária de São Pedro",
+        "morada": "São Pedro (morada demonstrativa)",
+        "mesas": [
+          "Mesa 008",
+          "Mesa 009",
+          "Mesa 010"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "sao-vicente--calhau",
+    "nome": "Calhau",
+    "concelhoId": "sao-vicente",
+    "locais": [
+      {
+        "id": "sao-vicente-calhau-1",
+        "nome": "Centro Comunitário de Calhau",
+        "morada": "Calhau (morada demonstrativa)",
+        "mesas": [
+          "Mesa 011"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "sao-vicente--salamansa",
+    "nome": "Salamansa",
+    "concelhoId": "sao-vicente",
+    "locais": [
+      {
+        "id": "sao-vicente-salamansa-1",
+        "nome": "Polivalente de Salamansa",
+        "morada": "Salamansa (morada demonstrativa)",
+        "mesas": [
+          "Mesa 012"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "ribeira-brava--ribeira-brava",
+    "nome": "Ribeira Brava",
+    "concelhoId": "ribeira-brava",
+    "locais": [
+      {
+        "id": "ribeira-brava-ribeira-brava-1",
+        "nome": "Escola Secundária de Ribeira Brava",
+        "morada": "Ribeira Brava (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "ribeira-brava--preguica",
+    "nome": "Preguiça",
+    "concelhoId": "ribeira-brava",
+    "locais": [
+      {
+        "id": "ribeira-brava-preguica-1",
+        "nome": "Polivalente de Preguiça",
+        "morada": "Preguiça (morada demonstrativa)",
+        "mesas": [
+          "Mesa 003"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "ribeira-brava--juncalinho",
+    "nome": "Juncalinho",
+    "concelhoId": "ribeira-brava",
+    "locais": [
+      {
+        "id": "ribeira-brava-juncalinho-1",
+        "nome": "Escola Básica de Juncalinho",
+        "morada": "Juncalinho (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "ribeira-brava--faja-de-baixo",
+    "nome": "Fajã de Baixo",
+    "concelhoId": "ribeira-brava",
+    "locais": [
+      {
+        "id": "ribeira-brava-faja-de-baixo-1",
+        "nome": "Polivalente de Fajã de Baixo (polo 1)",
+        "morada": "Fajã de Baixo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 008"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "ribeira-brava-faja-de-baixo-2",
+        "nome": "Escola Básica de Fajã de Baixo (polo 2)",
+        "morada": "Fajã de Baixo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 009",
+          "Mesa 010",
+          "Mesa 011",
+          "Mesa 012"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "tarrafal-sao-nicolau--tarrafal",
+    "nome": "Tarrafal",
+    "concelhoId": "tarrafal-sao-nicolau",
+    "locais": [
+      {
+        "id": "tarrafal-sao-nicolau-tarrafal-1",
+        "nome": "Escola Básica de Tarrafal",
+        "morada": "Tarrafal (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "tarrafal-sao-nicolau--praia-branca",
+    "nome": "Praia Branca",
+    "concelhoId": "tarrafal-sao-nicolau",
+    "locais": [
+      {
+        "id": "tarrafal-sao-nicolau-praia-branca-1",
+        "nome": "Centro Comunitário de Praia Branca (polo 1)",
+        "morada": "Praia Branca (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      },
+      {
+        "id": "tarrafal-sao-nicolau-praia-branca-2",
+        "nome": "Polivalente de Praia Branca (polo 2)",
+        "morada": "Praia Branca (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "tarrafal-sao-nicolau--ribeira-da-prata",
+    "nome": "Ribeira da Prata",
+    "concelhoId": "tarrafal-sao-nicolau",
+    "locais": [
+      {
+        "id": "tarrafal-sao-nicolau-ribeira-da-prata-1",
+        "nome": "Polivalente de Ribeira da Prata",
+        "morada": "Ribeira da Prata (morada demonstrativa)",
+        "mesas": [
+          "Mesa 008",
+          "Mesa 009",
+          "Mesa 010"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "sal--espargos",
+    "nome": "Espargos",
+    "concelhoId": "sal",
+    "locais": [
+      {
+        "id": "sal-espargos-1",
+        "nome": "Escola Secundária de Espargos (polo 1)",
+        "morada": "Espargos (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "sal-espargos-2",
+        "nome": "Polivalente de Espargos (polo 2)",
+        "morada": "Espargos (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "sal--santa-maria",
+    "nome": "Santa Maria",
+    "concelhoId": "sal",
+    "locais": [
+      {
+        "id": "sal-santa-maria-1",
+        "nome": "Centro Comunitário de Santa Maria (polo 1)",
+        "morada": "Santa Maria (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      },
+      {
+        "id": "sal-santa-maria-2",
+        "nome": "Escola Secundária de Santa Maria (polo 2)",
+        "morada": "Santa Maria (morada demonstrativa)",
+        "mesas": [
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "sal--palmeira",
+    "nome": "Palmeira",
+    "concelhoId": "sal",
+    "locais": [
+      {
+        "id": "sal-palmeira-1",
+        "nome": "Escola Secundária de Palmeira (polo 1)",
+        "morada": "Palmeira (morada demonstrativa)",
+        "mesas": [
+          "Mesa 008",
+          "Mesa 009"
+        ],
+        "acessivel": false
+      },
+      {
+        "id": "sal-palmeira-2",
+        "nome": "Centro Comunitário de Palmeira (polo 2)",
+        "morada": "Palmeira (morada demonstrativa)",
+        "mesas": [
+          "Mesa 010",
+          "Mesa 011",
+          "Mesa 012"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "sal--pedra-de-lume",
+    "nome": "Pedra de Lume",
+    "concelhoId": "sal",
+    "locais": [
+      {
+        "id": "sal-pedra-de-lume-1",
+        "nome": "Polivalente de Pedra de Lume",
+        "morada": "Pedra de Lume (morada demonstrativa)",
+        "mesas": [
+          "Mesa 013"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "boa-vista--sal-rei",
+    "nome": "Sal Rei",
+    "concelhoId": "boa-vista",
+    "locais": [
+      {
+        "id": "boa-vista-sal-rei-1",
+        "nome": "Escola Secundária de Sal Rei (polo 1)",
+        "morada": "Sal Rei (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": false
+      },
+      {
+        "id": "boa-vista-sal-rei-2",
+        "nome": "Escola Básica de Sal Rei (polo 2)",
+        "morada": "Sal Rei (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "boa-vista--rabil",
+    "nome": "Rabil",
+    "concelhoId": "boa-vista",
+    "locais": [
+      {
+        "id": "boa-vista-rabil-1",
+        "nome": "Centro Comunitário de Rabil",
+        "morada": "Rabil (morada demonstrativa)",
+        "mesas": [
+          "Mesa 003"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "boa-vista--fundo-das-figueiras",
+    "nome": "Fundo das Figueiras",
+    "concelhoId": "boa-vista",
+    "locais": [
+      {
+        "id": "boa-vista-fundo-das-figueiras-1",
+        "nome": "Polivalente de Fundo das Figueiras",
+        "morada": "Fundo das Figueiras (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "boa-vista--joao-galego",
+    "nome": "João Galego",
+    "concelhoId": "boa-vista",
+    "locais": [
+      {
+        "id": "boa-vista-joao-galego-1",
+        "nome": "Escola Básica de João Galego (polo 1)",
+        "morada": "João Galego (morada demonstrativa)",
+        "mesas": [
+          "Mesa 007",
+          "Mesa 008"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "boa-vista-joao-galego-2",
+        "nome": "Polivalente de João Galego (polo 2)",
+        "morada": "João Galego (morada demonstrativa)",
+        "mesas": [
+          "Mesa 009",
+          "Mesa 010"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "maio--porto-ingles",
+    "nome": "Porto Inglês",
+    "concelhoId": "maio",
+    "locais": [
+      {
+        "id": "maio-porto-ingles-1",
+        "nome": "Escola Básica de Porto Inglês (polo 1)",
+        "morada": "Porto Inglês (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001"
+        ],
+        "acessivel": false
+      },
+      {
+        "id": "maio-porto-ingles-2",
+        "nome": "Polivalente de Porto Inglês (polo 2)",
+        "morada": "Porto Inglês (morada demonstrativa)",
+        "mesas": [
+          "Mesa 002",
+          "Mesa 003",
+          "Mesa 004",
+          "Mesa 005"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "maio--calheta",
+    "nome": "Calheta",
+    "concelhoId": "maio",
+    "locais": [
+      {
+        "id": "maio-calheta-1",
+        "nome": "Escola Básica de Calheta",
+        "morada": "Calheta (morada demonstrativa)",
+        "mesas": [
+          "Mesa 006",
+          "Mesa 007",
+          "Mesa 008"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "maio--morro",
+    "nome": "Morro",
+    "concelhoId": "maio",
+    "locais": [
+      {
+        "id": "maio-morro-1",
+        "nome": "Centro Comunitário de Morro (polo 1)",
+        "morada": "Morro (morada demonstrativa)",
+        "mesas": [
+          "Mesa 009"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "maio-morro-2",
+        "nome": "Centro Comunitário de Morro (polo 2)",
+        "morada": "Morro (morada demonstrativa)",
+        "mesas": [
+          "Mesa 010",
+          "Mesa 011"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "maio--pedro-vaz",
+    "nome": "Pedro Vaz",
+    "concelhoId": "maio",
+    "locais": [
+      {
+        "id": "maio-pedro-vaz-1",
+        "nome": "Centro Comunitário de Pedro Vaz",
+        "morada": "Pedro Vaz (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "tarrafal--tarrafal",
+    "nome": "Tarrafal",
+    "concelhoId": "tarrafal",
+    "locais": [
+      {
+        "id": "tarrafal-tarrafal-1",
+        "nome": "Polivalente de Tarrafal",
+        "morada": "Tarrafal (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "tarrafal--chao-bom",
+    "nome": "Chão Bom",
+    "concelhoId": "tarrafal",
+    "locais": [
+      {
+        "id": "tarrafal-chao-bom-1",
+        "nome": "Escola Secundária de Chão Bom (polo 1)",
+        "morada": "Chão Bom (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "tarrafal-chao-bom-2",
+        "nome": "Escola Básica de Chão Bom (polo 2)",
+        "morada": "Chão Bom (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "santa-catarina--assomada",
+    "nome": "Assomada",
+    "concelhoId": "santa-catarina",
+    "locais": [
+      {
+        "id": "santa-catarina-assomada-1",
+        "nome": "Polivalente de Assomada (polo 1)",
+        "morada": "Assomada (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001"
+        ],
+        "acessivel": false
+      },
+      {
+        "id": "santa-catarina-assomada-2",
+        "nome": "Polivalente de Assomada (polo 2)",
+        "morada": "Assomada (morada demonstrativa)",
+        "mesas": [
+          "Mesa 002",
+          "Mesa 003",
+          "Mesa 004"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "santa-catarina--ribeira-da-barca",
+    "nome": "Ribeira da Barca",
+    "concelhoId": "santa-catarina",
+    "locais": [
+      {
+        "id": "santa-catarina-ribeira-da-barca-1",
+        "nome": "Centro Comunitário de Ribeira da Barca",
+        "morada": "Ribeira da Barca (morada demonstrativa)",
+        "mesas": [
+          "Mesa 005",
+          "Mesa 006"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "santa-catarina--achada-falcao",
+    "nome": "Achada Falcão",
+    "concelhoId": "santa-catarina",
+    "locais": [
+      {
+        "id": "santa-catarina-achada-falcao-1",
+        "nome": "Escola Secundária de Achada Falcão",
+        "morada": "Achada Falcão (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "santa-catarina--boa-entrada",
+    "nome": "Boa Entrada",
+    "concelhoId": "santa-catarina",
+    "locais": [
+      {
+        "id": "santa-catarina-boa-entrada-1",
+        "nome": "Polivalente de Boa Entrada",
+        "morada": "Boa Entrada (morada demonstrativa)",
+        "mesas": [
+          "Mesa 007",
+          "Mesa 008",
+          "Mesa 009",
+          "Mesa 010"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "sao-salvador-do-mundo--picos",
+    "nome": "Picos",
+    "concelhoId": "sao-salvador-do-mundo",
+    "locais": [
+      {
+        "id": "sao-salvador-do-mundo-picos-1",
+        "nome": "Centro Comunitário de Picos",
+        "morada": "Picos (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003",
+          "Mesa 004"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "sao-salvador-do-mundo--achada-igreja",
+    "nome": "Achada Igreja",
+    "concelhoId": "sao-salvador-do-mundo",
+    "locais": [
+      {
+        "id": "sao-salvador-do-mundo-achada-igreja-1",
+        "nome": "Polivalente de Achada Igreja",
+        "morada": "Achada Igreja (morada demonstrativa)",
+        "mesas": [
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "sao-lourenco-dos-orgaos--joao-teves",
+    "nome": "João Teves",
+    "concelhoId": "sao-lourenco-dos-orgaos",
+    "locais": [
+      {
+        "id": "sao-lourenco-dos-orgaos-joao-teves-1",
+        "nome": "Escola Básica de João Teves",
+        "morada": "João Teves (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "sao-lourenco-dos-orgaos--levada",
+    "nome": "Levada",
+    "concelhoId": "sao-lourenco-dos-orgaos",
+    "locais": [
+      {
+        "id": "sao-lourenco-dos-orgaos-levada-1",
+        "nome": "Polivalente de Levada",
+        "morada": "Levada (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "santa-cruz--pedra-badejo",
+    "nome": "Pedra Badejo",
+    "concelhoId": "santa-cruz",
+    "locais": [
+      {
+        "id": "santa-cruz-pedra-badejo-1",
+        "nome": "Centro Comunitário de Pedra Badejo",
+        "morada": "Pedra Badejo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "santa-cruz--achada-fazenda",
+    "nome": "Achada Fazenda",
+    "concelhoId": "santa-cruz",
+    "locais": [
+      {
+        "id": "santa-cruz-achada-fazenda-1",
+        "nome": "Centro Comunitário de Achada Fazenda",
+        "morada": "Achada Fazenda (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "sao-miguel--calheta-de-sao-miguel",
+    "nome": "Calheta de São Miguel",
+    "concelhoId": "sao-miguel",
+    "locais": [
+      {
+        "id": "sao-miguel-calheta-de-sao-miguel-1",
+        "nome": "Escola Básica de Calheta de São Miguel",
+        "morada": "Calheta de São Miguel (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "sao-miguel--veneza",
+    "nome": "Veneza",
+    "concelhoId": "sao-miguel",
+    "locais": [
+      {
+        "id": "sao-miguel-veneza-1",
+        "nome": "Polivalente de Veneza (polo 1)",
+        "morada": "Veneza (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006"
+        ],
+        "acessivel": null
+      },
+      {
+        "id": "sao-miguel-veneza-2",
+        "nome": "Centro Comunitário de Veneza (polo 2)",
+        "morada": "Veneza (morada demonstrativa)",
+        "mesas": [
+          "Mesa 007",
+          "Mesa 008"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "praia--plateau",
+    "nome": "Plateau",
+    "concelhoId": "praia",
+    "locais": [
+      {
+        "id": "praia-plateau-1",
+        "nome": "Escola Básica de Plateau (polo 1)",
+        "morada": "Plateau (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      },
+      {
+        "id": "praia-plateau-2",
+        "nome": "Escola Secundária de Plateau (polo 2)",
+        "morada": "Plateau (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "praia--achada-santo-antonio",
+    "nome": "Achada Santo António",
+    "concelhoId": "praia",
+    "locais": [
+      {
+        "id": "praia-achada-santo-antonio-1",
+        "nome": "Centro Comunitário de Achada Santo António",
+        "morada": "Achada Santo António (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003",
+          "Mesa 004"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "praia--palmarejo",
+    "nome": "Palmarejo",
+    "concelhoId": "praia",
+    "locais": [
+      {
+        "id": "praia-palmarejo-1",
+        "nome": "Polivalente de Palmarejo",
+        "morada": "Palmarejo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 005",
+          "Mesa 006",
+          "Mesa 007",
+          "Mesa 008"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "praia--fazenda",
+    "nome": "Fazenda",
+    "concelhoId": "praia",
+    "locais": [
+      {
+        "id": "praia-fazenda-1",
+        "nome": "Centro Comunitário de Fazenda (polo 1)",
+        "morada": "Fazenda (morada demonstrativa)",
+        "mesas": [
+          "Mesa 009",
+          "Mesa 010",
+          "Mesa 011"
+        ],
+        "acessivel": null
+      },
+      {
+        "id": "praia-fazenda-2",
+        "nome": "Escola Secundária de Fazenda (polo 2)",
+        "morada": "Fazenda (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "praia--varzea",
+    "nome": "Várzea",
+    "concelhoId": "praia",
+    "locais": [
+      {
+        "id": "praia-varzea-1",
+        "nome": "Escola Básica de Várzea",
+        "morada": "Várzea (morada demonstrativa)",
+        "mesas": [
+          "Mesa 012",
+          "Mesa 013"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "ribeira-grande-de-santiago--cidade-velha",
+    "nome": "Cidade Velha",
+    "concelhoId": "ribeira-grande-de-santiago",
+    "locais": [
+      {
+        "id": "ribeira-grande-de-santiago-cidade-velha-1",
+        "nome": "Escola Básica de Cidade Velha",
+        "morada": "Cidade Velha (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "ribeira-grande-de-santiago--salineiro",
+    "nome": "Salineiro",
+    "concelhoId": "ribeira-grande-de-santiago",
+    "locais": [
+      {
+        "id": "ribeira-grande-de-santiago-salineiro-1",
+        "nome": "Escola Secundária de Salineiro",
+        "morada": "Salineiro (morada demonstrativa)",
+        "mesas": [
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "ribeira-grande-de-santiago--calabaceira",
+    "nome": "Calabaceira",
+    "concelhoId": "ribeira-grande-de-santiago",
+    "locais": [
+      {
+        "id": "ribeira-grande-de-santiago-calabaceira-1",
+        "nome": "Polivalente de Calabaceira (polo 1)",
+        "morada": "Calabaceira (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "ribeira-grande-de-santiago-calabaceira-2",
+        "nome": "Centro Comunitário de Calabaceira (polo 2)",
+        "morada": "Calabaceira (morada demonstrativa)",
+        "mesas": [
+          "Mesa 006",
+          "Mesa 007",
+          "Mesa 008",
+          "Mesa 009"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "sao-domingos--varzea-da-igreja",
+    "nome": "Várzea da Igreja",
+    "concelhoId": "sao-domingos",
+    "locais": [
+      {
+        "id": "sao-domingos-varzea-da-igreja-1",
+        "nome": "Escola Básica de Várzea da Igreja",
+        "morada": "Várzea da Igreja (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "sao-domingos--rui-vaz",
+    "nome": "Rui Vaz",
+    "concelhoId": "sao-domingos",
+    "locais": [
+      {
+        "id": "sao-domingos-rui-vaz-1",
+        "nome": "Centro Comunitário de Rui Vaz",
+        "morada": "Rui Vaz (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "sao-domingos--praia-baixo",
+    "nome": "Praia Baixo",
+    "concelhoId": "sao-domingos",
+    "locais": [
+      {
+        "id": "sao-domingos-praia-baixo-1",
+        "nome": "Escola Básica de Praia Baixo",
+        "morada": "Praia Baixo (morada demonstrativa)",
+        "mesas": [
+          "Mesa 003"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "sao-filipe--sao-filipe",
+    "nome": "São Filipe",
+    "concelhoId": "sao-filipe",
+    "locais": [
+      {
+        "id": "sao-filipe-sao-filipe-1",
+        "nome": "Polivalente de São Filipe (polo 1)",
+        "morada": "São Filipe (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "sao-filipe-sao-filipe-2",
+        "nome": "Centro Comunitário de São Filipe (polo 2)",
+        "morada": "São Filipe (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "sao-filipe--patim",
+    "nome": "Patim",
+    "concelhoId": "sao-filipe",
+    "locais": [
+      {
+        "id": "sao-filipe-patim-1",
+        "nome": "Escola Básica de Patim",
+        "morada": "Patim (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "mosteiros--mosteiros",
+    "nome": "Mosteiros",
+    "concelhoId": "mosteiros",
+    "locais": [
+      {
+        "id": "mosteiros-mosteiros-1",
+        "nome": "Escola Secundária de Mosteiros (polo 1)",
+        "morada": "Mosteiros (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003",
+          "Mesa 004"
+        ],
+        "acessivel": null
+      },
+      {
+        "id": "mosteiros-mosteiros-2",
+        "nome": "Escola Secundária de Mosteiros (polo 2)",
+        "morada": "Mosteiros (morada demonstrativa)",
+        "mesas": [
+          "Mesa 005",
+          "Mesa 006"
+        ],
+        "acessivel": null
+      }
+    ]
+  },
+  {
+    "id": "mosteiros--relva",
+    "nome": "Relva",
+    "concelhoId": "mosteiros",
+    "locais": [
+      {
+        "id": "mosteiros-relva-1",
+        "nome": "Escola Básica de Relva",
+        "morada": "Relva (morada demonstrativa)",
+        "mesas": [
+          "Mesa 007",
+          "Mesa 008",
+          "Mesa 009",
+          "Mesa 010"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "santa-catarina-do-fogo--cova-figueira",
+    "nome": "Cova Figueira",
+    "concelhoId": "santa-catarina-do-fogo",
+    "locais": [
+      {
+        "id": "santa-catarina-do-fogo-cova-figueira-1",
+        "nome": "Escola Básica de Cova Figueira (polo 1)",
+        "morada": "Cova Figueira (morada demonstrativa)",
+        "mesas": [],
+        "acessivel": null
+      },
+      {
+        "id": "santa-catarina-do-fogo-cova-figueira-2",
+        "nome": "Polivalente de Cova Figueira (polo 2)",
+        "morada": "Cova Figueira (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002",
+          "Mesa 003"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "santa-catarina-do-fogo--cha-das-caldeiras",
+    "nome": "Chã das Caldeiras",
+    "concelhoId": "santa-catarina-do-fogo",
+    "locais": [
+      {
+        "id": "santa-catarina-do-fogo-cha-das-caldeiras-1",
+        "nome": "Centro Comunitário de Chã das Caldeiras",
+        "morada": "Chã das Caldeiras (morada demonstrativa)",
+        "mesas": [
+          "Mesa 004",
+          "Mesa 005",
+          "Mesa 006"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "brava--nova-sintra",
+    "nome": "Nova Sintra",
+    "concelhoId": "brava",
+    "locais": [
+      {
+        "id": "brava-nova-sintra-1",
+        "nome": "Polivalente de Nova Sintra (polo 1)",
+        "morada": "Nova Sintra (morada demonstrativa)",
+        "mesas": [
+          "Mesa 001",
+          "Mesa 002"
+        ],
+        "acessivel": true
+      },
+      {
+        "id": "brava-nova-sintra-2",
+        "nome": "Centro Comunitário de Nova Sintra (polo 2)",
+        "morada": "Nova Sintra (morada demonstrativa)",
+        "mesas": [
+          "Mesa 003",
+          "Mesa 004",
+          "Mesa 005"
+        ],
+        "acessivel": false
+      }
+    ]
+  },
+  {
+    "id": "brava--furna",
+    "nome": "Furna",
+    "concelhoId": "brava",
+    "locais": [
+      {
+        "id": "brava-furna-1",
+        "nome": "Escola Básica de Furna",
+        "morada": "Furna (morada demonstrativa)",
+        "mesas": [
+          "Mesa 006",
+          "Mesa 007"
+        ],
+        "acessivel": true
+      }
+    ]
+  },
+  {
+    "id": "brava--faja-d-agua",
+    "nome": "Fajã d'Água",
+    "concelhoId": "brava",
+    "locais": [
+      {
+        "id": "brava-faja-d-agua-1",
+        "nome": "Escola Básica de Fajã d'Água",
+        "morada": "Fajã d'Água (morada demonstrativa)",
+        "mesas": [
+          "Mesa 008"
+        ],
+        "acessivel": null
+      }
+    ]
+  }
+]

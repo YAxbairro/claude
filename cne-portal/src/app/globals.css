@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Identidade visual do protótipo — tokens.
+ * Azul institucional como cor principal; cinzentos suaves; cores de estado
+ * sempre acompanhadas de texto. Contrastes verificados para WCAG 2.2 AA.
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --color-cne-50: #eef4fb;
+  --color-cne-100: #dbe7f5;
+  --color-cne-200: #b5cdea;
+  --color-cne-500: #2a6bb0;
+  --color-cne-600: #1659a0;
+  --color-cne-700: #0b4a8b; /* cor principal — 8,6:1 sobre branco */
+  --color-cne-800: #083a6e;
+  --color-cne-900: #062b52;
+
+  --color-texto: #1c2430;
+  --color-suave: #4a5565; /* texto secundário — 7,4:1 sobre branco */
+  --color-linha: #d6dce4;
+  --color-fundo: #f4f6f9;
+
+  --color-aviso-fundo: #fff6dc;
+  --color-aviso-borda: #c98a00;
+  --color-aviso-texto: #5b3d00;
+
+  --color-ok-fundo: #e6f4ea;
+  --color-ok-borda: #2e7d4f;
+  --color-ok-texto: #17492c;
+
+  --color-info-fundo: #e8f0fa;
+  --color-info-borda: #1659a0;
+  --color-info-texto: #0b3766;
+
+  --color-neutro-fundo: #eef0f3;
+  --color-neutro-borda: #6b7685;
+  --color-neutro-texto: #2f3946;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    line-height: 1.25;
+    color: var(--color-cne-900);
+    text-wrap: balance;
+  }
+  a {
+    color: var(--color-cne-700);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  a:hover {
+    color: var(--color-cne-900);
+  }
+
+  /* Foco visível e consistente em todo o portal. */
+  :focus-visible {
+    outline: 3px solid var(--color-cne-700);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .fundo-escuro :focus-visible {
+    outline-color: #ffd84d;
+  }
+
+  /* Alvos de toque confortáveis. */
+  input, select, button, textarea {
+    font: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .campo {
+    @apply block w-full min-h-11 rounded-md border border-neutro-borda bg-white px-3 py-2 text-base text-texto;
+  }
+  .campo:focus-visible {
+    outline-offset: 1px;
+  }
+  .rotulo {
+    @apply mb-1 block text-sm font-semibold text-texto;
+  }
+  .botao {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-base font-semibold no-underline transition-colors;
+  }
+  .botao-primario {
+    @apply bg-cne-700 text-white hover:bg-cne-800 hover:text-white;
+  }
+  .botao-secundario {
+    @apply border border-cne-700 bg-white text-cne-700 hover:bg-cne-50;
+  }
+  .prosa p + p {
+    @apply mt-4;
+  }
+}

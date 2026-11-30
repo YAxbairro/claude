@@ -1,0 +1,1162 @@
+[
+  {
+    "eleicaoId": "presidenciais-2026",
+    "estado": "provisorio",
+    "atualizadoEm": "2026-11-23T08:30",
+    "documentoOficialId": null,
+    "baseCalculo": "votos-validos",
+    "unidade": "circulo",
+    "circulos": [
+      {
+        "circuloId": "santo-antao",
+        "inscritos": 34736,
+        "votantes": 16888,
+        "brancos": 227,
+        "nulos": 320,
+        "votos": {
+          "alfa": 6814,
+          "beta": 6282,
+          "gama": 3245
+        },
+        "mesasApuradas": 78,
+        "mesasTotal": 81
+      },
+      {
+        "circuloId": "sao-vicente",
+        "inscritos": 64584,
+        "votantes": 30464,
+        "brancos": 474,
+        "nulos": 511,
+        "votos": {
+          "alfa": 13605,
+          "beta": 11846,
+          "gama": 4028
+        },
+        "mesasApuradas": 150,
+        "mesasTotal": 150
+      },
+      {
+        "circuloId": "sao-nicolau",
+        "inscritos": 11024,
+        "votantes": 4901,
+        "brancos": 87,
+        "nulos": 64,
+        "votos": {
+          "alfa": 1994,
+          "beta": 1878,
+          "gama": 878
+        },
+        "mesasApuradas": 26,
+        "mesasTotal": 26
+      },
+      {
+        "circuloId": "sal",
+        "inscritos": 29432,
+        "votantes": 14030,
+        "brancos": 136,
+        "nulos": 230,
+        "votos": {
+          "alfa": 6854,
+          "beta": 4139,
+          "gama": 2671
+        },
+        "mesasApuradas": 68,
+        "mesasTotal": 68
+      },
+      {
+        "circuloId": "boa-vista",
+        "inscritos": 13208,
+        "votantes": 7021,
+        "brancos": 135,
+        "nulos": 87,
+        "votos": {
+          "alfa": 3625,
+          "beta": 2126,
+          "gama": 1048
+        },
+        "mesasApuradas": 28,
+        "mesasTotal": 31
+      },
+      {
+        "circuloId": "maio",
+        "inscritos": 7176,
+        "votantes": 3711,
+        "brancos": 40,
+        "nulos": 90,
+        "votos": {
+          "alfa": 1345,
+          "beta": 1426,
+          "gama": 810
+        },
+        "mesasApuradas": 17,
+        "mesasTotal": 17
+      },
+      {
+        "circuloId": "santiago-norte",
+        "inscritos": 85800,
+        "votantes": 43616,
+        "brancos": 606,
+        "nulos": 905,
+        "votos": {
+          "alfa": 19919,
+          "beta": 16406,
+          "gama": 5780
+        },
+        "mesasApuradas": 200,
+        "mesasTotal": 200
+      },
+      {
+        "circuloId": "santiago-sul",
+        "inscritos": 134056,
+        "votantes": 72270,
+        "brancos": 988,
+        "nulos": 1680,
+        "votos": {
+          "alfa": 32276,
+          "beta": 25073,
+          "gama": 12253
+        },
+        "mesasApuradas": 312,
+        "mesasTotal": 312
+      },
+      {
+        "circuloId": "fogo",
+        "inscritos": 28288,
+        "votantes": 12134,
+        "brancos": 225,
+        "nulos": 266,
+        "votos": {
+          "alfa": 4570,
+          "beta": 4507,
+          "gama": 2566
+        },
+        "mesasApuradas": 66,
+        "mesasTotal": 66
+      },
+      {
+        "circuloId": "brava",
+        "inscritos": 5512,
+        "votantes": 2872,
+        "brancos": 51,
+        "nulos": 64,
+        "votos": {
+          "alfa": 1395,
+          "beta": 850,
+          "gama": 512
+        },
+        "mesasApuradas": 13,
+        "mesasTotal": 13
+      },
+      {
+        "circuloId": "africa",
+        "inscritos": 25064,
+        "votantes": 6928,
+        "brancos": 127,
+        "nulos": 124,
+        "votos": {
+          "alfa": 2957,
+          "beta": 2897,
+          "gama": 823
+        },
+        "mesasApuradas": 44,
+        "mesasTotal": 48
+      },
+      {
+        "circuloId": "americas",
+        "inscritos": 19032,
+        "votantes": 5786,
+        "brancos": 83,
+        "nulos": 102,
+        "votos": {
+          "alfa": 2694,
+          "beta": 1778,
+          "gama": 1129
+        },
+        "mesasApuradas": 27,
+        "mesasTotal": 37
+      },
+      {
+        "circuloId": "europa",
+        "inscritos": 54496,
+        "votantes": 15011,
+        "brancos": 260,
+        "nulos": 329,
+        "votos": {
+          "alfa": 4637,
+          "beta": 6620,
+          "gama": 3165
+        },
+        "mesasApuradas": 92,
+        "mesasTotal": 105
+      }
+    ]
+  },
+  {
+    "eleicaoId": "legislativas-2026",
+    "estado": "oficial",
+    "atualizadoEm": "2026-05-05T17:00",
+    "documentoOficialId": "doc-mapa-leg-2026",
+    "baseCalculo": "votos-validos",
+    "unidade": "circulo",
+    "circulos": [
+      {
+        "circuloId": "santo-antao",
+        "inscritos": 34402,
+        "votantes": 20958,
+        "brancos": 373,
+        "nulos": 416,
+        "votos": {
+          "pea": 7006,
+          "meb": 8409,
+          "ueg": 2478,
+          "aed": 2276
+        },
+        "mesasApuradas": 80,
+        "mesasTotal": 80
+      },
+      {
+        "circuloId": "sao-vicente",
+        "inscritos": 63963,
+        "votantes": 42785,
+        "brancos": 698,
+        "nulos": 574,
+        "votos": {
+          "pea": 19113,
+          "meb": 14736,
+          "ueg": 4766,
+          "aed": 2898
+        },
+        "mesasApuradas": 149,
+        "mesasTotal": 149
+      },
+      {
+        "circuloId": "sao-nicolau",
+        "inscritos": 10918,
+        "votantes": 6410,
+        "brancos": 107,
+        "nulos": 133,
+        "votos": {
+          "pea": 2150,
+          "meb": 2837,
+          "ueg": 634,
+          "aed": 549
+        },
+        "mesasApuradas": 25,
+        "mesasTotal": 25
+      },
+      {
+        "circuloId": "sal",
+        "inscritos": 29149,
+        "votantes": 19267,
+        "brancos": 228,
+        "nulos": 486,
+        "votos": {
+          "pea": 6352,
+          "meb": 8223,
+          "ueg": 2407,
+          "aed": 1571
+        },
+        "mesasApuradas": 68,
+        "mesasTotal": 68
+      },
+      {
+        "circuloId": "boa-vista",
+        "inscritos": 13081,
+        "votantes": 7401,
+        "brancos": 131,
+        "nulos": 104,
+        "votos": {
+          "pea": 2659,
+          "meb": 3109,
+          "ueg": 743,
+          "aed": 655
+        },
+        "mesasApuradas": 30,
+        "mesasTotal": 30
+      },
+      {
+        "circuloId": "maio",
+        "inscritos": 7107,
+        "votantes": 4120,
+        "brancos": 81,
+        "nulos": 82,
+        "votos": {
+          "pea": 1776,
+          "meb": 1447,
+          "ueg": 499,
+          "aed": 235
+        },
+        "mesasApuradas": 17,
+        "mesasTotal": 17
+      },
+      {
+        "circuloId": "santiago-norte",
+        "inscritos": 84975,
+        "votantes": 54691,
+        "brancos": 1080,
+        "nulos": 1041,
+        "votos": {
+          "pea": 20966,
+          "meb": 22266,
+          "ueg": 5445,
+          "aed": 3893
+        },
+        "mesasApuradas": 198,
+        "mesasTotal": 198
+      },
+      {
+        "circuloId": "santiago-sul",
+        "inscritos": 132767,
+        "votantes": 89433,
+        "brancos": 1105,
+        "nulos": 1889,
+        "votos": {
+          "pea": 35333,
+          "meb": 33107,
+          "ueg": 9813,
+          "aed": 8186
+        },
+        "mesasApuradas": 309,
+        "mesasTotal": 309
+      },
+      {
+        "circuloId": "fogo",
+        "inscritos": 28016,
+        "votantes": 16013,
+        "brancos": 294,
+        "nulos": 260,
+        "votos": {
+          "pea": 7156,
+          "meb": 5699,
+          "ueg": 1759,
+          "aed": 845
+        },
+        "mesasApuradas": 65,
+        "mesasTotal": 65
+      },
+      {
+        "circuloId": "brava",
+        "inscritos": 5459,
+        "votantes": 3514,
+        "brancos": 57,
+        "nulos": 61,
+        "votos": {
+          "pea": 1741,
+          "meb": 1032,
+          "ueg": 429,
+          "aed": 194
+        },
+        "mesasApuradas": 13,
+        "mesasTotal": 13
+      },
+      {
+        "circuloId": "africa",
+        "inscritos": 24823,
+        "votantes": 7207,
+        "brancos": 71,
+        "nulos": 114,
+        "votos": {
+          "pea": 2799,
+          "meb": 2741,
+          "ueg": 749,
+          "aed": 733
+        },
+        "mesasApuradas": 48,
+        "mesasTotal": 48
+      },
+      {
+        "circuloId": "americas",
+        "inscritos": 18849,
+        "votantes": 5551,
+        "brancos": 82,
+        "nulos": 107,
+        "votos": {
+          "pea": 2074,
+          "meb": 2066,
+          "ueg": 809,
+          "aed": 413
+        },
+        "mesasApuradas": 36,
+        "mesasTotal": 36
+      },
+      {
+        "circuloId": "europa",
+        "inscritos": 53972,
+        "votantes": 10457,
+        "brancos": 164,
+        "nulos": 262,
+        "votos": {
+          "pea": 3935,
+          "meb": 3953,
+          "ueg": 1242,
+          "aed": 901
+        },
+        "mesasApuradas": 104,
+        "mesasTotal": 104
+      }
+    ]
+  },
+  {
+    "eleicaoId": "autarquicas-2024",
+    "estado": "oficial",
+    "atualizadoEm": "2024-12-17T16:00",
+    "documentoOficialId": "doc-mapa-aut-2024",
+    "baseCalculo": "votos-validos",
+    "unidade": "concelho",
+    "circulos": [
+      {
+        "circuloId": "ribeira-grande",
+        "inscritos": 14200,
+        "votantes": 9302,
+        "brancos": 82,
+        "nulos": 225,
+        "votos": {
+          "pea": 3695,
+          "meb": 3730,
+          "ueg": 673,
+          "gce": 897
+        },
+        "mesasApuradas": 33,
+        "mesasTotal": 33
+      },
+      {
+        "circuloId": "paul",
+        "inscritos": 5600,
+        "votantes": 2848,
+        "brancos": 39,
+        "nulos": 42,
+        "votos": {
+          "pea": 1152,
+          "meb": 1047,
+          "ueg": 232,
+          "gce": 336
+        },
+        "mesasApuradas": 13,
+        "mesasTotal": 13
+      },
+      {
+        "circuloId": "porto-novo",
+        "inscritos": 13600,
+        "votantes": 8942,
+        "brancos": 128,
+        "nulos": 145,
+        "votos": {
+          "pea": 3652,
+          "meb": 2839,
+          "ueg": 1191,
+          "gce": 987
+        },
+        "mesasApuradas": 32,
+        "mesasTotal": 32
+      },
+      {
+        "circuloId": "sao-vicente",
+        "inscritos": 62100,
+        "votantes": 37923,
+        "brancos": 501,
+        "nulos": 810,
+        "votos": {
+          "pea": 18804,
+          "meb": 11292,
+          "ueg": 3120,
+          "gce": 3396
+        },
+        "mesasApuradas": 144,
+        "mesasTotal": 144
+      },
+      {
+        "circuloId": "ribeira-brava",
+        "inscritos": 6300,
+        "votantes": 3436,
+        "brancos": 46,
+        "nulos": 59,
+        "votos": {
+          "pea": 1170,
+          "meb": 1320,
+          "ueg": 304,
+          "gce": 537
+        },
+        "mesasApuradas": 15,
+        "mesasTotal": 15
+      },
+      {
+        "circuloId": "tarrafal-sao-nicolau",
+        "inscritos": 4300,
+        "votantes": 2287,
+        "brancos": 21,
+        "nulos": 45,
+        "votos": {
+          "pea": 835,
+          "meb": 841,
+          "ueg": 268,
+          "gce": 277
+        },
+        "mesasApuradas": 10,
+        "mesasTotal": 10
+      },
+      {
+        "circuloId": "sal",
+        "inscritos": 28300,
+        "votantes": 18354,
+        "brancos": 304,
+        "nulos": 302,
+        "votos": {
+          "pea": 6899,
+          "meb": 5977,
+          "ueg": 1687,
+          "gce": 3185
+        },
+        "mesasApuradas": 66,
+        "mesasTotal": 66
+      },
+      {
+        "circuloId": "boa-vista",
+        "inscritos": 12700,
+        "votantes": 7103,
+        "brancos": 74,
+        "nulos": 150,
+        "votos": {
+          "pea": 2399,
+          "meb": 2906,
+          "ueg": 786,
+          "gce": 788
+        },
+        "mesasApuradas": 30,
+        "mesasTotal": 30
+      },
+      {
+        "circuloId": "maio",
+        "inscritos": 6900,
+        "votantes": 3994,
+        "brancos": 44,
+        "nulos": 51,
+        "votos": {
+          "pea": 1378,
+          "meb": 1785,
+          "ueg": 364,
+          "gce": 372
+        },
+        "mesasApuradas": 16,
+        "mesasTotal": 16
+      },
+      {
+        "circuloId": "tarrafal",
+        "inscritos": 13100,
+        "votantes": 6826,
+        "brancos": 101,
+        "nulos": 91,
+        "votos": {
+          "pea": 2468,
+          "meb": 2696,
+          "ueg": 675,
+          "gce": 795
+        },
+        "mesasApuradas": 30,
+        "mesasTotal": 30
+      },
+      {
+        "circuloId": "santa-catarina",
+        "inscritos": 31200,
+        "votantes": 20351,
+        "brancos": 355,
+        "nulos": 354,
+        "votos": {
+          "pea": 8452,
+          "meb": 6751,
+          "ueg": 1733,
+          "gce": 2706
+        },
+        "mesasApuradas": 73,
+        "mesasTotal": 73
+      },
+      {
+        "circuloId": "sao-salvador-do-mundo",
+        "inscritos": 6600,
+        "votantes": 3549,
+        "brancos": 41,
+        "nulos": 59,
+        "votos": {
+          "pea": 1470,
+          "meb": 1321,
+          "ueg": 342,
+          "gce": 316
+        },
+        "mesasApuradas": 15,
+        "mesasTotal": 15
+      },
+      {
+        "circuloId": "sao-lourenco-dos-orgaos",
+        "inscritos": 5400,
+        "votantes": 3520,
+        "brancos": 34,
+        "nulos": 70,
+        "votos": {
+          "pea": 1089,
+          "meb": 1450,
+          "ueg": 473,
+          "gce": 404
+        },
+        "mesasApuradas": 13,
+        "mesasTotal": 13
+      },
+      {
+        "circuloId": "santa-cruz",
+        "inscritos": 17300,
+        "votantes": 9924,
+        "brancos": 157,
+        "nulos": 160,
+        "votos": {
+          "pea": 4151,
+          "meb": 3287,
+          "ueg": 881,
+          "gce": 1288
+        },
+        "mesasApuradas": 40,
+        "mesasTotal": 40
+      },
+      {
+        "circuloId": "sao-miguel",
+        "inscritos": 8900,
+        "votantes": 4694,
+        "brancos": 85,
+        "nulos": 94,
+        "votos": {
+          "pea": 1811,
+          "meb": 1879,
+          "ueg": 357,
+          "gce": 468
+        },
+        "mesasApuradas": 21,
+        "mesasTotal": 21
+      },
+      {
+        "circuloId": "praia",
+        "inscritos": 113400,
+        "votantes": 70082,
+        "brancos": 1167,
+        "nulos": 1427,
+        "votos": {
+          "pea": 35619,
+          "meb": 19247,
+          "ueg": 5037,
+          "gce": 7585
+        },
+        "mesasApuradas": 264,
+        "mesasTotal": 264
+      },
+      {
+        "circuloId": "ribeira-grande-de-santiago",
+        "inscritos": 6400,
+        "votantes": 3683,
+        "brancos": 34,
+        "nulos": 71,
+        "votos": {
+          "pea": 1488,
+          "meb": 1263,
+          "ueg": 293,
+          "gce": 534
+        },
+        "mesasApuradas": 15,
+        "mesasTotal": 15
+      },
+      {
+        "circuloId": "sao-domingos",
+        "inscritos": 9100,
+        "votantes": 5576,
+        "brancos": 72,
+        "nulos": 129,
+        "votos": {
+          "pea": 1992,
+          "meb": 2309,
+          "ueg": 539,
+          "gce": 535
+        },
+        "mesasApuradas": 21,
+        "mesasTotal": 21
+      },
+      {
+        "circuloId": "sao-filipe",
+        "inscritos": 16200,
+        "votantes": 9008,
+        "brancos": 106,
+        "nulos": 155,
+        "votos": {
+          "pea": 3409,
+          "meb": 3468,
+          "ueg": 880,
+          "gce": 990
+        },
+        "mesasApuradas": 38,
+        "mesasTotal": 38
+      },
+      {
+        "circuloId": "mosteiros",
+        "inscritos": 6500,
+        "votantes": 3426,
+        "brancos": 56,
+        "nulos": 88,
+        "votos": {
+          "pea": 914,
+          "meb": 1583,
+          "ueg": 401,
+          "gce": 384
+        },
+        "mesasApuradas": 15,
+        "mesasTotal": 15
+      },
+      {
+        "circuloId": "santa-catarina-do-fogo",
+        "inscritos": 4500,
+        "votantes": 2263,
+        "brancos": 27,
+        "nulos": 41,
+        "votos": {
+          "pea": 858,
+          "meb": 845,
+          "ueg": 211,
+          "gce": 281
+        },
+        "mesasApuradas": 10,
+        "mesasTotal": 10
+      },
+      {
+        "circuloId": "brava",
+        "inscritos": 5300,
+        "votantes": 2841,
+        "brancos": 35,
+        "nulos": 45,
+        "votos": {
+          "pea": 1317,
+          "meb": 847,
+          "ueg": 229,
+          "gce": 368
+        },
+        "mesasApuradas": 12,
+        "mesasTotal": 12
+      }
+    ]
+  },
+  {
+    "eleicaoId": "presidenciais-2021",
+    "estado": "oficial",
+    "atualizadoEm": "2021-10-29T15:00",
+    "documentoOficialId": "doc-mapa-pres-2021",
+    "baseCalculo": "votos-validos",
+    "unidade": "circulo",
+    "circulos": [
+      {
+        "circuloId": "santo-antao",
+        "inscritos": 31730,
+        "votantes": 14740,
+        "brancos": 259,
+        "nulos": 256,
+        "votos": {
+          "alfa": 7216,
+          "delta": 5104,
+          "epsilon": 1106,
+          "zeta": 799
+        },
+        "mesasApuradas": 74,
+        "mesasTotal": 74
+      },
+      {
+        "circuloId": "sao-vicente",
+        "inscritos": 58995,
+        "votantes": 31166,
+        "brancos": 497,
+        "nulos": 632,
+        "votos": {
+          "alfa": 13986,
+          "delta": 12758,
+          "epsilon": 1960,
+          "zeta": 1333
+        },
+        "mesasApuradas": 137,
+        "mesasTotal": 137
+      },
+      {
+        "circuloId": "sao-nicolau",
+        "inscritos": 10070,
+        "votantes": 5128,
+        "brancos": 96,
+        "nulos": 125,
+        "votos": {
+          "alfa": 2118,
+          "delta": 2169,
+          "epsilon": 417,
+          "zeta": 203
+        },
+        "mesasApuradas": 23,
+        "mesasTotal": 23
+      },
+      {
+        "circuloId": "sal",
+        "inscritos": 26885,
+        "votantes": 12291,
+        "brancos": 137,
+        "nulos": 159,
+        "votos": {
+          "alfa": 6046,
+          "delta": 4449,
+          "epsilon": 821,
+          "zeta": 679
+        },
+        "mesasApuradas": 63,
+        "mesasTotal": 63
+      },
+      {
+        "circuloId": "boa-vista",
+        "inscritos": 12065,
+        "votantes": 5465,
+        "brancos": 78,
+        "nulos": 116,
+        "votos": {
+          "alfa": 2842,
+          "delta": 1912,
+          "epsilon": 312,
+          "zeta": 205
+        },
+        "mesasApuradas": 28,
+        "mesasTotal": 28
+      },
+      {
+        "circuloId": "maio",
+        "inscritos": 6555,
+        "votantes": 2955,
+        "brancos": 37,
+        "nulos": 61,
+        "votos": {
+          "alfa": 1383,
+          "delta": 1207,
+          "epsilon": 135,
+          "zeta": 132
+        },
+        "mesasApuradas": 15,
+        "mesasTotal": 15
+      },
+      {
+        "circuloId": "santiago-norte",
+        "inscritos": 78375,
+        "votantes": 41878,
+        "brancos": 675,
+        "nulos": 933,
+        "votos": {
+          "alfa": 17897,
+          "delta": 17359,
+          "epsilon": 3260,
+          "zeta": 1754
+        },
+        "mesasApuradas": 182,
+        "mesasTotal": 182
+      },
+      {
+        "circuloId": "santiago-sul",
+        "inscritos": 122455,
+        "votantes": 66920,
+        "brancos": 1063,
+        "nulos": 868,
+        "votos": {
+          "alfa": 33425,
+          "delta": 24724,
+          "epsilon": 3298,
+          "zeta": 3542
+        },
+        "mesasApuradas": 285,
+        "mesasTotal": 285
+      },
+      {
+        "circuloId": "fogo",
+        "inscritos": 25840,
+        "votantes": 13868,
+        "brancos": 225,
+        "nulos": 201,
+        "votos": {
+          "alfa": 5919,
+          "delta": 6039,
+          "epsilon": 845,
+          "zeta": 639
+        },
+        "mesasApuradas": 60,
+        "mesasTotal": 60
+      },
+      {
+        "circuloId": "brava",
+        "inscritos": 5035,
+        "votantes": 2793,
+        "brancos": 44,
+        "nulos": 50,
+        "votos": {
+          "alfa": 1396,
+          "delta": 939,
+          "epsilon": 244,
+          "zeta": 120
+        },
+        "mesasApuradas": 12,
+        "mesasTotal": 12
+      },
+      {
+        "circuloId": "africa",
+        "inscritos": 22895,
+        "votantes": 6184,
+        "brancos": 99,
+        "nulos": 77,
+        "votos": {
+          "alfa": 2366,
+          "delta": 2854,
+          "epsilon": 526,
+          "zeta": 262
+        },
+        "mesasApuradas": 44,
+        "mesasTotal": 44
+      },
+      {
+        "circuloId": "americas",
+        "inscritos": 17385,
+        "votantes": 4296,
+        "brancos": 38,
+        "nulos": 94,
+        "votos": {
+          "alfa": 2054,
+          "delta": 1653,
+          "epsilon": 238,
+          "zeta": 219
+        },
+        "mesasApuradas": 33,
+        "mesasTotal": 33
+      },
+      {
+        "circuloId": "europa",
+        "inscritos": 49780,
+        "votantes": 15285,
+        "brancos": 154,
+        "nulos": 320,
+        "votos": {
+          "alfa": 6656,
+          "delta": 6418,
+          "epsilon": 1013,
+          "zeta": 724
+        },
+        "mesasApuradas": 96,
+        "mesasTotal": 96
+      }
+    ]
+  },
+  {
+    "eleicaoId": "legislativas-2021",
+    "estado": "oficial",
+    "atualizadoEm": "2021-05-04T16:30",
+    "documentoOficialId": null,
+    "baseCalculo": "votos-validos",
+    "unidade": "circulo",
+    "circulos": [
+      {
+        "circuloId": "santo-antao",
+        "inscritos": 31396,
+        "votantes": 19446,
+        "brancos": 196,
+        "nulos": 375,
+        "votos": {
+          "pea": 8848,
+          "meb": 6150,
+          "ueg": 2003,
+          "aed": 800,
+          "ece": 1074
+        },
+        "mesasApuradas": 73,
+        "mesasTotal": 73
+      },
+      {
+        "circuloId": "sao-vicente",
+        "inscritos": 58374,
+        "votantes": 37621,
+        "brancos": 451,
+        "nulos": 467,
+        "votos": {
+          "pea": 15616,
+          "meb": 12417,
+          "ueg": 3783,
+          "aed": 2063,
+          "ece": 2824
+        },
+        "mesasApuradas": 136,
+        "mesasTotal": 136
+      },
+      {
+        "circuloId": "sao-nicolau",
+        "inscritos": 9964,
+        "votantes": 5960,
+        "brancos": 78,
+        "nulos": 99,
+        "votos": {
+          "pea": 2552,
+          "meb": 2055,
+          "ueg": 494,
+          "aed": 296,
+          "ece": 386
+        },
+        "mesasApuradas": 23,
+        "mesasTotal": 23
+      },
+      {
+        "circuloId": "sal",
+        "inscritos": 26602,
+        "votantes": 14786,
+        "brancos": 245,
+        "nulos": 343,
+        "votos": {
+          "pea": 6497,
+          "meb": 5336,
+          "ueg": 1142,
+          "aed": 368,
+          "ece": 855
+        },
+        "mesasApuradas": 62,
+        "mesasTotal": 62
+      },
+      {
+        "circuloId": "boa-vista",
+        "inscritos": 11938,
+        "votantes": 6586,
+        "brancos": 71,
+        "nulos": 132,
+        "votos": {
+          "pea": 3159,
+          "meb": 2052,
+          "ueg": 576,
+          "aed": 253,
+          "ece": 343
+        },
+        "mesasApuradas": 28,
+        "mesasTotal": 28
+      },
+      {
+        "circuloId": "maio",
+        "inscritos": 6486,
+        "votantes": 3788,
+        "brancos": 57,
+        "nulos": 53,
+        "votos": {
+          "pea": 1413,
+          "meb": 1495,
+          "ueg": 308,
+          "aed": 181,
+          "ece": 281
+        },
+        "mesasApuradas": 15,
+        "mesasTotal": 15
+      },
+      {
+        "circuloId": "santiago-norte",
+        "inscritos": 77550,
+        "votantes": 43452,
+        "brancos": 720,
+        "nulos": 986,
+        "votos": {
+          "pea": 14351,
+          "meb": 18520,
+          "ueg": 5145,
+          "aed": 1337,
+          "ece": 2393
+        },
+        "mesasApuradas": 180,
+        "mesasTotal": 180
+      },
+      {
+        "circuloId": "santiago-sul",
+        "inscritos": 121166,
+        "votantes": 65780,
+        "brancos": 1207,
+        "nulos": 1494,
+        "votos": {
+          "pea": 28242,
+          "meb": 20832,
+          "ueg": 6816,
+          "aed": 2390,
+          "ece": 4799
+        },
+        "mesasApuradas": 282,
+        "mesasTotal": 282
+      },
+      {
+        "circuloId": "fogo",
+        "inscritos": 25568,
+        "votantes": 13957,
+        "brancos": 219,
+        "nulos": 201,
+        "votos": {
+          "pea": 4218,
+          "meb": 6289,
+          "ueg": 1619,
+          "aed": 685,
+          "ece": 726
+        },
+        "mesasApuradas": 59,
+        "mesasTotal": 59
+      },
+      {
+        "circuloId": "brava",
+        "inscritos": 4982,
+        "votantes": 3137,
+        "brancos": 52,
+        "nulos": 45,
+        "votos": {
+          "pea": 1440,
+          "meb": 1005,
+          "ueg": 317,
+          "aed": 123,
+          "ece": 155
+        },
+        "mesasApuradas": 12,
+        "mesasTotal": 12
+      },
+      {
+        "circuloId": "africa",
+        "inscritos": 22654,
+        "votantes": 4667,
+        "brancos": 77,
+        "nulos": 92,
+        "votos": {
+          "pea": 2317,
+          "meb": 1368,
+          "ueg": 360,
+          "aed": 184,
+          "ece": 269
+        },
+        "mesasApuradas": 44,
+        "mesasTotal": 44
+      },
+      {
+        "circuloId": "americas",
+        "inscritos": 17202,
+        "votantes": 3953,
+        "brancos": 67,
+        "nulos": 72,
+        "votos": {
+          "pea": 1442,
+          "meb": 1536,
+          "ueg": 391,
+          "aed": 195,
+          "ece": 250
+        },
+        "mesasApuradas": 33,
+        "mesasTotal": 33
+      },
+      {
+        "circuloId": "europa",
+        "inscritos": 49256,
+        "votantes": 10275,
+        "brancos": 155,
+        "nulos": 245,
+        "votos": {
+          "pea": 4667,
+          "meb": 3400,
+          "ueg": 894,
+          "aed": 345,
+          "ece": 569
+        },
+        "mesasApuradas": 95,
+        "mesasTotal": 95
+      }
+    ]
+  }
+]
