@@ -56,6 +56,19 @@ Guardar a análise final em `eagle/aprendizagens/<tema>/<nome-do-video>.md`. Se 
 - Os números do relatório (BPM, cortes) são estimativas automáticas. Confirmá-los visualmente antes de afirmar algo.
 - Os vídeos descarregados são só para estudo interno. Não se republica conteúdo de terceiros.
 
+## Modo "direto do link" (quando não dá para descarregar, ex.: na cloud)
+
+1. **Fala e metadados:** Firecrawl Alexandria, provider `youtube-com`:
+   - `videos/video_transcript` com `{"video_id": "..."}` → transcrição com tempos;
+   - `videos/video_details` com o mesmo input → título, views, likes, capítulos.
+2. **Imagem:** obter a página do vídeo pelo `firecrawl_scrape` (formato `rawHtml`), guardá-la num ficheiro e correr:
+   `python eagle/ferramentas/olhos-e-ouvidos/storyboard_youtube.py <id> --html pagina.html --saida eagle/analises`
+   → cerca de 100 frames oficiais do YouTube (1 a cada ~10 s), em folhas de contacto.
+3. Ver as folhas e cruzá-las com a transcrição. Escrever a análise com a mesma estrutura.
+4. **Declarar sempre a limitação:** sem som (música, efeitos) e sem os detalhes entre frames.
+
+Exemplo feito: `eagle/aprendizagens/conteudo-hooks/kallaway-4-erros-hooks.md`
+
 ## Alternativa: Gemini
 
 Com créditos no Gemini, ele também "vê" vídeos do YouTube diretamente, sem descarregar (amostra 1 frame/s + áudio). Serve para uma segunda opinião rápida. O método acima é mais detalhado e não depende de créditos.
