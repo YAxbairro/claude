@@ -26,6 +26,19 @@ Sugestão de mapeamento técnico (para confirmar com a estrutura existente):
 
 ## 1. Ver vídeos do YouTube (aprender técnicas)  ⭐ PRIORIDADE 1
 
+✅ **Construído e testado a 30/11:** skill própria **Olhos e Ouvidos** (`eagle/ferramentas/olhos-e-ouvidos/`). Faz o seguinte:
+- descarrega o vídeo (YouTube, IG, TikTok…);
+- deteta cada corte;
+- tira frames (1 por plano + 1 por segundo) e monta folhas de contacto, que o Claude **vê**;
+- extrai a paleta de cores, o brilho e o contraste por cena;
+- analisa o som: BPM, batidas, picos e silêncios;
+- mede quantos cortes caem em cima da batida;
+- transcreve a fala com timestamps (Whisper local, grátis).
+
+Corre no PC. Na cloud o YouTube bloqueia o download. Ver `SKILL.md` lá dentro.
+
+Outras opções:
+
 | Opção | O que faz | Custo | Instalação |
 |---|---|---|---|
 | **Gemini API** (recomendado) | **Vê o vídeo de verdade**: imagem, áudio, cortes, cores e texto no ecrã. Basta passar o link do YouTube. | Pago por uso. ⚠️ **Os créditos acabaram** (testado a 30/11). Carregar em ai.studio/projects | Já ligado na cloud. No PC: chave em `GEMINI_API_KEY` |
@@ -45,6 +58,11 @@ Sugestão de mapeamento técnico (para confirmar com a estrutura existente):
 | Blotato | 11 (inclui IG, FB, TikTok, YouTube, LinkedIn) | Desde 29 $/mês | MCP em `mcp.blotato.com/mcp`. Também responde a comentários e DMs de IG/FB |
 | Metricool | Principais redes | **O MCP funciona no plano grátis** | Bom para começar sem gastar |
 | Zernio / bundle.social | 15 plataformas, incluindo WhatsApp e Google Business | Pago | API para quando houver muitos clientes |
+
+✅ **Ligado a 30/11: Metricool** (marca `yanicksilva1`, id 8458926, fuso Atlantic/Cape_Verde).
+- Redes: Instagram **@yax_afroberd** (a conta principal, onde se trabalha tudo), Facebook, TikTok `yanicksilva1`, YouTube e Pinterest `yanicksilva`.
+- Leitura e agenda verificadas. Falta o primeiro teste de publicação (em rascunho, com aprovação do Yax).
+- As métricas ainda estavam a sincronizar.
 
 **Requisitos do lado do Yax:**
 - Instagram em conta **Profissional** (Business ou Criador), ligada a uma **Página do Facebook**.
@@ -169,7 +187,7 @@ Plano: começar pelo `paulrobello/claude-office` e adaptar os andares e os nomes
 
 ## 11. Já ligado na conta do Yax (verificado a 30/11/2026)
 
-✅ **Funcionam:** Google Drive, Gmail, Google Calendar, Canva, Figma, Gamma, Vercel, Supabase, Jotform, HyperFrames, Higgsfield, Epidemic Sound, Hugging Face, Firecrawl (pesquisa web e scraping), fal.run.
+✅ **Funcionam:** Metricool (redes sociais), Google Drive, Gmail, Google Calendar, Canva, Figma, Gamma, Vercel, Supabase, Jotform, HyperFrames, Higgsfield, Epidemic Sound, Hugging Face, Firecrawl (pesquisa web e scraping), fal.run.
 ⚠️ **Ligado mas sem créditos:** Gemini API.
 🔒 **Instalados mas falta login** (claude.ai → Definições → Conectores): Notion, Slack, Ahrefs, Klaviyo, HubSpot, Calendly, ClickUp, Monday, Linear, Asana (este com erro de autenticação), entre outros.
 ✅ **Plugins já instalados:** marketing, brand-voice, design, sales, operations, productivity, data, enterprise-search, pdf-viewer.

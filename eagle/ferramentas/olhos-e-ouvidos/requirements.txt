@@ -1,0 +1,7 @@
+yt-dlp
+faster-whisper
+scenedetect
+opencv-python
+librosa
+numpy
+pillow
