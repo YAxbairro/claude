@@ -5,7 +5,31 @@
 - **Publicado:** 03/07/2025
 - **Duração:** 15:48
 - **Números a 30/11/2026:** 1 231 623 views · 52 581 likes
-- **Analisado:** 30/11/2026, pelo método "direto do link" (ver nota no fim)
+- **Analisado:** 30/11/2026. Primeiro pelo storyboard; depois com o **vídeo completo** (1080p + áudio, via Firecrawl), ver secção 0
+
+## 0. Análise completa (vídeo 1080p + áudio)
+- **Edição:**
+  - 47 planos/cenas detetados, cerca de 20 s por plano em média;
+  - os blocos de talking head chegam a 110 s;
+  - 39% dos cortes coincidem com a batida da música.
+- **Música de fundo:** há uma cama musical contínua.
+  - O som nunca desce abaixo de cerca de −25 dB, nem nas pausas da voz.
+  - Fica cerca de 12 dB abaixo da fala.
+  - Ritmo estimado de ~117 BPM.
+  - Som "brilhante" (centroide 2310 Hz), típico de voz limpa e próxima do microfone.
+- **Gancho, visto a 4 frames/segundo:**
+  - **0:00–1:00** — talking head em ecrã inteiro. Gesto grande de mãos abertas logo no 1.º segundo.
+  - **1:00** — o plano dele **encolhe para um cartão** com moldura roxa/azul brilhante. O título gigante "HOOKS" (magenta, com o anzol a atravessar as letras) fica sobreposto.
+  - **1:25–5:75** — um **contador de views anima em baixo** (23K → 24K → 55K → 136K → 282K → 564K) enquanto ele diz "if you want your videos to perform better". É uma prova visual da promessa.
+  - **3:25 em diante** — legenda pequena por cima do título ("you have to focus on leveling up your hooks").
+  - **6:00** — volta ao ecrã inteiro. A partir daqui as legendas são mínimas, palavra a palavra ("if your hooks…").
+  - **16:75** — corte para fundo preto com orbe roxo/azul. O "4" 3D entra, depois "HOOK", depois "MISTAKES" e "holding back your videos" palavra a palavra (texto cinético).
+  - **19:25** — desfoque de movimento. A câmara "viaja" até ao anzol 3D metálico (transição em 3D).
+- **Lição-chave:** nos primeiros 6 segundos há 3 camadas a trabalhar ao mesmo tempo:
+  - voz (tema + promessa);
+  - título gigante (tema);
+  - contador animado (prova da promessa).
+  O espectador percebe o tema mesmo sem som.
 
 ## 1. Resumo
 Vídeo educativo longo (16:9) para criadores e donos de negócio. A tese: um hook só falha por 4 razões: **Delay, Confusion, Irrelevance, Disinterest**. Um hook vencedor entrega duas coisas: **clareza do tema** e **curiosidade dirigida** ("on-target curiosity").
@@ -44,7 +68,9 @@ Vídeo educativo longo (16:9) para criadores e donos de negócio. A tese: um hoo
 - **Tipografia:** sans-serif geométrica bold em maiúsculas nos títulos (estilo Montserrat/Gilroy ExtraBold), texto pequeno em sans regular branco/cinza. Pílulas com contorno roxo luminoso.
 
 ## 6. Som
-⚠️ **Não analisado neste modo.** Na cloud o YouTube não entrega a faixa de áudio, por isso a música de fundo, os efeitos sonoros (whooshes nas transições) e o volume ficam por verificar. Só se analisou a fala, pela transcrição. Para analisar o som: correr `analisar_video.py` no PC, ou usar o Gemini com créditos.
+- A voz é limpa e próxima, de microfone dinâmico de podcast, sem reverberação.
+- Há uma cama musical contínua cerca de 12 dB abaixo da voz (~117 BPM). Nunca há silêncio total.
+- Os picos de energia coincidem com as entradas dos grafismos, provavelmente whooshes e impactos. Isto é uma inferência pelos picos; não se identificou o efeito sonoro exato.
 
 ## 7. Técnicas reutilizáveis
 1. **Primeira frase = tema.** "Hoje vamos falar de X." Nada de "Pessoal, isto é incrível…".

@@ -56,7 +56,15 @@ Guardar a análise final em `eagle/aprendizagens/<tema>/<nome-do-video>.md`. Se 
 - Os números do relatório (BPM, cortes) são estimativas automáticas. Confirmá-los visualmente antes de afirmar algo.
 - Os vídeos descarregados são só para estudo interno. Não se republica conteúdo de terceiros.
 
-## Modo "direto do link" (quando não dá para descarregar, ex.: na cloud)
+## YouTube na cloud: análise COMPLETA ✅ (o método principal)
+
+1. Firecrawl Alexandria, provider `youtube`, capability `read`, com `{"url": "<link>", "formats": ["video", "audio"]}`. Devolve links temporários (1 hora) para o **MP4 completo** e o **MP3**. Custa cerca de 9 créditos Firecrawl.
+2. Descarregar o MP4 com curl logo, antes de o link expirar, e correr:
+   `python eagle/ferramentas/olhos-e-ouvidos/analisar_video.py <ficheiro.mp4> --saida eagle/analises`
+   - Num vídeo longo com transcrição já obtida pelo `youtube-com/videos/video_transcript`, juntar `--sem-transcricao` para poupar tempo.
+3. Para o gancho (0–20 s), fazer uma folha extra a 4 frames/segundo. É onde está quase toda a técnica.
+
+## Modo leve (só storyboard + transcrição, sem gastar créditos de vídeo)
 
 1. **Fala e metadados:** Firecrawl Alexandria, provider `youtube-com`:
    - `videos/video_transcript` com `{"video_id": "..."}` → transcrição com tempos;

@@ -35,7 +35,11 @@ Sugestão de mapeamento técnico (para confirmar com a estrutura existente):
 - mede quantos cortes caem em cima da batida;
 - transcreve a fala com timestamps (Whisper local, grátis).
 
-Corre no PC. Na cloud o YouTube bloqueia o download. Ver `SKILL.md` lá dentro.
+Corre no PC **e na cloud**. Na cloud:
+- YouTube: o vídeo vem pelo Firecrawl (`youtube/read`, formatos video+audio);
+- Instagram: o vídeo vem pelo ScrapeCreators (`video_url`).
+
+Ver `SKILL.md` lá dentro.
 
 Outras opções:
 
