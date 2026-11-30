@@ -9,7 +9,7 @@
 | **Analisar vídeos do YouTube** (imagem + som) | Firecrawl `youtube/read` (vídeo + áudio) + `analisar_video.py` | ✅ Kallaway, 15 min, 1080p |
 | **Analisar reels e posts do Instagram** | ScrapeCreators `instagram/post` → MP4 + análise | ✅ Reel "Yax to toast" |
 | **Analisar vídeos do TikTok** | ScrapeCreators `tiktok/search-videos` / `tiktok/video` → MP4 | ✅ Download de vídeo completo (2:53, 720×1280, com som) |
-| **Publicar e agendar nas redes** | Metricool: IG @yax_afroberd, FB, TikTok, YouTube, Pinterest | ✅ Leitura · ⏳ falta o 1.º post de teste |
+| **Publicar e agendar nas redes** | Metricool: IG @yax_afroberd, FB, TikTok, YouTube, Pinterest | ✅ Leitura · ✅ rascunho com imagem criado (30/11, id 447683465) · ⏳ falta uma publicação real |
 | **Pesquisa web, scraping, dados** | Firecrawl | ✅ |
 | **Design** | Canva, Figma | ✅ ligados |
 | **Apresentações / docs** | Gamma | ✅ ligado |
@@ -76,7 +76,7 @@ Depois, reiniciar o Claude Code e confirmar com `/plugin` (lista o que ficou ins
 | Prioridade | O quê | Onde | Para quê |
 |---|---|---|---|
 | 🔴 Alta | **Créditos no Gemini** | ai.studio/projects → Billing | Segunda opinião em vídeo; gerar e analisar imagens |
-| 🔴 Alta | **1.º post de teste** no @yax_afroberd (rascunho) | Aprovar aqui no chat | Confirmar que a publicação funciona |
+| ✅ Feito | Rascunho de teste no @yax_afroberd | — | O rascunho funciona; falta uma publicação real |
 | 🟠 Média | **Login nos conectores já instalados** | claude.ai → Definições → Conectores | **Ahrefs** (SEO), **Klaviyo** (e-mail), **HubSpot** (CRM), **Notion**, **Slack**, **Calendly**, **ClickUp/Monday** (gestão de projetos). Ligar só os que se usam. |
 | 🟠 Média | **Meta Ads** e **Google Ads** | Conectores oficiais (MCP) | Anúncios pagos de clientes (Meta Ads gere; o Google Ads é só leitura) |
 | 🟡 Baixa | **DataForSEO** (pago por uso, barato) | dataforseo.com → API | Pesquisa de palavras-chave e SERP real para o claude-seo |
