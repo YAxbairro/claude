@@ -1,5 +1,8 @@
 # Cruzamento de dados — Relatório de trabalho (rascunho de trabalho, não é o relatório)
 
+## 0. Enquadramento (respondido)
+- Nome: Yanick dos Reis Silva · Cargo: Técnico em Produção de Materiais Audiovisuais e Gráficos (Concurso 03/CNE/2026) · Início: 27/04/2026 · Superior: Maria de Jesus Barros · Data do relatório: 01/12/2026
+
 Fontes: (A) lista do Yanick · (B) 9 prints do Instagram com risco verde (Drive, 01/12) · (C) Gmail pessoal · (D) inventário Instagram.
 
 ## 1. Publicações do Instagram marcadas a verde (= meu)
@@ -52,7 +55,7 @@ Fontes: (A) lista do Yanick · (B) 9 prints do Instagram com risco verde (Drive,
 | 05/10 | Transporte gratuito (idosos, deficiência) | Design |
 | 12/10 | Início das formações | Fotografia |
 | 22/10–14/11 | CNE Explica: EP1, EP2, EP3, EP4, EP5, EP7, Quem pode candidatar-se, EP8, EP9, EP10, EP11, Dia de reflexão | Vídeo + grafismo |
-| ~25/10 | "Eleição Presidencial 2026" (tile branco) + vídeo de pessoa com mãos (cortado) | ? |
+| 26/10 | Reel influenciadora josslyn_official (capa "Eleição Presidencial 2026") — marcado | Vídeo (edição?) |
 | 12/11 | Briefing com missões (TechPark) | Fotografia |
 
 ### Não marcados (dúvida a confirmar)
@@ -85,3 +88,11 @@ Fontes: (A) lista do Yanick · (B) 9 prints do Instagram com risco verde (Drive,
 | Guia MAV (impressão) | Email "guião MAV Praia" | Páginas/versões |
 | Fotos de missões fora (edição) | Carrosséis França, EUA, Portugal, Senegal… (não marcados) | Quais editaste |
 | PowerPoint, capa caderno observadores, calendário | Emails | Confirmar |
+
+## 3. Identificado pelas legendas do Instagram (3 créditos gastos)
+- Tile "mãos levantadas" = EP3 (27/10). Tile branco "Eleição Presidencial 2026" = reel da josslyn_official (26/10), marcado.
+- "Karu diáspora" (13/11) é produção da Tabanka Produson (#tabankaproduson) → não é teu.
+- "Como funciona a democracia", "A voz da diáspora" (França) e entrevista à Presidente (31/10) → Tabanka Produson.
+- "Não basta saber" (02/11) = spot da CNE; versão Garry (09/11) é colab.
+- Embaixada PT (06/11) = post da embaixada, com a lista das mesas.
+- EP4 (29/10) marcado (tile branco por baixo da entrevista da Tabanka).
