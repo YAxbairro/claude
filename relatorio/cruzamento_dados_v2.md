@@ -98,3 +98,22 @@ Legenda: ✅ confirmado por 2+ fontes · 🟡 só numa fonte · ❓ precisa de c
 
 ## 6. Excluído (não é CNE)
 BCV, AAI (cadernos interculturais), Shanna, Fluxxo, Tabanka (vídeos dela), derme-e-arte (banners 19/11), HISA, IMOAUTO, eagle agency, casamentos e eventos pessoais.
+
+---
+
+## 7. Respostas do Yanick (ronda 3, 01/12)
+1. **Inalterabilidade (YouTube):** gravei a LGP, o Helton editou → **parcial (gravação LGP)**.
+2. **Spot "Voto perto de casa":** não foi publicado → fica como **produzido, não publicado** (versões PT + crioulo para validação).
+3. **Motions das MAV:** **fiz os 3** (antes / durante / encerramento).
+4. **Carro de som:** fiz a **montagem dos áudios** (Barlavento + Sotavento). As músicas IA não são minhas.
+5. **Conferências de imprensa:** **gravei e editei todas** (29/04, 29/05, 06/08, 14/11, 21/11).
+6. **Guião MAV:** já existia. Fiz a **edição e a adaptação para formatos grandes de impressão** nas **duas eleições** (Legislativas: 74 PDF por edifício + A3).
+7. **Site "onde votar em Portugal"** (prcvmapavoto.online): **feito por mim, completo**, mais um **vídeo** de divulgação.
+8. **Identificação de urnas:** a base das Legislativas já existia. Nas Presidenciais **substituí os logos nas 228 mesas**.
+9. **Autocolante:** não é meu. **Banca promocional e FAQ A5:** ficaram em **mockup/proposta**.
+10. **Pasta "Mockups" de outra conta:** **não é CNE** → excluída.
+11. **Dia da eleição (15/11):** fotografei **mais de 35 mesas** em **mais de 10 bairros** da Praia.
+12. **Sensibilização:** só as que estão marcadas nos prints do Instagram. Boa Vista e São Miguel **não**.
+13. **Missões fora** (França, EUA, Portugal, Senegal, Nigéria): **só edição** das fotos.
+14. **CNE Explica:** **fiz tudo nos 15 episódios** (filmagem, edição, motion/grafismo). Inclui o EP6.
+15. **"Bu votu e bu voz":** **não fiz nada**.
