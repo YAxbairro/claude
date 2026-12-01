@@ -112,7 +112,7 @@ const LW = 380, LH = 380 * 0.392; // horizontal logo aspect (approx), refined be
     T(72, 1170, 'Inscreve-te: link na bio', { size: 34, weight: 700, color: B3 })));
 
   // ===== FEED 4: CONVIDADO =====
-  const PH = '/home/user/claude/divulgacao/convidados/antonio-depina-recorte.png';
+  const PH = '/home/user/claude/materiais/fotos-convidados/antonio-depina-recorte.png';
   const phBuf = await sharp(PH).extract({ left: 150, top: 150, width: 1700, height: 1183 }).resize(1700).png().toBuffer();
   const ph = 'data:image/png;base64,' + phBuf.toString('base64'); const phAR = 1183 / 1700;
   const fade = (id, y0, y1) => `<defs><linearGradient id="${id}" x1="0" y1="${y0}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${N}" stop-opacity="0"/><stop offset="1" stop-color="${N}"/></linearGradient></defs><rect x="0" y="${y0}" width="1080" height="${y1 - y0 + 2}" fill="url(#${id})"/>`;
@@ -147,7 +147,7 @@ const LW = 380, LH = 380 * 0.392; // horizontal logo aspect (approx), refined be
     waves(0, 1080, 1840, 4, 16, 8, 240, SKY, .25)));
 
   // ===== FEED 07: CITAÇÃO DO CONVIDADO =====
-  const PR = '/home/user/claude/divulgacao/convidados/antonio-depina-retrato-recorte.png';
+  const PR = '/home/user/claude/materiais/fotos-convidados/antonio-depina-retrato-recorte.png';
   const prBuf = await sharp(PR).extract({ left: 0, top: 280, width: 1200, height: 1620 }).png().toBuffer();
   const pr = 'data:image/png;base64,' + prBuf.toString('base64');
   await save('07-citacao-antonio-de-pina', svg(1080, 1350, N,
@@ -177,7 +177,7 @@ const LW = 380, LH = 380 * 0.392; // horizontal logo aspect (approx), refined be
   }
 
   // ===== STORY 09: INSCRIÇÃO COM QR =====
-  const qr = b64('../../divulgacao/instagram/qr-inscricao.png');
+  const qr = b64('qr-inscricao.png');
   await save('09-story-inscricao-qr', svg(1080, 1920, N,
     constellation(560, 120, 150, [[1085, 120, -.2]]) +
     lg('escuro', 50, 90, 360) +

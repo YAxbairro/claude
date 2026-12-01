@@ -1,7 +1,7 @@
 # Conecta Diáspora 2027: Kit Instagram
 
 **Link de inscrição:** https://form.jotform.com/263344011190041
-(o QR code está em `instagram/qr-inscricao.png`)
+(o QR code está em `../00-logo/qr-inscricao.png`)
 
 ---
 
@@ -9,7 +9,7 @@
 
 - **Nome:** Conecta Diáspora
 - **@ sugerido:** `@conectadiaspora`. Alternativas: `@conectadiaspora.cv` ou `@conectadiasporacv`.
-- **Foto de perfil:** `instagram/avatar-instagram.png`
+- **Foto de perfil:** `../00-logo/avatar-instagram.png`
 - **Categoria:** Evento / Organização comunitária
 - **Link na bio:** o link de inscrição acima.
 - **Bio** (cabe nos 150 caracteres):
@@ -31,11 +31,20 @@ No primeiro dia, publiquem três posts para o perfil não ficar vazio. No Instag
 | **1 dez (hoje), manhã** | Carrossel `03-carrossel-1` a `03-carrossel-6` | — |
 | **1 dez, tarde** | `02-o-que-e` | `08-contagem-34-dias` |
 | **1 dez, noite** | `01-lancamento` | `05-story-lancamento` (com autocolante de link) + `09-story-inscricao-qr` |
+| 2 dez | — | `19-story-de-onde-nos-ves` |
 | 3 dez | `04-convidado-antonio-de-pina` (marcar @therealantoniodepina, convidar para colaboração) | `06-story-convidado` + `10-story-pergunta-antonio` |
-| 5 dez | — | `08-contagem-30-dias` |
+| 5 dez | `18-procuramos-parceiros` | `08-contagem-30-dias` |
 | 7 dez | `07-citacao-antonio-de-pina` | `09-story-inscricao-qr` |
+| 9 dez | `12-sabias-que-diaspora` | — |
+| 11 dez | `15-quem-deve-ir` | — |
+| 13 dez | `13-sabias-que-remessas` | — |
 | 14 dez | — | `08-contagem-21-dias` |
+| 15 dez | — | `20-story-estas-ca-em-janeiro` |
+| 16 dez | `16-marca-alguem` | — |
+| 18 dez | `17-quem-organiza` | — |
+| 20 dez | `14-sabias-que-turismo` | — |
 | 21 dez | — | `08-contagem-14-dias` |
+| 27 dez | `11-guarda-a-data` | `09-story-inscricao-qr` |
 | 28 dez | — | `08-contagem-07-dias` |
 | 1 jan | — | `08-contagem-03-dias` |
 | 3 jan | — | `08-contagem-01-dias` |
@@ -191,6 +200,57 @@ Juntem o autocolante de link com o texto "Inscreve-te" para quem está a ver no 
 ### Story 10: Pergunta ao convidado
 
 Juntem o autocolante "Pergunta" no espaço tracejado. Guardem as melhores perguntas para o painel do dia 4.
+
+
+### Posts para ir publicando (11 a 20)
+
+**11 · Guarda a data**
+PT: Guarda a data: 4 de janeiro de 2027, Cidade da Praia. O encontro entre Cabo Verde e a sua diáspora. 👉 Inscrições pelo link na bio.
+EN: Save the date: January 4, 2027, Praia. Where Cabo Verde meets its diaspora. 👉 Registration: link in bio.
+FR : Réservez la date : 4 janvier 2027, Praia. La rencontre entre le Cap-Vert et sa diaspora. 👉 Inscriptions : lien en bio.
+
+**12 · Sabias que? Diáspora**
+PT: Somos cerca de 1,5 milhões espalhados por mais de 40 países, três vezes a população residente. Cabo Verde é maior do que as suas ilhas.
+EN: We are about 1.5 million across 40+ countries, three times the resident population. Cabo Verde is bigger than its islands.
+FR : Nous sommes environ 1,5 million dans plus de 40 pays, trois fois la population résidente. Le Cap-Vert est plus grand que ses îles.
+Fontes: Ministério das Comunidades (2023); INE (2024).
+
+**13 · Sabias que? Remessas**
+PT: Em 2024 as remessas da diáspora bateram recorde: cerca de 278 milhões de euros, 11,6 % do PIB, quase três vezes o investimento direto estrangeiro. A vontade de contribuir já existe. Falta o caminho para investir.
+EN: In 2024 diaspora remittances hit a record: about €278 million, 11.6% of GDP, almost three times foreign direct investment. The will is there. What's missing is the path to invest.
+FR : En 2024, les transferts de la diaspora ont atteint un record : environ 278 millions d'euros, 11,6 % du PIB, presque trois fois l'investissement direct étranger. La volonté existe. Il manque le chemin pour investir.
+Fonte: Banco de Cabo Verde, Relatório do Estado da Economia 2024.
+
+**14 · Sabias que? Turismo**
+PT: 981 mil hóspedes em 2024 e um setor que vale cerca de um quarto do PIB. Em dezembro e janeiro chega também a diáspora. É o momento certo para nos juntarmos.
+EN: 981,000 guests in 2024 and a sector worth about a quarter of GDP. In December and January, the diaspora comes home too. The right moment to meet.
+FR : 981 000 visiteurs en 2024 et un secteur qui pèse environ un quart du PIB. En décembre et janvier, la diaspora rentre aussi. Le bon moment pour se réunir.
+Fontes: INE (2024); Banco Mundial.
+
+**15 · Quem deve ir?**
+PT: Investidor ou empresário da diáspora, quadro lá fora, empreendedor em Cabo Verde ou instituição: se te revês numa destas, o Conecta Diáspora é para ti.
+EN: Diaspora investor or business owner, professional abroad, entrepreneur in Cabo Verde or institution: if that's you, Conecta Diáspora is for you.
+FR : Investisseur ou entrepreneur de la diaspora, cadre à l'étranger, entrepreneur au Cap-Vert ou institution : si c'est vous, Conecta Diáspora est pour vous.
+
+**16 · Marca alguém**
+PT: Marca alguém que vem passar o fim do ano a Cabo Verde. Se está cá a 4 de janeiro, tem de estar na sala. 👇
+EN: Tag someone spending the holidays in Cabo Verde. If they're here on January 4, they need to be in the room. 👇
+FR : Identifie quelqu'un qui passe les fêtes au Cap-Vert. S'il est là le 4 janvier, il doit être dans la salle. 👇
+
+**17 · Quem organiza**
+PT: Feito pela diáspora e por Cabo Verde. Organização: Yanick Silva, Álvaro e Denílson Monteiro.
+EN: Made by the diaspora and by Cabo Verde. Organised by Yanick Silva, Álvaro and Denílson Monteiro.
+FR : Fait par la diaspora et par le Cap-Vert. Organisation : Yanick Silva, Álvaro et Denílson Monteiro.
+
+**18 · Procuramos parceiros**
+PT: Empresas, bancos e instituições: queremos a vossa marca na sala onde a diáspora decide investir. Falem connosco por mensagem privada.
+EN: Companies, banks and institutions: put your brand in the room where the diaspora decides to invest. Send us a DM.
+FR : Entreprises, banques et institutions : votre marque dans la salle où la diaspora décide d'investir. Écrivez-nous en message privé.
+
+**19 e 20 · Stories de sondagem**
+Juntem o autocolante "Sondagem" no espaço tracejado. Guardem os resultados: ajudam a mostrar aos parceiros de onde vem o público.
+
+#ConectaDiaspora #CaboVerde #CapeVerde #CapVert #Diaspora #Investimento
 
 ## 4. Stories
 

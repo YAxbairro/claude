@@ -5,7 +5,7 @@ const sharp = require('sharp');
 const fa = require('react-icons/fa6');
 const { applyTheme } = require('/root/.claude/skills/synced/697f35d2-71f8-488a-bf0b-d050bb861829_51ef8d69-e975-4c85-b071-ead1057c1bf2/pptx/scripts/apply_theme.js');
 const OUT = process.argv[2];
-const LOGO = '/home/user/claude/design/logo/';
+const LOGO = '/home/user/claude/materiais/00-logo/';
 const lp = f => 'image/png;base64,' + require('fs').readFileSync(LOGO + f).toString('base64');
 const SYM_E = lp('simbolo-sobre-escuro-recortado.png'), SYM_C = lp('simbolo-sobre-claro-recortado.png'), LOGO_E = lp('logo-horizontal-sobre-escuro.png');
 

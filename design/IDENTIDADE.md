@@ -14,7 +14,7 @@ Base: `cartaz_base.webp` (cartaz oficial da 1.ª edição). Todos os materiais (
 
 ## Logótipo
 
-Símbolo: dois arcos entrelaçados, Cabo Verde (esquerda) e Diáspora (direita), que se cruzam em baixo e se encontram em cima no **ponto de encontro**. Ficheiros em `design/logo/`.
+Símbolo: dois arcos entrelaçados, Cabo Verde (esquerda) e Diáspora (direita), que se cruzam em baixo e se encontram em cima no **ponto de encontro**. Ficheiros em `materiais/00-logo/`.
 
 | Versão | Cabo Verde | Diáspora + ponto | Fundo |
 |---|---|---|---|
