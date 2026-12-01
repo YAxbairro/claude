@@ -4,7 +4,7 @@ Anexem sempre o PDF `Proposta_Parceria_BAI_Conecta_Diaspora.pdf`. O PPTX fica pa
 
 ## WhatsApp (primeiro contacto)
 
-> Olá [Nome], tudo bem? Estou a organizar, com o Álvaro e o Denílson Monteiro, o **Conecta Diáspora 2027**: um evento de investimento, empreendedorismo e networking entre Cabo Verde e a diáspora, a **4 de janeiro**, quando os emigrantes estão cá de férias.
+> Olá [Nome], tudo bem? Estou a organizar o **Conecta Diáspora 2027**: um evento de investimento, empreendedorismo e networking entre Cabo Verde e a diáspora, a **4 de janeiro**, quando os emigrantes estão cá de férias.
 >
 > Pensámos logo no BAI. Têm a Conta Nha Terra, o Investir em Cabo Verde e o BAI Imóveis, que é exatamente o que este público procura. E gostávamos muito de fazer o evento no **Auditório BAI**.
 >
@@ -26,7 +26,7 @@ Anexem sempre o PDF `Proposta_Parceria_BAI_Conecta_Diaspora.pdf`. O PPTX fica pa
 >
 > Com os melhores cumprimentos,
 > [Nome]
-> Organização Conecta Diáspora 2027 (Yanick Silva · Álvaro · Denílson Monteiro)
+> Organização Conecta Diáspora 2027
 > [Telefone] · [E-mail]
 
 ## Antes de enviar

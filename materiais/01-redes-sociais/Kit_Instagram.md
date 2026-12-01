@@ -41,7 +41,7 @@ No primeiro dia, publiquem três posts para o perfil não ficar vazio. No Instag
 | 14 dez | — | `08-contagem-21-dias` |
 | 15 dez | — | `20-story-estas-ca-em-janeiro` |
 | 16 dez | `16-marca-alguem` | — |
-| 18 dez | `17-quem-organiza` | — |
+| 18 dez | `17-o-que-vais-encontrar` | — |
 | 20 dez | `14-sabias-que-turismo` | — |
 | 21 dez | — | `08-contagem-14-dias` |
 | 27 dez | `11-guarda-a-data` | `09-story-inscricao-qr` |
@@ -237,10 +237,10 @@ PT: Marca alguém que vem passar o fim do ano a Cabo Verde. Se está cá a 4 de 
 EN: Tag someone spending the holidays in Cabo Verde. If they're here on January 4, they need to be in the room. 👇
 FR : Identifie quelqu'un qui passe les fêtes au Cap-Vert. S'il est là le 4 janvier, il doit être dans la salle. 👇
 
-**17 · Quem organiza**
-PT: Feito pela diáspora e por Cabo Verde. Organização: Yanick Silva, Álvaro e Denílson Monteiro.
-EN: Made by the diaspora and by Cabo Verde. Organised by Yanick Silva, Álvaro and Denílson Monteiro.
-FR : Fait par la diaspora et par le Cap-Vert. Organisation : Yanick Silva, Álvaro et Denílson Monteiro.
+**17 · O que vais encontrar**
+PT: Quatro razões para estares na sala a 4 de janeiro: informação direta das entidades, casos reais de quem já investiu, negócios e parcerias frente a frente e uma rede que continua depois do evento.
+EN: Four reasons to be in the room on January 4: first-hand information from the institutions, real cases from people who invested, face-to-face business and partnerships, and a network that lasts.
+FR : Quatre raisons d'être dans la salle le 4 janvier : l'information directe des institutions, des cas réels de ceux qui ont investi, des affaires et partenariats en face à face, et un réseau qui dure.
 
 **18 · Procuramos parceiros**
 PT: Empresas, bancos e instituições: queremos a vossa marca na sala onde a diáspora decide investir. Falem connosco por mensagem privada.

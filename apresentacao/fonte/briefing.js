@@ -38,19 +38,19 @@ const ISL = [ // name, lon, lat, rx, ry, rot
   ['São Nicolau', -24.27, 16.6, .2, .06, -12], ['Sal', -22.93, 16.73, .06, .13, 0], ['Boa Vista', -22.82, 16.1, .16, .14, 10],
   ['Maio', -23.18, 15.22, .08, .1, 0], ['Santiago', -23.62, 15.08, .14, .23, 15], ['Fogo', -24.38, 14.93, .1, .1, 0], ['Brava', -24.7, 14.85, .05, .05, 0]];
 function constellation(ox, oy, k, targets, opt = {}) {
-  const P = ISL.map(([n, lon, lat, rx, ry, rot]) => ({ n, x: ox + (lon + 25.4) * k, y: oy + (17.3 - lat) * k, rx: rx * k, ry: ry * k, rot }));
+  const P = ISL.map(([n, lon, lat, rx, ry, rot]) => ({ n, x: ox + (lon + 25.4) * k, y: oy + (17.3 - lat) * k, rx: rx * k * 1.7, ry: ry * k * 1.7, rot }));
   const by = Object.fromEntries(P.map(p => [p.n, p]));
   let s = '';
   // inter-island network
   const links = [['Santo Antão', 'São Nicolau'], ['São Vicente', 'Sal'], ['São Nicolau', 'Boa Vista'], ['Sal', 'Boa Vista'], ['Boa Vista', 'Maio'], ['Maio', 'Santiago'], ['Santiago', 'Fogo'], ['Fogo', 'Brava'], ['São Nicolau', 'Santiago']];
-  for (const [a, b] of links) s += `<line x1="${by[a].x}" y1="${by[a].y}" x2="${by[b].x}" y2="${by[b].y}" stroke="${opt.net || SKY}" stroke-width="2" opacity=".7"/>`;
+  for (const [a, b] of links) s += `<line x1="${by[a].x}" y1="${by[a].y}" x2="${by[b].x}" y2="${by[b].y}" stroke="${opt.net || '#9DB9F2'}" stroke-width="3.5" opacity=".95"/>`;
   // diaspora arcs from Praia
   const pr = { x: by['Santiago'].x + .03 * k, y: by['Santiago'].y + .17 * k };
   for (const [tx, ty, bend = 0.22] of targets) {
     const mx = (pr.x + tx) / 2, my = (pr.y + ty) / 2, dx = tx - pr.x, dy = ty - pr.y;
     const cx = mx - dy * bend, cy = my + dx * bend;
-    s += `<path d="M${pr.x},${pr.y} Q${cx},${cy} ${tx},${ty}" fill="none" stroke="${L}" stroke-width="${opt.arc || 3}"/>`;
-    s += disc(tx, ty, opt.dot || 8, L);
+    s += `<path d="M${pr.x},${pr.y} Q${cx},${cy} ${tx},${ty}" fill="none" stroke="${L}" stroke-width="${opt.arc || 5}"/>`;
+    s += disc(tx, ty, opt.dot || 11, L);
   }
   for (const p of P) s += `<ellipse cx="${p.x}" cy="${p.y}" rx="${p.rx}" ry="${p.ry}" transform="rotate(${p.rot} ${p.x} ${p.y})" fill="${opt.isl || CR}"/>`;
   for (const p of P) s += disc(p.x, p.y, 5, opt.node || '#FFFFFF');
@@ -91,7 +91,7 @@ async function icon(Comp, color) {
   pres.addSection({ title: 'Abertura' });
   let s = pres.addSlide({ masterName: 'IMPACTO', sectionTitle: 'Abertura' });
   s.background = { data: await png(svg(N,
-    band(1850, 1250, 760, 110, B3) + band(1850, 1250, 640, 80, L) + band(1850, 1250, 525, 100, CR) + band(1850, 1250, 400, 90, B2) + disc(1850, 1250, 330, MB, .55) +
+    band(1850, 1380, 760, 110, B3) + band(1850, 1380, 640, 80, L) + band(1850, 1380, 525, 100, CR) + band(1850, 1380, 400, 90, B2) + disc(1850, 1380, 330, MB, .55) +
     waves(0, 640, 1000, 4, 16, 9, 260, SKY, .28) +
     constellation(1180, 70, 185, [[1925, 60, -0.18], [1925, 420, 0.15], [1080, 20, 0.2]]))) };
   s.addImage({ data: SYM_E, x: 0.8, y: 0.38, w: 1.15, h: 1.15 * SAR, altText: 'Símbolo Conecta Diáspora' });
@@ -270,15 +270,14 @@ async function icon(Comp, color) {
   pres.addSection({ title: 'Fecho' });
   s = pres.addSlide({ masterName: 'IMPACTO', sectionTitle: 'Fecho' });
   s.background = { data: await png(svg(N,
-    band(1700, 1180, 640, 95, CR) + band(1700, 1180, 525, 75, L) + band(1700, 1180, 420, 85, B3) + disc(1700, 1180, 340, B2) +
+    band(1700, 1300, 640, 95, CR) + band(1700, 1300, 525, 75, L) + band(1700, 1300, 420, 85, B3) + disc(1700, 1300, 340, B2) +
     constellation(1230, 60, 165, [[1925, 80, -0.18], [1080, 30, 0.2]]) + waves(0, 700, 1000, 4, 16, 9, 260, SKY, .25))) };
   label(s, 'SEJA PARCEIRO DA PRIMEIRA EDIÇÃO', 0.8, 0.75, C.accent1, 7);
   H(s, [{ text: 'DA DIÁSPORA', options: { color: C.background2, breakLine: true } }, { text: 'A CABO VERDE.', options: { color: C.background2, breakLine: true } },
     { text: 'IDEIAS QUE', options: { color: C.accent1, breakLine: true } }, { text: 'NOS LIGAM.', options: { color: C.accent1 } }],
     { x: 0.8, y: 1.15, w: 6.6, h: 4.0, fontSize: 66, lineSpacingMultiple: 0.95, valign: 'top' });
-  label(s, 'ORGANIZAÇÃO', 0.8, 5.4, C.accent1);
-  T(s, 'Yanick Silva  ·  Álvaro  ·  Denílson Monteiro', { x: 0.8, y: 5.75, w: 6.5, h: 0.4, fontSize: 18, bold: true, color: C.background1 });
-  T(s, '[Telefone]  ·  [E-mail]', { x: 0.8, y: 6.2, w: 6.5, h: 0.4, fontSize: 16, color: C.accent6 });
+  label(s, 'CONTACTO', 0.8, 5.55, C.accent1);
+  T(s, '[Telefone]  ·  [E-mail]', { x: 0.8, y: 5.95, w: 6.5, h: 0.4, fontSize: 18, bold: true, color: C.background1 });
   s.addImage({ data: LOGO_E, x: 0.66, y: 6.58, w: 2.0, h: 2.0 * LAR, altText: 'Logótipo Conecta Diáspora' });
 
   await pres.writeFile({ fileName: OUT });

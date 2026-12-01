@@ -6,8 +6,8 @@ pres.title = 'Conecta Diáspora 2027 · Crachás editáveis';
 for (const cat of ['PARTICIPANTE', 'ORADOR', 'ORGANIZAÇÃO', 'PARCEIRO', 'IMPRENSA', 'STAFF']) {
   const s = pres.addSlide();
   s.background = { data: 'image/png;base64,' + fs.readFileSync(path.join(BG, cat + '.png')).toString('base64') };
-  s.addText('NOME APELIDO', { x: mm(16), y: mm(74), w: mm(80), h: mm(14), fontFace: 'Anton', fontSize: 30, color: '012776', margin: 0, fit: 'shrink', valign: 'bottom' });
-  s.addText('Empresa · País', { x: mm(16), y: mm(90), w: mm(80), h: mm(9), fontFace: 'Inter', bold: true, fontSize: 13, color: '36659E', margin: 0, valign: 'top' });
+  s.addText('NOME APELIDO', { x: mm(8), y: mm(56), w: mm(90), h: mm(15), fontFace: 'Anton', fontSize: 31, color: 'FCF5E2', margin: 0, fit: 'shrink', valign: 'bottom', align: 'center' });
+  s.addText('Empresa · País', { x: mm(8), y: mm(73), w: mm(90), h: mm(8), fontFace: 'Inter', bold: true, fontSize: 13, color: '6E98E8', margin: 0, valign: 'top', align: 'center' });
   s.addNotes('Duplique este diapositivo para cada pessoa e escreva o nome e a empresa. Tamanho: 100 x 140 mm + 3 mm de sangria. Exportar em PDF para a gráfica.');
 }
 pres.writeFile({ fileName: OUT }).then(() => console.log('ok'));

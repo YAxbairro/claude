@@ -18,11 +18,11 @@ function waves(x0, x1, y0, n, gap, amp, period, c, o, sw = 2) {
 }
 const ISL = [[-25.17, 17.05, .22, .13, -20], [-24.97, 16.84, .1, .06, 0], [-24.75, 16.76, .045, .03, 0], [-24.27, 16.6, .2, .06, -12], [-22.93, 16.73, .06, .13, 0], [-22.82, 16.1, .16, .14, 10], [-23.18, 15.22, .08, .1, 0], [-23.62, 15.08, .14, .23, 15], [-24.38, 14.93, .1, .1, 0], [-24.7, 14.85, .05, .05, 0]];
 function constellation(ox, oy, k, targets, u = 1, o = {}) {
-  const P = ISL.map(([lon, lat, rx, ry, rot]) => ({ x: ox + (lon + 25.4) * k, y: oy + (17.3 - lat) * k, rx: rx * k, ry: ry * k, rot }));
+  const P = ISL.map(([lon, lat, rx, ry, rot]) => ({ x: ox + (lon + 25.4) * k, y: oy + (17.3 - lat) * k, rx: rx * k * 1.7, ry: ry * k * 1.7, rot }));
   let s = ''; const links = [[0, 3], [1, 4], [3, 5], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [3, 7]];
-  for (const [a, b] of links) s += `<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${o.net || SKY}" stroke-width="${2 * u}" opacity=".7"/>`;
+  for (const [a, b] of links) s += `<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${o.net || '#9DB9F2'}" stroke-width="${3.5 * u}" opacity=".95"/>`;
   const pr = { x: P[7].x + .03 * k, y: P[7].y + .17 * k };
-  for (const [tx, ty, bend = .2] of targets) { const mx = (pr.x + tx) / 2, my = (pr.y + ty) / 2, dx = tx - pr.x, dy = ty - pr.y; s += `<path d="M${pr.x},${pr.y} Q${mx - dy * bend},${my + dx * bend} ${tx},${ty}" fill="none" stroke="${o.arc || L}" stroke-width="${3 * u}"/>` + disc(tx, ty, 8 * u, o.arc || L); }
+  for (const [tx, ty, bend = .2] of targets) { const mx = (pr.x + tx) / 2, my = (pr.y + ty) / 2, dx = tx - pr.x, dy = ty - pr.y; s += `<path d="M${pr.x},${pr.y} Q${mx - dy * bend},${my + dx * bend} ${tx},${ty}" fill="none" stroke="${o.arc || L}" stroke-width="${5 * u}"/>` + disc(tx, ty, 11 * u, o.arc || L); }
   for (const p of P) s += `<ellipse cx="${p.x}" cy="${p.y}" rx="${p.rx}" ry="${p.ry}" transform="rotate(${p.rot} ${p.x} ${p.y})" fill="${o.isl || CR}"/>`;
   for (const p of P) s += disc(p.x, p.y, 4 * u, o.pt || W);
   return s + disc(pr.x, pr.y, 10 * u, o.arc || L) + band(pr.x, pr.y, 18 * u, 3 * u, o.arc || L, .8);
@@ -153,27 +153,33 @@ async function out(dir, name, w, h, bg, body, o = {}) {
 
   // ================= 03 CRACHÁS =================
   // 100 x 140 mm + 3 mm sangria; zona do furo/clip em cima (até 18 mm)
-  const CATS = [['PARTICIPANTE', SKY, N], ['ORADOR', L, N], ['ORGANIZAÇÃO', N, L], ['PARCEIRO', MB, CR], ['IMPRENSA', B3, CR], ['STAFF', MUTED, N]];
-  const badge = (cat, bc, tc, name = true) => {
-    const W_ = 106, H_ = 146;
-    let s = rect(0, 0, W_, 62, N) + band(106, 0, 40, 6, L) + band(106, 0, 31, 4, B3) + disc(106, 0, 25, B2);
-    s += rect(41, 8, 24, 5, CR, 2.5, 'opacity=".25"'); // marca do furo
-    s += L1('logo-horizontal-sobre-escuro', 13, 22, 60);
-    s += T(16, 56, '4 JAN 2027 · CIDADE DA PRAIA', { size: 3.6, weight: 700, color: SKY, ls: .5 });
-    if (name) s += D(16, 86, 'NOME APELIDO', 11, N) + T(16, 96, 'Empresa · País', { size: 5, weight: 600, color: MB });
-    s += waves(0, 106, 110, 3, 2.4, 1.2, 40, SKY, .35, .3);
-    s += rect(0, 118, W_, 28, bc) + T(53, 136, cat, { font: 'Anton', size: 11, color: tc, anchor: 'middle', ls: 1 });
+  const CATS = [['PARTICIPANTE', SKY, N], ['ORADOR', L, N], ['ORGANIZAÇÃO', CR, N], ['PARCEIRO', B3, CR], ['IMPRENSA', 'outline', L], ['STAFF', MUTED, N]];
+  const badge = (cat, bc, tc, name = true, partner = null) => {
+    const W_ = 106, H_ = 146, cx = 53, outline = bc === 'outline';
+    const col = outline ? L : bc;
+    let s = rect(0, 0, W_, H_, N);
+    // anéis do símbolo em tom sobre tom, com um arco na cor da categoria
+    s += band(36, 160, 31, 6.5, B2) + band(70, 160, 31, 6.5, B2) + band(70, 160, 31, 1.3, col);
+    s += rect(41, 8, 24, 5, CR, 2.5, 'opacity=".18"'); // marca do furo
+    s += L1('logo-horizontal-sobre-escuro', cx - 27, 20, 54);
+    s += rect(cx - 5, 50, 10, .7, L, .35);
+    if (name) s += D(cx, 69, 'NOME APELIDO', 11.5, CR, { anchor: 'middle' }) + T(cx, 77.5, 'Empresa · País', { size: 4.8, weight: 600, color: SKY, anchor: 'middle' });
+    s += outline ? rect(cx - 23, 86, 46, 9, 'none', 4.5, `stroke="${L}" stroke-width=".5"`) : rect(cx - 23, 86, 46, 9, bc, 4.5);
+    s += T(cx, 92.4, cat, { font: 'Anton', size: 5.6, color: tc, anchor: 'middle', ls: .9 });
+    let yd = 110;
+    if (partner) { s += T(cx, 105, 'PARCEIRO PRINCIPAL', { size: 2.5, weight: 800, color: MUTED, anchor: 'middle', ls: .5 }) + partner(cx - 11, 107, 22); yd = 123; }
+    s += T(cx, yd, '4 JAN 2027 · CIDADE DA PRAIA', { size: 3.2, weight: 700, color: SKY, anchor: 'middle', ls: .5 });
     return [W_, H_, s];
   };
   fs.mkdirSync(path.join(__dirname, 'badge-bg'), { recursive: true });
-  for (const [cat, bc, tc] of CATS) { const [w0, h0, s0] = badge(cat, bc, tc, false); await sharp(Buffer.from(svgDoc(w0, h0, CR, s0)), { density: 600 }).resize({ width: 1252 }).png().toFile(path.join(__dirname, 'badge-bg', cat + '.png')); }
-  for (const [cat, bc, tc] of CATS) { const [w, h, s] = badge(cat, bc, tc); await out('03-crachas', 'cracha-' + cat.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), w, h, CR, s, { pdf: true, png: 600 }); }
+  for (const [cat, bc, tc] of CATS) { const [w0, h0, s0] = badge(cat, bc, tc, false); await sharp(Buffer.from(svgDoc(w0, h0, N, s0)), { density: 600 }).resize({ width: 1252 }).png().toFile(path.join(__dirname, 'badge-bg', cat + '.png')); }
+  for (const [cat, bc, tc] of CATS) { const [w, h, s] = badge(cat, bc, tc); await out('03-crachas', 'cracha-' + cat.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), w, h, N, s, { pdf: true, png: 600 }); }
   {
     const W_ = 106, H_ = 146;
-    let s = rect(0, 0, W_, H_, N) + constellation(28, 12, 19, [[104, 12, -.2]], .14) + L1('simbolo-sobre-escuro-recortado', 33, 72, 40);
-    s += T(53, 112, '#ConectaDiaspora', { size: 5, weight: 700, color: L, anchor: 'middle' });
-    s += T(53, 122, 'Wi-Fi: [rede] · [palavra-passe]', { size: 3.6, color: MUTED, anchor: 'middle' });
-    s += T(53, 130, 'Programa: [link ou QR]', { size: 3.6, color: MUTED, anchor: 'middle' });
+    let s = rect(0, 0, W_, H_, N) + band(36, 160, 31, 6.5, B2) + band(70, 160, 31, 6.5, B2) + constellation(16.5, 18, 26, [[104, 14, -.2], [2, 40, .2]], .16);
+    s += T(53, 96, '#ConectaDiaspora', { size: 5.2, weight: 700, color: L, anchor: 'middle' });
+    s += T(53, 106, 'Wi-Fi: [rede] · [palavra-passe]', { size: 3.6, color: MUTED, anchor: 'middle' });
+    s += T(53, 113, 'Programa: [link ou QR]', { size: 3.6, color: MUTED, anchor: 'middle' });
     await out('03-crachas', 'cracha-verso', W_, H_, N, s, { pdf: true, png: 600 });
   }
   // Fita (lanyard) 20 x 900 mm
@@ -259,7 +265,7 @@ async function out(dir, name, w, h, bg, body, o = {}) {
     s += `<path d="M180,1150 Q180,920 380,920 Q580,920 580,1150 Z" fill="${N}"/><path d="M160,1150 Q380,1110 680,1190 Q600,1230 160,1180 Z" fill="${B2}"/>` + L1('simbolo-sobre-escuro-recortado', 320, 1000, 120).replace(new RegExp(CR, 'gi'), L);
     s += T(400, 1330, 'Boné (bordado)', { size: 30, weight: 700, color: N, anchor: 'middle' });
     // crachá + fita
-    s += `<path d="M980,860 L1060,1060 M1240,860 L1160,1060" stroke="${N}" stroke-width="26"/>` + `<svg x="1033" y="1040" width="154" height="212" viewBox="0 0 106 146">${rect(0, 0, 106, 146, CR)}${badge('ORADOR', L, N)[2]}</svg>`;
+    s += `<path d="M980,860 L1060,1060 M1240,860 L1160,1060" stroke="${N}" stroke-width="26"/>` + `<svg x="1033" y="1040" width="154" height="212" viewBox="0 0 106 146">${badge('ORADOR', L, N)[2]}</svg>`;
     s += T(1300, 1180, 'Crachá + fita', { size: 30, weight: 700, color: N });
     // autocolantes
     s += disc(1800, 1040, 90, N) + L1('simbolo-sobre-escuro-recortado', 1735, 1000, 130) + rect(1920, 980, 380, 80, N, 40) + T(2110, 1033, 'IDEIAS QUE NOS LIGAM.', { font: 'Anton', size: 34, color: L, anchor: 'middle' }) + rect(1930, 1090, 200, 64, L, 32) + T(2030, 1130, 'SOU DA DIÁSPORA', { size: 18, weight: 800, color: N, anchor: 'middle' });
@@ -305,11 +311,10 @@ async function out(dir, name, w, h, bg, body, o = {}) {
     D(66, 470, ['MARCA ALGUÉM', 'QUE VEM PASSAR', 'O FIM DO ANO', 'A CABO VERDE.'], 112, N, { lh: 1.02 }) +
     T(72, 980, ['Está cá a 4 de janeiro?', 'Então tem de estar na sala.'], { size: 40, weight: 700, color: N, lh: 1.3 }) +
     T(72, 1150, '4 JAN 2027 · CIDADE DA PRAIA', { size: 32, weight: 700, color: N, ls: 3 }));
-  await out(R, '17-quem-organiza', 1080, 1350, N,
-    constellation(560, 120, 150, [[1085, 120, -.2]]) + head() + lbl(70, 560, 'QUEM ORGANIZA', L, 28) +
-    D(66, 700, ['FEITO PELA', 'DIÁSPORA E POR', 'CABO VERDE.'], 100, CR, { lh: 1.03 }) +
-    ['Yanick Silva', 'Álvaro', 'Denílson Monteiro'].map((n, k) => disc(100, 1020 + k * 80, 12, L) + T(135, 1032 + k * 80, n, { size: 40, weight: 700, color: W })).join('') +
-    T(70, 1290, 'Conecta Diáspora 2027 · 4 JAN · Praia', { size: 24, color: MUTED }));
+  await out(R, '17-o-que-vais-encontrar', 1080, 1350, N,
+    constellation(560, 120, 150, [[1085, 120, -.2]]) + head() + lbl(70, 560, 'O QUE VAIS ENCONTRAR', L, 28) +
+    D(66, 690, ['QUATRO RAZÕES', 'PARA ESTARES', 'NA SALA.'], 100, CR, { lh: 1.03 }) +
+    [['Informação direta', 'As entidades explicam como investir e que apoios existem.'], ['Casos reais', 'Quem já investiu conta o que funcionou.'], ['Negócios e parcerias', 'Investidores da diáspora e projetos locais, frente a frente.'], ['Um elo permanente', 'Uma rede que continua depois de 4 de janeiro.']].map(([h, d], k) => { const y = 1000 + k * 82; return disc(92, y - 10, 11, L) + T(125, y, h, { size: 32, weight: 800, color: W }) + T(125, y + 34, d, { size: 23, color: MUTED }); }).join(''));
   await out(R, '18-procuramos-parceiros', 1080, 1350, N,
     band(540, 1720, 520, 80, B3) + band(540, 1720, 425, 60, L) + band(540, 1720, 340, 70, CR) + disc(540, 1720, 270, B2) + head() +
     lbl(70, 330, 'PARCEIROS · PARTNERS · PARTENAIRES', L, 24) + D(66, 470, ['A TUA MARCA', 'NA SALA ONDE', 'A DIÁSPORA', 'DECIDE INVESTIR.'], 100, CR, { lh: 1.03 }) +

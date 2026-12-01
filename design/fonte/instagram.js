@@ -13,11 +13,11 @@ function waves(x0, x1, y0, n, gap, amp, period, c, o, sw = 2) { let s = ''; for 
 function ridge(x0, x1, base, pk, c, o = 1) { let d = `M${x0},${base + 600} L${x0},${base}`; for (const p of [...pk, [x1, base]]) d += ` L${p[0]},${p[1]}`; return `<path d="${d} L${x1},${base + 600} Z" fill="${c}" opacity="${o}"/>`; }
 const ISL = [[-25.17, 17.05, .22, .13, -20], [-24.97, 16.84, .1, .06, 0], [-24.75, 16.76, .045, .03, 0], [-24.27, 16.6, .2, .06, -12], [-22.93, 16.73, .06, .13, 0], [-22.82, 16.1, .16, .14, 10], [-23.18, 15.22, .08, .1, 0], [-23.62, 15.08, .14, .23, 15], [-24.38, 14.93, .1, .1, 0], [-24.7, 14.85, .05, .05, 0]];
 function constellation(ox, oy, k, targets, o = {}) {
-  const P = ISL.map(([lon, lat, rx, ry, rot]) => ({ x: ox + (lon + 25.4) * k, y: oy + (17.3 - lat) * k, rx: rx * k, ry: ry * k, rot }));
+  const P = ISL.map(([lon, lat, rx, ry, rot]) => ({ x: ox + (lon + 25.4) * k, y: oy + (17.3 - lat) * k, rx: rx * k * 1.7, ry: ry * k * 1.7, rot }));
   let s = ''; const links = [[0, 3], [1, 4], [3, 5], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [3, 7]];
-  for (const [a, b] of links) s += `<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${o.net || SKY}" stroke-width="2" opacity=".7"/>`;
+  for (const [a, b] of links) s += `<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${o.net || '#9DB9F2'}" stroke-width="3.5" opacity=".95"/>`;
   const pr = { x: P[7].x + .03 * k, y: P[7].y + .17 * k };
-  for (const [tx, ty, bend = .2] of targets) { const mx = (pr.x + tx) / 2, my = (pr.y + ty) / 2, dx = tx - pr.x, dy = ty - pr.y; s += `<path d="M${pr.x},${pr.y} Q${mx - dy * bend},${my + dx * bend} ${tx},${ty}" fill="none" stroke="${L}" stroke-width="${o.arc || 3}"/>` + disc(tx, ty, o.dot || 8, L); }
+  for (const [tx, ty, bend = .2] of targets) { const mx = (pr.x + tx) / 2, my = (pr.y + ty) / 2, dx = tx - pr.x, dy = ty - pr.y; s += `<path d="M${pr.x},${pr.y} Q${mx - dy * bend},${my + dx * bend} ${tx},${ty}" fill="none" stroke="${L}" stroke-width="${o.arc || 5}"/>` + disc(tx, ty, o.dot || 11, L); }
   for (const p of P) s += `<ellipse cx="${p.x}" cy="${p.y}" rx="${p.rx}" ry="${p.ry}" transform="rotate(${p.rot} ${p.x} ${p.y})" fill="${o.isl || CR}"/>`;
   for (const p of P) s += disc(p.x, p.y, 4, W);
   return s + disc(pr.x, pr.y, 10, L) + band(pr.x, pr.y, 18, 3, L, .8);
