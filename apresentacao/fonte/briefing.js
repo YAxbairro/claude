@@ -5,6 +5,9 @@ const sharp = require('sharp');
 const fa = require('react-icons/fa6');
 const { applyTheme } = require('/root/.claude/skills/synced/697f35d2-71f8-488a-bf0b-d050bb861829_51ef8d69-e975-4c85-b071-ead1057c1bf2/pptx/scripts/apply_theme.js');
 const OUT = process.argv[2];
+const LOGO = '/home/user/claude/design/logo/';
+const lp = f => 'image/png;base64,' + require('fs').readFileSync(LOGO + f).toString('base64');
+const SYM_E = lp('simbolo-sobre-escuro-recortado.png'), SYM_C = lp('simbolo-sobre-claro-recortado.png'), LOGO_E = lp('logo-horizontal-sobre-escuro.png');
 
 const N = '#012776', B2 = '#0A3A9E', B3 = '#1E56C8', MB = '#36659E', SKY = '#6E98E8', L = '#ECFA4D', CR = '#FCF5E2';
 const THEME = { name: 'Conecta Diaspora', headFontFace: 'Impact', bodyFontFace: 'Calibri',
@@ -70,10 +73,12 @@ async function icon(Comp, color) {
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
 
-  const foot = (c) => ({ text: { text: 'CONECTA DIÁSPORA  ·  2027', options: { x: 0.8, y: 7.0, w: 4, h: 0.25, fontSize: 9, bold: true, charSpacing: 4, color: c, margin: 0, fontFace: 'Calibri' } } });
+  const SAR = 0.642, LAR = 0.411; // height / width of the symbol and horizontal logo PNGs
+  const footSym = (d) => ({ image: { data: d, x: 0.8, y: 6.98, w: 0.46, h: 0.46 * SAR } });
+  const foot = (c) => ({ text: { text: 'CONECTA DIÁSPORA  ·  2027', options: { x: 1.38, y: 7.0, w: 4, h: 0.25, fontSize: 9, bold: true, charSpacing: 4, color: c, margin: 0, fontFace: 'Calibri' } } });
   const titlePh = (c) => ({ placeholder: { options: { name: 'title', type: 'title', x: 0.8, y: 0.85, w: 11.5, h: 0.9, fontSize: 44, color: c, fontFace: 'Impact', align: 'left', valign: 'top', margin: 0 }, text: '' } });
-  pres.defineSlideMaster({ title: 'ESCURO', background: { color: C.text2 }, objects: [foot(C.accent5), titlePh(C.background2)] });
-  pres.defineSlideMaster({ title: 'CREME', background: { color: C.background2 }, objects: [foot(C.accent4), titlePh(C.text2)] });
+  pres.defineSlideMaster({ title: 'ESCURO', background: { color: C.text2 }, objects: [footSym(SYM_E), foot(C.accent5), titlePh(C.background2)] });
+  pres.defineSlideMaster({ title: 'CREME', background: { color: C.background2 }, objects: [footSym(SYM_C), foot(C.accent4), titlePh(C.text2)] });
   pres.defineSlideMaster({ title: 'IMPACTO', background: { color: C.text2 }, objects: [] });
 
   const T = (s, text, o) => s.addText(text, { isTextBox: true, margin: 0, fontFace: 'Calibri', ...o });
@@ -89,11 +94,12 @@ async function icon(Comp, color) {
     band(1850, 1250, 760, 110, B3) + band(1850, 1250, 640, 80, L) + band(1850, 1250, 525, 100, CR) + band(1850, 1250, 400, 90, B2) + disc(1850, 1250, 330, MB, .55) +
     waves(0, 640, 1000, 4, 16, 9, 260, SKY, .28) +
     constellation(1180, 70, 185, [[1925, 60, -0.18], [1925, 420, 0.15], [1080, 20, 0.2]]))) };
-  label(s, 'BRIEFING DO EVENTO', 0.8, 0.75, C.accent1);
-  H(s, 'CONECTA', { x: 0.8, y: 1.2, w: 6.4, h: 1.45, fontSize: 104, color: C.background2 });
-  H(s, 'DIÁSPORA', { x: 0.8, y: 2.72, w: 6.4, h: 1.45, fontSize: 104, color: C.accent1 });
-  T(s, '2  0  2  7', { x: 0.8, y: 4.25, w: 4, h: 0.5, fontSize: 30, color: C.background1, charSpacing: 6 });
-  T(s, 'Investimento, empreendedorismo e networking entre Cabo Verde e a sua diáspora', { x: 0.8, y: 4.95, w: 6.3, h: 0.85, fontSize: 22, bold: true, color: C.background1, valign: 'top' });
+  s.addImage({ data: SYM_E, x: 0.8, y: 0.38, w: 1.15, h: 1.15 * SAR, altText: 'Símbolo Conecta Diáspora' });
+  label(s, 'BRIEFING DO EVENTO', 2.2, 0.62, C.accent1);
+  H(s, 'CONECTA', { x: 0.8, y: 1.42, w: 6.4, h: 1.45, fontSize: 104, color: C.background2 });
+  H(s, 'DIÁSPORA', { x: 0.8, y: 2.9, w: 6.4, h: 1.45, fontSize: 104, color: C.accent1 });
+  T(s, '2  0  2  7', { x: 0.8, y: 4.42, w: 4, h: 0.5, fontSize: 30, color: C.background1, charSpacing: 6 });
+  T(s, 'Investimento, empreendedorismo e networking entre Cabo Verde e a sua diáspora', { x: 0.8, y: 5.08, w: 6.3, h: 0.85, fontSize: 22, bold: true, color: C.background1, valign: 'top' });
   T(s, '4 DE JANEIRO DE 2027  ·  CIDADE DA PRAIA', { x: 0.8, y: 6.3, w: 6.5, h: 0.35, fontSize: 15, bold: true, charSpacing: 3, color: C.accent1 });
 
   // ---------- 2. DIMENSÃO DA DIÁSPORA ----------
@@ -273,6 +279,7 @@ async function icon(Comp, color) {
   label(s, 'ORGANIZAÇÃO', 0.8, 5.4, C.accent1);
   T(s, 'Yanick Silva  ·  Álvaro  ·  Denílson Monteiro', { x: 0.8, y: 5.75, w: 6.5, h: 0.4, fontSize: 18, bold: true, color: C.background1 });
   T(s, '[Telefone]  ·  [E-mail]', { x: 0.8, y: 6.2, w: 6.5, h: 0.4, fontSize: 16, color: C.accent6 });
+  s.addImage({ data: LOGO_E, x: 0.66, y: 6.58, w: 2.0, h: 2.0 * LAR, altText: 'Logótipo Conecta Diáspora' });
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);

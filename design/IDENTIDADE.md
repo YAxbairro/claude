@@ -12,6 +12,20 @@ Base: `cartaz_base.webp` (cartaz oficial da 1.ª edição). Todos os materiais (
 | Destaque ("DIÁSPORA", palavras-chave, traços) | Lima | `#ECFA4D` |
 | Texto claro e formas | Creme | `#FCF5E2` |
 
+## Logótipo
+
+Símbolo: dois arcos entrelaçados, Cabo Verde (esquerda) e Diáspora (direita), que se cruzam em baixo e se encontram em cima no **ponto de encontro**. Ficheiros em `design/logo/`.
+
+| Versão | Cabo Verde | Diáspora + ponto | Fundo |
+|---|---|---|---|
+| Escuro (principal) | Creme `#FCF5E2` | Lima `#ECFA4D` | Azul escuro `#012776` |
+| Claro | Azul escuro `#012776` | Azul médio `#36659E` | Creme `#FCF5E2` |
+| Branco / Azul | uma só cor | uma só cor | fotografia ou papel |
+
+- `logo-horizontal-*`, `logo-vertical-*` (com 2027), `simbolo-*`; `sobre-escuro` e `sobre-claro` são as mesmas versões sem fundo.
+- `simbolo-*-recortado`: símbolo sem margens, para rodapés e documentos.
+- Não mudar as cores, não deformar, não rodar. Margem mínima à volta: a altura do ponto.
+
 ## Tipografia
 
 - **Título** ("CONECTA DIÁSPORA"): sans-serif condensada, extra-negrito, em maiúsculas. Ex.: Anton, Bebas Neue ou Oswald Bold.

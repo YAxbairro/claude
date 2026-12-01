@@ -111,16 +111,20 @@ const LW = 380, LH = 380 * 0.392; // horizontal logo aspect (approx), refined be
     T(72, 1110, '4 JAN 2027 · CIDADE DA PRAIA', { size: 34, weight: 700, color: N, ls: 3 }) +
     T(72, 1170, 'Inscreve-te: link na bio', { size: 34, weight: 700, color: B3 })));
 
-  // ===== FEED 4: CONVIDADO (modelo) =====
-  const user = await icon(fa.FaUser, MB, 200);
+  // ===== FEED 4: CONVIDADO =====
+  const PH = '/home/user/claude/divulgacao/convidados/antonio-depina-recorte.png';
+  const phBuf = await sharp(PH).extract({ left: 150, top: 150, width: 1700, height: 1183 }).resize(1700).png().toBuffer();
+  const ph = 'data:image/png;base64,' + phBuf.toString('base64'); const phAR = 1183 / 1700;
+  const fade = (id, y0, y1) => `<defs><linearGradient id="${id}" x1="0" y1="${y0}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${N}" stop-opacity="0"/><stop offset="1" stop-color="${N}"/></linearGradient></defs><rect x="0" y="${y0}" width="1080" height="${y1 - y0 + 2}" fill="url(#${id})"/>`;
+  const BIO = 'Fundador da Scoutz e da Cabo Verde Basketball League';
   await save('04-convidado-antonio-de-pina', svg(1080, 1350, N,
-    band(540, 560, 300, 18, L) + band(540, 560, 340, 6, L, .5) + disc(540, 560, 280, CR) + img(user, 440, 450, 200, 200) +
-    T(540, 590 + 140, '[foto]', { size: 26, color: MB, anchor: 'middle' }) +
-    waves(0, 1080, 1250, 4, 16, 8, 240, SKY, .25) + lg('escuro', 50, 50, 300) +
-    lbl(540, 200, 'CONVIDADO CONFIRMADO', L, { anchor: 'middle' }) +
-    D(540, 1010, 'ANTÓNIO DE PINA', 120, CR, { anchor: 'middle' }) +
-    T(540, 1080, '[cargo · percurso em uma linha]', { size: 34, color: L, anchor: 'middle' }) +
-    T(540, 1200, '4 JAN 2027 · CIDADE DA PRAIA', { size: 30, weight: 700, color: W, anchor: 'middle', ls: 3 })));
+    band(540, 600, 360, 22, L) + band(540, 600, 410, 6, L, .5) + disc(540, 600, 330, B2) +
+    img(ph, 40, 330, 1000, 1000 * phAR) + fade('f4', 860, 1030) + `<rect x="0" y="1030" width="1080" height="320" fill="${N}"/>` +
+    lg('escuro', 50, 50, 300) + lbl(1030, 110, 'CONVIDADO CONFIRMADO', L, { anchor: 'end', size: 24 }) +
+    D(540, 1090, 'ANTÓNIO DE PINA', 112, CR, { anchor: 'middle' }) +
+    T(540, 1150, BIO, { size: 32, weight: 600, color: L, anchor: 'middle' }) +
+    T(540, 1196, 'Empreendedor da diáspora · EUA ↔ Cabo Verde', { size: 26, color: '#C9D3E8', anchor: 'middle' }) +
+    T(540, 1280, '4 JAN 2027 · CIDADE DA PRAIA', { size: 30, weight: 700, color: W, anchor: 'middle', ls: 3 })));
 
   // ===== STORIES (1080x1920) =====
   await save('05-story-lancamento', svg(1080, 1920, N,
@@ -134,10 +138,11 @@ const LW = 380, LH = 380 * 0.392; // horizontal logo aspect (approx), refined be
     `<rect x="70" y="1560" width="480" height="120" rx="60" fill="none" stroke="${L}" stroke-width="4" stroke-dasharray="14 12"/>` +
     T(310, 1633, 'colocar aqui o link', { size: 28, color: L, anchor: 'middle', style: 'italic' })));
   await save('06-story-convidado', svg(1080, 1920, N,
-    band(540, 820, 360, 20, L) + disc(540, 820, 330, CR) + img(user, 420, 700, 240, 240) +
-    lg('escuro', 50, 90, 360) + lbl(540, 380, 'CONVIDADO CONFIRMADO', L, { anchor: 'middle' }) +
-    D(540, 1340, 'ANTÓNIO', 150, CR, { anchor: 'middle' }) + D(540, 1490, 'DE PINA', 150, L, { anchor: 'middle' }) +
-    T(540, 1570, '[cargo · percurso em uma linha]', { size: 34, color: W, anchor: 'middle' }) +
-    T(540, 1720, '4 JAN 2027 · PRAIA', { size: 32, weight: 700, color: SKY, anchor: 'middle', ls: 3 }) +
-    waves(0, 1080, 1820, 4, 16, 8, 240, SKY, .25)));
+    band(540, 800, 430, 24, L) + band(540, 800, 490, 6, L, .5) + disc(540, 800, 400, B2) +
+    img(ph, -40, 420, 1160, 1160 * phAR) + fade('f6', 1040, 1240) + `<rect x="0" y="1240" width="1080" height="680" fill="${N}"/>` +
+    lg('escuro', 50, 90, 360) + lbl(540, 330, 'CONVIDADO CONFIRMADO', L, { anchor: 'middle' }) +
+    D(540, 1390, 'ANTÓNIO', 150, CR, { anchor: 'middle' }) + D(540, 1540, 'DE PINA', 150, L, { anchor: 'middle' }) +
+    T(540, 1615, ['Fundador da Scoutz e da', 'Cabo Verde Basketball League'], { size: 36, weight: 600, color: W, anchor: 'middle', lh: 1.3 }) +
+    T(540, 1770, '4 JAN 2027 · PRAIA', { size: 32, weight: 700, color: SKY, anchor: 'middle', ls: 3 }) +
+    waves(0, 1080, 1840, 4, 16, 8, 240, SKY, .25)));
 })();

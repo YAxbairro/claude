@@ -31,7 +31,7 @@ No primeiro dia, publiquem três posts para o perfil não ficar vazio. No Instag
 | Dia 1, de manhã | Carrossel "Cabo Verde é maior do que as suas ilhas" (6 imagens, por ordem) | `03-carrossel-1` a `03-carrossel-6` |
 | Dia 1, à tarde | O que é | `02-o-que-e` |
 | Dia 1, à noite | Inscrições abertas + story | `01-lancamento` + `05-story-lancamento` |
-| Quando tiverem a foto | Convidado António de Pina + story | `04-convidado-antonio-de-pina` + `06-story-convidado` |
+| Dia 3 | Convidado António de Pina + story | `04-convidado-antonio-de-pina` + `06-story-convidado` |
 | Todos os dias | Stories de interação (secção 5) | — |
 
 Horários que costumam resultar: 12h–13h e 19h–21h na hora de Cabo Verde. Para apanhar os EUA, também perto das 23h.
@@ -116,22 +116,30 @@ L'envie d'investir existe. Ouvrons le chemin.
 Fontes / Sources: Banco de Cabo Verde, INE, Banco Mundial, Ministério das Comunidades.
 #ConectaDiaspora #CaboVerde #CapeVerde #CapVert #Diaspora #Remessas #Turismo
 
-### Post 04: Convidado confirmado (completar antes de publicar)
+### Post 04: Convidado confirmado
 
 PT 🇨🇻
 PRIMEIRO CONVIDADO CONFIRMADO 🎤
-António de Pina junta-se ao Conecta Diáspora 2027. **[1–2 frases: percurso e o que vai partilhar.]**
+António de Pina junta-se ao Conecta Diáspora 2027.
+Cabo-verdiano da diáspora nos EUA, foi jogador profissional na Europa e fundou a Overseas Basketball Connection, a Scoutz e a Cabo Verde Basketball League, a primeira liga profissional de basquetebol do país (2021).
+Um exemplo de quem já transformou ligação em investimento.
 📅 4 JAN 2027 · 📍 Praia · 👉 Inscrições pelo link na bio
 
 EN 🇬🇧
 FIRST SPEAKER CONFIRMED 🎤
-António de Pina joins Conecta Diáspora 2027. **[1–2 sentences.]**
+António de Pina joins Conecta Diáspora 2027.
+A Cape Verdean from the US diaspora and former pro player in Europe, he founded Overseas Basketball Connection, Scoutz and the Cabo Verde Basketball League, the country's first professional basketball league (2021).
+Proof that connection can become investment.
+📅 4 JAN 2027 · 📍 Praia · 👉 Registration: link in bio
 
 FR 🇫🇷
 PREMIER INTERVENANT CONFIRMÉ 🎤
-António de Pina rejoint Conecta Diáspora 2027. **[1–2 phrases.]**
+António de Pina rejoint Conecta Diáspora 2027.
+Cap-verdien de la diaspora aux États-Unis, ancien joueur professionnel en Europe, il a fondé Overseas Basketball Connection, Scoutz et la Cabo Verde Basketball League, la première ligue professionnelle de basket du pays (2021).
+La preuve que le lien peut devenir investissement.
+📅 4 JAN 2027 · 📍 Praia · 👉 Inscriptions : lien en bio
 
-#ConectaDiaspora #CaboVerde #Diaspora
+#ConectaDiaspora #CaboVerde #Diaspora #Basketball #Empreendedorismo
 
 ---
 
@@ -175,5 +183,6 @@ Inscription : https://form.jotform.com/263344011190041
 - [ ] Criar a conta e confirmar o @
 - [ ] Pôr a foto de perfil, a bio e o link
 - [ ] Fazer uma inscrição de teste no formulário e apagá-la depois
-- [ ] Pedir a foto e o cargo do António de Pina e completar o post 04 e o story do convidado
+- [x] Foto e percurso do António de Pina no post 04 e no story (fotos de Yanick Silva; fontes do percurso: Red Bull, 2022; Wikipédia)
+- [ ] Mostrar o post ao António antes de publicar e confirmar se prefere "António de Pina" ou "Antonio DePina"; marcar @therealantoniodepina
 - [ ] Quando o local for confirmado, atualizar "local a anunciar" nos posts seguintes
