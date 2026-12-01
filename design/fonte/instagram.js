@@ -145,4 +145,58 @@ const LW = 380, LH = 380 * 0.392; // horizontal logo aspect (approx), refined be
     T(540, 1615, ['Fundador da Scoutz e da', 'Cabo Verde Basketball League'], { size: 36, weight: 600, color: W, anchor: 'middle', lh: 1.3 }) +
     T(540, 1770, '4 JAN 2027 · PRAIA', { size: 32, weight: 700, color: SKY, anchor: 'middle', ls: 3 }) +
     waves(0, 1080, 1840, 4, 16, 8, 240, SKY, .25)));
+
+  // ===== FEED 07: CITAÇÃO DO CONVIDADO =====
+  const PR = '/home/user/claude/divulgacao/convidados/antonio-depina-retrato-recorte.png';
+  const prBuf = await sharp(PR).extract({ left: 0, top: 280, width: 1200, height: 1620 }).png().toBuffer();
+  const pr = 'data:image/png;base64,' + prBuf.toString('base64');
+  await save('07-citacao-antonio-de-pina', svg(1080, 1350, N,
+    band(860, 1180, 330, 20, L) + disc(860, 1180, 300, B2) + waves(0, 1080, 1290, 3, 16, 8, 240, SKY, .25) +
+    img(pr, 440, 560, 640, 640 * 1620 / 1200) +
+    lg('escuro', 50, 50, 300) + lbl(1030, 110, 'CONVIDADO', L, { anchor: 'end', size: 24 }) +
+    T(56, 440, '“', { font: 'Anton', size: 200, color: L }) +
+    T(70, 500, ['Não há razão para não', 'termos uma liga de', 'basquetebol em cada', 'país africano.”'], { size: 58, weight: 700, color: CR, lh: 1.22 }) +
+    D(70, 1000, ['ANTÓNIO', 'DE PINA'], 74, CR, { lh: 1.0 }) +
+    T(72, 1150, ['Fundador da Cabo Verde', 'Basketball League'], { size: 28, weight: 600, color: L, lh: 1.3 }) +
+    T(72, 1260, '4 JAN 2027 · PRAIA', { size: 26, weight: 700, color: W, ls: 3 })));
+
+  // ===== STORIES: CONTAGEM DECRESCENTE =====
+  for (const n of [34, 30, 21, 14, 7, 3, 1, 0]) {
+    const big = n === 0 ? 'HOJE' : String(n);
+    const top = n === 0 ? 'É' : n === 1 ? 'FALTA' : 'FALTAM';
+    const bot = n === 0 ? 'CONECTA DIÁSPORA' : n === 1 ? 'DIA' : 'DIAS';
+    await save(`08-contagem-${n === 0 ? 'hoje' : String(n).padStart(2, '0') + '-dias'}`, svg(1080, 1920, N,
+      band(1080, 1920, 620, 90, B3) + band(1080, 1920, 510, 70, L) + band(1080, 1920, 410, 80, CR) + disc(1080, 1920, 330, B2) +
+      waves(0, 1080, 300, 4, 16, 8, 240, SKY, .2) +
+      lg('escuro', 50, 90, 360) +
+      D(70, 640, top, 120, CR) +
+      D(52, n === 0 ? 1010 : 1130, big, n === 0 ? 330 : 520, L) +
+      D(70, n === 0 ? 1150 : 1290, bot, n === 0 ? 96 : 120, CR) +
+      T(72, 1400, '4 DE JANEIRO 2027 · CIDADE DA PRAIA', { size: 34, weight: 700, color: W, ls: 3 }) +
+      T(72, 1460, n === 0 ? 'Até já. Vemo-nos lá.' : 'Inscrições abertas · link na bio', { size: 34, color: L, weight: 700 })));
+  }
+
+  // ===== STORY 09: INSCRIÇÃO COM QR =====
+  const qr = b64('../../divulgacao/instagram/qr-inscricao.png');
+  await save('09-story-inscricao-qr', svg(1080, 1920, N,
+    constellation(560, 120, 150, [[1085, 120, -.2]]) +
+    lg('escuro', 50, 90, 360) +
+    lbl(70, 560, 'INSCRIÇÕES ABERTAS', L) +
+    D(66, 760, 'INSCREVE-TE', 170, CR) +
+    T(72, 840, 'Aponta a câmara ao código', { size: 36, color: '#C9D3E8' }) +
+    `<rect x="240" y="920" width="600" height="600" rx="36" fill="${CR}"/>` + img(qr, 270, 950, 540, 540) +
+    T(540, 1640, 'Gratuito · Lugares limitados', { size: 36, weight: 700, color: W, anchor: 'middle' }) +
+    T(540, 1700, 'Registration · Inscription', { size: 28, style: 'italic', color: SKY, anchor: 'middle' }) +
+    T(540, 1800, '4 JAN 2027 · CIDADE DA PRAIA', { size: 32, weight: 700, color: L, anchor: 'middle', ls: 3 })));
+
+  // ===== STORY 10: PERGUNTA AO CONVIDADO =====
+  await save('10-story-pergunta-antonio', svg(1080, 1920, N,
+    band(540, 640, 400, 22, L) + disc(540, 640, 370, B2) +
+    img(ph, -40, 330, 1160, 1160 * phAR) + fade('f10', 900, 1080) + `<rect x="0" y="1080" width="1080" height="840" fill="${N}"/>` +
+    lg('escuro', 50, 90, 360) +
+    lbl(540, 1170, 'PERGUNTA AO CONVIDADO', L, { anchor: 'middle' }) +
+    D(540, 1320, ['O QUE QUERIAS', 'PERGUNTAR AO', 'ANTÓNIO DE PINA?'], 92, CR, { anchor: 'middle', lh: 1.05 }) +
+    `<rect x="190" y="1560" width="700" height="190" rx="30" fill="none" stroke="${L}" stroke-width="4" stroke-dasharray="14 12"/>` +
+    T(540, 1665, 'autocolante "Pergunta" aqui', { size: 28, color: L, anchor: 'middle', style: 'italic' }) +
+    T(540, 1840, '4 JAN 2027 · PRAIA', { size: 30, weight: 700, color: SKY, anchor: 'middle', ls: 3 })));
 })();

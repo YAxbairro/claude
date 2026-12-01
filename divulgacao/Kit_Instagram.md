@@ -22,12 +22,29 @@
 
 ---
 
-## 2. Ordem de publicação
+## 2. Ordem de publicação (a partir de hoje, 1 de dezembro)
 
 No primeiro dia, publiquem três posts para o perfil não ficar vazio. No Instagram, o último post publicado aparece em primeiro lugar.
 
-| Dia | Publicação | Ficheiro |
+| Data | Feed | Stories |
 |---|---|---|
+| **1 dez (hoje), manhã** | Carrossel `03-carrossel-1` a `03-carrossel-6` | — |
+| **1 dez, tarde** | `02-o-que-e` | `08-contagem-34-dias` |
+| **1 dez, noite** | `01-lancamento` | `05-story-lancamento` (com autocolante de link) + `09-story-inscricao-qr` |
+| 3 dez | `04-convidado-antonio-de-pina` (marcar @therealantoniodepina, convidar para colaboração) | `06-story-convidado` + `10-story-pergunta-antonio` |
+| 5 dez | — | `08-contagem-30-dias` |
+| 7 dez | `07-citacao-antonio-de-pina` | `09-story-inscricao-qr` |
+| 14 dez | — | `08-contagem-21-dias` |
+| 21 dez | — | `08-contagem-14-dias` |
+| 28 dez | — | `08-contagem-07-dias` |
+| 1 jan | — | `08-contagem-03-dias` |
+| 3 jan | — | `08-contagem-01-dias` |
+| 4 jan | — | `08-contagem-hoje` |
+
+Entre estas datas: novos convidados e parceiros, à medida que forem confirmados.
+Horários que costumam resultar: 12h–13h e 19h–21h na hora de Cabo Verde. Para apanhar os EUA, também perto das 23h.
+
+---|---|---|
 | Dia 1, de manhã | Carrossel "Cabo Verde é maior do que as suas ilhas" (6 imagens, por ordem) | `03-carrossel-1` a `03-carrossel-6` |
 | Dia 1, à tarde | O que é | `02-o-que-e` |
 | Dia 1, à noite | Inscrições abertas + story | `01-lancamento` + `05-story-lancamento` |
@@ -142,6 +159,38 @@ La preuve que le lien peut devenir investissement.
 #ConectaDiaspora #CaboVerde #Diaspora #Basketball #Empreendedorismo
 
 ---
+
+
+### Post 07: Citação do convidado
+
+PT 🇨🇻
+“Não há razão para não termos uma liga de basquetebol em cada país africano.”
+António de Pina não ficou à espera: criou em Cabo Verde a primeira liga profissional de basquetebol do país. É esta a energia que queremos na sala a 4 de janeiro.
+👉 Inscrições pelo link na bio.
+
+EN 🇬🇧
+“There's no reason we can't have a basketball league in every African country.”
+António de Pina didn't wait: he built Cabo Verde's first professional basketball league. That's the energy we want in the room on January 4.
+👉 Registration: link in bio.
+
+FR 🇫🇷
+« Il n'y a aucune raison pour qu'on n'ait pas une ligue de basket dans chaque pays africain. »
+António de Pina n'a pas attendu : il a créé la première ligue professionnelle de basket du Cap-Vert. C'est cette énergie que nous voulons dans la salle le 4 janvier.
+👉 Inscriptions : lien en bio.
+
+Citação: The Red Bulletin (2022). #ConectaDiaspora #CaboVerde #Diaspora #Empreendedorismo
+
+### Stories de contagem (`08-contagem-*`)
+
+Publiquem a imagem e juntem um autocolante de **contagem decrescente** do Instagram ("Conecta Diáspora · 4 JAN"), para que as pessoas possam ativar o lembrete. Nos stories 34, 30 e 21, juntem também o autocolante de link para o formulário.
+
+### Story 09: Inscrição com QR
+
+Juntem o autocolante de link com o texto "Inscreve-te" para quem está a ver no telemóvel. O QR serve para quem vê o story noutro ecrã ou numa captura de ecrã partilhada.
+
+### Story 10: Pergunta ao convidado
+
+Juntem o autocolante "Pergunta" no espaço tracejado. Guardem as melhores perguntas para o painel do dia 4.
 
 ## 4. Stories
 
