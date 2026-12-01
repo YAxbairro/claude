@@ -1,0 +1,21 @@
+AURA ESSENCE · Material de lançamento para redes sociais
+Pequenos detalhes, grandes momentos.
+
+instagram/            9 posts (2160 x 2700, formato 4:5), 4 stories (2160 x 3840) e foto de perfil
+instagram/destaques/  5 capas de destaques (Velas, Convites, Lembranças, Presentes, Encomendas)
+logo/                 símbolo em SVG (dourado, moca, marfim) e logo completo em PNG transparente
+fotografia/           13 fotos em alta resolução (produto com a marca e ambiente)
+aura-essence_visao-geral.jpg   pré-visualização do perfil, do feed e dos stories
+
+Ordem sugerida de publicação (do primeiro ao último): 09, 08, 07 ... 01,
+para que o post 01 (lançamento) fique no topo do feed.
+
+Cores: Moca #5A4437 · Taupe #B49D8B · Areia #DCCBB9 · Marfim #F2EAE0 · Ouro #B8925A
+Letras: Bodoni Moda (títulos e logo), Cormorant Garamond itálico (frases), Jost (texto)
+
+Notas:
+- As fotografias e os produtos com a marca foram gerados por IA (GPT Image 2.6).
+  Servem para o lançamento e para mostrar o estilo; o ideal é substituí-las por
+  fotos reais dos produtos quando existirem.
+- O @ "aura.essence" na pré-visualização é um exemplo. Confirmar o nome real da conta.
+- Os tipos de evento (casamentos, batizados, aniversários) são uma sugestão.
