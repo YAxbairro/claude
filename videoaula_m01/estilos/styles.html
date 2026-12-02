@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--b:#134A8E;--bd:#0B2F5E;--r:#E20613}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-variant-numeric:lining-nums;background:#000}
+.s{position:absolute;inset:0;display:none;overflow:hidden}.s.on{display:block}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.grain{position:absolute;inset:-50px;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%)}
+.lb{position:absolute;left:0;right:0;height:140px;background:#000}
+
+/* ===== A · CINEMATOGRÁFICO ===== */
+.A .ph{filter:contrast(1.12) saturate(.82) sepia(.18) brightness(.82)}
+.A .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,60,.35),rgba(40,20,0,.18));mix-blend-mode:multiply}
+.A .shade{position:absolute;inset:0}
+.A .ttl{position:absolute;top:400px;width:100%;text-align:center;color:#F3EEE4}
+.A .ttl .k{font:600 20px/1 Raleway;letter-spacing:.55em;text-transform:uppercase;opacity:.85}
+.A .ttl h1{font:400 92px/1.05 'Playfair Display';margin:26px 0 0;letter-spacing:.01em}
+.A .ttl h1 i{font-style:italic;color:#fff}
+.A .ttl .rule{width:70px;height:2px;background:var(--r);margin:34px auto 0}
+.A .loc{position:absolute;left:150px;bottom:180px;color:#F3EEE4;font:500 22px/1.4 Raleway;letter-spacing:.2em;text-transform:uppercase;border-left:2px solid var(--r);padding-left:18px}
+.A .loc b{display:block;font:italic 400 30px 'Playfair Display';letter-spacing:0;text-transform:none}
+.A .cap{position:absolute;bottom:175px;width:100%;text-align:center;font:500 34px Raleway;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.A .q{position:absolute;right:150px;top:230px;width:620px;color:#F3EEE4;text-align:right}
+.A .q .k{font:600 18px Raleway;letter-spacing:.45em;text-transform:uppercase;opacity:.8}
+.A .q p{font:italic 400 58px/1.15 'Playfair Display';margin-top:18px}
+.A .q p span{color:#fff;font-style:normal}
+
+/* ===== B · REPORTAGEM TV ===== */
+.B .ph{filter:contrast(1.05) saturate(1.05)}
+.B .bug{position:absolute;top:54px;right:64px;background:#fff;padding:12px 16px;border-radius:3px}.B .bug img{height:30px;display:block}
+.B .live{position:absolute;top:58px;left:64px;display:flex;font:700 24px Oswald;letter-spacing:.06em;text-transform:uppercase}
+.B .live span{padding:8px 16px;color:#fff}.B .live .a{background:var(--r)}.B .live .c{background:rgba(11,47,94,.9)}
+.B .l3{position:absolute;left:64px;bottom:96px;width:1200px}
+.B .l3 .tag{display:inline-block;background:var(--r);color:#fff;font:600 24px Oswald;letter-spacing:.1em;text-transform:uppercase;padding:6px 18px}
+.B .l3 .main{background:#fff;color:var(--bd);font:700 58px/1.05 Oswald;text-transform:uppercase;padding:18px 28px 16px;border-left:14px solid var(--b)}
+.B .l3 .sub2{background:var(--bd);color:#fff;font:500 26px Raleway;padding:12px 28px}
+.B .tk{position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--bd);display:flex;align-items:center;color:#fff;font:500 22px Raleway;white-space:nowrap}
+.B .tk b{background:var(--r);height:100%;display:flex;align-items:center;padding:0 22px;font:700 22px Oswald;letter-spacing:.08em;margin-right:24px}
+.B .panel{position:absolute;right:64px;top:180px;width:600px;background:rgba(11,47,94,.94);color:#fff;padding:36px 40px;border-top:8px solid var(--r)}
+.B .panel h3{font:700 40px/1.1 Oswald;text-transform:uppercase;letter-spacing:.02em}
+.B .panel h3 small{display:block;font:500 22px Raleway;text-transform:none;opacity:.75;margin-top:8px;letter-spacing:0}
+.B .row{display:flex;align-items:center;gap:20px;margin-top:22px;font:600 34px Raleway}
+.B .row i{font:700 30px Oswald;font-style:normal;width:56px;height:56px;background:#fff;color:var(--b);display:flex;align-items:center;justify-content:center}
+.B .row.off{opacity:.35}
+
+/* ===== C · ARQUIVO / COLAGEM ===== */
+.C{background:#E9E1D0}
+.C .paper{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#F2ECDF,#DCD1BA);}
+.C .cut{position:absolute;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.35) brightness(1.05);box-shadow:8px 14px 30px rgba(60,40,10,.35)}
+.C .dots{position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.45) 1.2px,transparent 1.6px) 0 0/7px 7px;mix-blend-mode:multiply;opacity:.55}
+.C .tape{position:absolute;width:190px;height:52px;background:rgba(226,6,19,.78);mix-blend-mode:multiply}
+.C .type{font-family:'Courier Prime';color:#2A251C}
+.C .yr{position:absolute;font:900 300px/0.85 'Playfair Display';color:var(--b);letter-spacing:-.03em}
+.C .head{position:absolute;font:700 64px/1.05 'Playfair Display';color:#1E1A14}
+.C .lbl{position:absolute;background:#F7F3EA;padding:10px 16px;font:400 24px 'Courier Prime';color:#2A251C;box-shadow:2px 4px 10px rgba(0,0,0,.18)}
+.C .stamp{position:absolute;border:5px solid var(--r);color:var(--r);font:700 30px 'Courier Prime';padding:10px 20px;letter-spacing:.1em;transform:rotate(-8deg);opacity:.85}
+.C .doc{position:absolute;background:#FBF8F1;box-shadow:10px 16px 40px rgba(60,40,10,.3);padding:70px 80px}
+.C .doc p{font:400 38px/1.55 'Courier Prime';color:#221E17}
+.C .doc u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(226,6,19,.45) 62%)}
+.C .doc .ar{font:700 30px 'Courier Prime';color:var(--r);letter-spacing:.1em;margin-bottom:22px}
+
+/* ===== D · EXPLAINER DOCUMENTAL ===== */
+.D .ph{filter:brightness(.42) contrast(1.1) saturate(.9)}
+.D .blue{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,47,94,.75),rgba(11,47,94,.1))}
+.D .big{position:absolute;font:900 330px/.82 Raleway;letter-spacing:-.04em;text-transform:uppercase}
+.D .knock{background-size:1920px 1080px;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35) contrast(1.1)}
+.D .outline{color:transparent;-webkit-text-stroke:4px #fff}
+.D .k{position:absolute;font:700 24px Raleway;letter-spacing:.3em;text-transform:uppercase;color:#fff}
+.D .k i{display:inline-block;width:40px;height:5px;background:var(--r);vertical-align:middle;margin-right:16px}
+.D .say{position:absolute;font:600 40px/1.3 Raleway;color:#fff;width:820px}
+.D .say b{background:var(--r);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.D .bug{position:absolute;bottom:60px;right:70px;opacity:.95}.D .bug img{height:40px}
+</style></head><body>
+
+<!-- A1 -->
+<div class="s A" id="A1"><div class="ph" style="background-image:url(escola.jpg);background-position:center 40%"></div><div class="tint"></div><div class="shade" style="background:radial-gradient(ellipse 55% 45% at 50% 52%,rgba(0,0,0,.62),rgba(0,0,0,.15))"></div><div class="vig"></div>
+<div class="ttl"><div class="k">CNE · Módulo 01</div><h1>O que é viver<br>em <i>democracia</i>?</h1><div class="rule"></div></div>
+<div class="loc"><b>Praia, Santiago</b>15 de novembro de 2026</div>
+<div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- A2 -->
+<div class="s A" id="A2"><div class="ph" style="background-image:url(fila.jpg);background-position:30% center;transform:scaleX(-1)"></div><div class="tint"></div><div class="shade" style="background:linear-gradient(270deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.35) 40%,transparent 60%)"></div><div class="vig"></div>
+<div class="q"><div class="k">O sufrágio é</div><p>universal, igual, direto, secreto <span>e periódico.</span></p></div>
+<div class="cap">Através do voto, os cidadãos escolhem os seus representantes.</div>
+<div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- B1 -->
+<div class="s B" id="B1"><div class="ph" style="background-image:url(escola.jpg);background-position:center 45%"></div>
+<div class="live"><span class="a">Módulo 01</span><span class="c">Democracia</span></div>
+<div class="bug"><img src="logo_h.png"></div>
+<div class="l3"><span class="tag">Compreender a democracia</span><div class="main">O que é viver em democracia?</div><div class="sub2">Escola básica · assembleia de voto · Praia, Santiago</div></div>
+<div class="tk"><b>SABIA QUE</b>A soberania pertence ao povo, que a exerce nos termos da Constituição · As eleições são uma das principais formas de exercício da soberania popular ·</div></div>
+
+<!-- B2 -->
+<div class="s B" id="B2"><div class="ph" style="background-image:url(fila.jpg);background-position:20% center"></div>
+<div class="bug"><img src="logo_h.png"></div>
+<div class="panel"><h3>O sufrágio é<small>5 características do voto</small></h3>
+<div class="row"><i>1</i>Universal</div><div class="row"><i>2</i>Igual</div><div class="row"><i>3</i>Direto</div><div class="row"><i>4</i>Secreto</div><div class="row off"><i>5</i>Periódico</div></div>
+<div class="l3" style="width:1060px"><span class="tag">Eleições</span><div class="main" style="font-size:48px">Através do voto, os cidadãos escolhem</div><div class="sub2">Eleição Presidencial · 15 de novembro de 2026</div></div>
+<div class="tk"><b>CNE</b>Comissão Nacional de Eleições · Conheça. Compreenda. Participe.</div></div>
+
+<!-- C1 -->
+<div class="s C" id="C1"><div class="paper"></div>
+<div class="cut" style="left:820px;top:120px;width:960px;height:640px;background-image:url(escola.jpg);transform:rotate(2.2deg);clip-path:polygon(0 1%,4% 0,9% 1.5%,15% .3%,22% 1.2%,30% 0,38% 1%,46% .2%,55% 1.4%,63% .1%,71% 1%,80% .2%,88% 1.3%,95% 0,100% 1%,99.4% 20%,100% 40%,99.2% 60%,100% 80%,99.5% 99%,92% 100%,84% 98.8%,75% 100%,66% 98.9%,57% 100%,48% 98.7%,39% 100%,30% 99%,21% 100%,12% 98.8%,4% 100%,0 99%,.6% 78%,0 55%,.8% 33%,0 12%)"><div class="dots"></div></div>
+<div class="tape" style="left:1180px;top:96px;transform:rotate(-4deg)"></div>
+<div class="yr" style="left:110px;top:170px">1991</div>
+<div class="head" style="left:118px;top:470px;width:640px">As primeiras eleições pluralistas.</div>
+<div class="type" style="position:absolute;left:120px;top:640px;width:600px;font-size:28px;line-height:1.5">Depois da abertura política de 1990, Cabo Verde inicia uma nova etapa da sua história.</div>
+<div class="lbl" style="left:900px;top:800px;transform:rotate(-1.5deg)">[ imagem ilustrativa · arquivo a fornecer ]</div>
+<div class="stamp" style="left:1560px;top:820px">ARQUIVO</div>
+<div class="grain" style="opacity:.3"></div></div>
+
+<!-- C2 -->
+<div class="s C" id="C2"><div class="paper"></div>
+<div class="cut" style="left:90px;top:170px;width:560px;height:740px;background-image:url(fila.jpg);background-position:58% center;transform:rotate(-2.5deg)"><div class="dots"></div></div>
+<div class="tape" style="left:250px;top:150px;transform:rotate(3deg)"></div>
+<div class="doc" style="left:760px;top:140px;width:1040px;height:780px;transform:rotate(.8deg)">
+<div class="ar">CONSTITUIÇÃO DA REPÚBLICA · ARTIGO 3.º</div>
+<p>1. A <u>soberania pertence ao povo</u>, que a exerce pelas formas e nos termos previstos na Constituição.</p><br>
+<p>3. O Estado <u>subordina-se à Constituição</u> e funda-se na legalidade democrática.</p></div>
+<div class="stamp" style="left:1520px;top:800px">CRCV</div>
+<div class="grain" style="opacity:.3"></div></div>
+
+<!-- D1 -->
+<div class="s D" id="D1"><div class="ph" style="background-image:url(fila.jpg)"></div><div class="blue"></div>
+<div class="k" style="left:120px;top:150px"><i></i>Democracia significa</div>
+<div class="big knock" style="left:105px;top:230px;background-image:url(fila.jpg)">Povo</div>
+<div class="big" style="left:105px;top:520px;color:var(--r)">+Poder</div>
+<div class="say" style="left:120px;top:860px">O poder político tem <b>origem nos cidadãos.</b></div>
+<div class="bug"><img src="logo_h_w.png"></div><div class="grain" style="opacity:.15"></div></div>
+
+<!-- D2 -->
+<div class="s D" id="D2"><div class="ph" style="background-image:url(escola.jpg);background-position:center 40%"></div><div class="blue" style="background:linear-gradient(0deg,rgba(11,47,94,.85),rgba(11,47,94,.05) 70%)"></div>
+<div class="k" style="left:120px;top:540px"><i></i>Artigo 3.º da Constituição</div>
+<div class="big outline" style="left:100px;top:600px;font-size:250px">Soberania</div>
+<div class="say" style="left:120px;top:880px;width:1200px">A soberania <b>pertence ao povo.</b> Ninguém está acima da lei.</div>
+<div class="bug" style="top:60px;bottom:auto"><img src="logo_h_w.png"></div><div class="grain" style="opacity:.15"></div></div>
+
+<script>document.getElementById(new URLSearchParams(location.search).get('s')).classList.add('on')</script>
+</body></html>
