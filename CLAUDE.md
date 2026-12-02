@@ -26,3 +26,8 @@
 
 ## Logo APROVADO
 - Símbolo final = v15 #12 (avião em espaço negativo + caudas em reta a descer + talão de bilhete). Ficheiros em `materiais/00-logo/aviao/`. Skill com todas as regras e o script: `.claude/skills/conecta-design/`.
+
+## Google Drive (entregas)
+- Pasta do cliente: https://drive.google.com/drive/folders/1zAjYw2jPYzosC5Ie7o8lqaem_dbUn2mq
+  - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6) · `03 Inscrição (QR)/` (QR + link).
+- Cada peça nova aprovada: subir para a subpasta certa.
