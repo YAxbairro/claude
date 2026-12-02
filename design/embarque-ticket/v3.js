@@ -73,7 +73,7 @@ ${o.photo?`<div class="photo"><div class="head">${logoE}<div class="bp"><b>CART�
 <div class="route z"><div class="pt"><small>DE · FROM</small><div class="code">DSP</div><span>Diáspora · onde estiveres</span></div><div class="mid"><i></i>${sym}<i></i></div><div class="pt r"><small>PARA · TO</small><div class="code">RAI</div><span>Cidade da Praia · Cabo Verde</span></div></div>
 <div class="date z">4 JAN <em>2027</em></div>
 <div class="grid z"><div class="f"><small>PASSAGEIRO</small><b>Tu</b></div><div class="f"><small>VOO</small><b>CD 2027</b></div><div class="f"><small>DESTINO</small><b>Cidade da Praia</b></div><div class="f"><small>CLASSE</small><b>Investimento<br>& networking</b></div><div class="f"><small>TARIFA</small><b>Entrada gratuita</b></div><div class="f"><small>LUGARES</small><b>Limitados</b></div></div>
-${o.stamp?stamp:''}${o.stamp?`<div class="holo">${symN}</div>`:''}
+${o.stamp?stamp:''}
 <div class="notch" style="left:-30px"></div><div class="notch" style="right:-30px"></div><div class="perf"></div>
 <div class="stub"><img src="${qr}"><div><h2>FAZ O TEU CHECK-IN</h2><p>Inscrição pelo link na bio<br><i>Registration open · Inscriptions ouvertes</i></p></div>${barSvg}</div>
 </div><div class="grain"></div></body></html>`}
