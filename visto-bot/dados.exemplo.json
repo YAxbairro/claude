@@ -1,0 +1,71 @@
+{
+  "_LEIA": "Copia este ficheiro para dados.json e preenche. O dados.json NUNCA vai para o GitHub (.gitignore).",
+
+  "conta": {
+    "utilizador": "NOME_DE_UTILIZADOR_DO_E-VISA (não é o email)",
+    "senha": "A_TUA_SENHA"
+  },
+
+  "pessoais": {
+    "nome_completo": "NOME COMPLETO COMO NO PASSAPORTE",
+    "data_nascimento": "DD/MM/AAAA",
+    "nacionalidade": "Cabo Verde",
+    "passaporte": "NUMERO_DO_PASSAPORTE",
+    "passaporte_validade": "DD/MM/AAAA",
+    "telefone": "+238 ...",
+    "email": "o_teu_email",
+    "data_partida": "05/02/2027",
+    "data_regresso": "20/02/2027",
+    "motivo": "Turismo / Negócios"
+  },
+
+  "navegador": {
+    "canal": "chromium",
+    "_nota": "chromium = testado e recomendado. chrome = usa o Google Chrome instalado no PC."
+  },
+
+  "alertas": {
+    "pushover_app_token": "COLAR_AQUI (pushover.net > Create an Application)",
+    "pushover_user_key": "COLAR_AQUI (aparece no topo do pushover.net depois do login)",
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "som_no_pc": true
+  },
+
+  "horario": {
+    "inicio": "09:00",
+    "janelas": [
+      { "ate": "09:58", "segundos": 60 },
+      { "ate": "10:20", "segundos": 30 }
+    ],
+    "aviso_login_antes": "09:50",
+    "variacao_segundos": 5
+  },
+
+  "portal": {
+    "url_inicio": "https://pedidodevistos.mne.gov.pt/VistosOnline/",
+    "login": {
+      "campo_utilizador": "PREENCHER_COM_O_MODO_EXPLORAR",
+      "campo_senha": "PREENCHER_COM_O_MODO_EXPLORAR",
+      "botao_entrar": "PREENCHER_COM_O_MODO_EXPLORAR",
+      "sinal_logado": "PREENCHER_COM_O_MODO_EXPLORAR"
+    },
+    "passos_ate_vagas": [
+      { "acao": "clicar", "seletor": "PREENCHER_COM_O_MODO_EXPLORAR" }
+    ],
+    "url_vagas": "",
+    "textos_sem_vagas": [
+      "não existem vagas",
+      "sem vagas",
+      "não há vagas",
+      "não existem datas disponíveis",
+      "sem disponibilidade"
+    ],
+    "seletor_vaga_livre": "PREENCHER_COM_O_MODO_EXPLORAR",
+    "passos_reserva": [
+      { "acao": "clicar", "seletor": "PRIMEIRA_DATA_LIVRE" },
+      { "acao": "preencher", "seletor": "EXEMPLO", "valor": "{{pessoais.passaporte}}" }
+    ],
+    "textos_proibidos": ["confirmar", "submeter", "finalizar", "concluir"]
+  }
+}
