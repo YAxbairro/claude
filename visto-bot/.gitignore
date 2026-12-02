@@ -1,0 +1,6 @@
+# NUNCA enviar para o GitHub: senha e dados pessoais
+dados.json
+perfil-chrome/
+logs/
+capturas/
+node_modules/
