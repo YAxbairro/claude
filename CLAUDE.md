@@ -17,8 +17,9 @@
 - O logo original está em `materiais/00-logo/`: dois arcos entrelaçados com pontas retas e um ponto lima no encontro. O arco de cima é creme e o de baixo é lima, sobre azul-marinho.
 - Cores: navy `#012776`, lima `#ECFA4D`, creme `#FCF5E2`. Fontes: Anton e Inter.
 - Nova direção: avião/embarque, a partir do logo original.
-- O utilizador quer ver as letras **C** e **D** (Conecta Diáspora) no símbolo.
+- CONFIRMADO pelo utilizador (escolha explícita): o logo TEM de ter o **símbolo original** (reconhecível) + **avião estilizado**, e o ponto de partida é o símbolo original. C/D e bilhete NÃO são obrigatórios.
+- Mostrar sempre VÁRIOS conceitos, nunca um só.
 - A última versão que "melhorou" está em `design/logo-exploracao/aviao-elo/`, variante A: o creme é o corpo com o rasto, o lima é a asa e o ponto fica no cruzamento.
 - Atual: `design/logo-exploracao/aviao-virado/`: o MESMO símbolo virado 180º; o ponto passa a ser o nariz, os arcos de cima são as asas, a lente é o corpo e as pontas de baixo são a cauda.
-- Rejeitado: `v6-refinado/` (avião literal + círculo/bilhete = 3 elementos). Atual: `v7-unico/` (uma forma, 2 facetas curvas, avião de papel estilizado).
+- Rejeitado: `v6-refinado/` (avião literal + círculo/bilhete = 3 elementos). Rejeitado também: `v7-unico/`. Atual: `v9-original-aviao/` (original visto de frente como avião: laço = fuselagem, pontas = asas, ponto = cauda) (uma forma, 2 facetas curvas, avião de papel estilizado).
 - Rejeitado: `aviao-cd/` (monograma CD visto de cima), porque fugiu do pedido.
