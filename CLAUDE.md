@@ -18,4 +18,5 @@
 - Nova direção: avião/embarque, a partir do logo original.
 - O utilizador quer ver as letras **C** e **D** (Conecta Diáspora) no símbolo.
 - A última versão que "melhorou" está em `design/logo-exploracao/aviao-elo/`, variante A: o creme é o corpo com o rasto, o lima é a asa e o ponto fica no cruzamento.
+- Atual: `design/logo-exploracao/aviao-virado/`: o MESMO símbolo virado 180º; o ponto passa a ser o nariz, os arcos de cima são as asas, a lente é o corpo e as pontas de baixo são a cauda.
 - Rejeitado: `aviao-cd/` (monograma CD visto de cima), porque fugiu do pedido.
