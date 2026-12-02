@@ -3,6 +3,7 @@
 ## Estilo de design: OBRIGATÓRIO
 - **Estilizado, minimalista, limpo, simples.** Poucos elementos, formas geométricas, traço uniforme, nada de detalhes supérfluos.
 - Nada de coisas "coladas" por cima do logo, como ícones, aviões desenhados ou carimbos.
+- O logo é UMA ÚNICA COISA: mesmo com duas partes, tem de ler-se como uma só forma. Sempre estilizado: o avião é SUGERIDO, nunca desenhado à letra (nada de silhueta de avião, nada de 3 elementos soltos).
 
 ## Como trabalhar com o pedido
 - "Ajusta" / "adapta ligeiramente" quer dizer **pequenos ajustes à última versão de que o utilizador gostou**. Não é para recriar nem para inventar um conceito novo.
@@ -19,4 +20,5 @@
 - O utilizador quer ver as letras **C** e **D** (Conecta Diáspora) no símbolo.
 - A última versão que "melhorou" está em `design/logo-exploracao/aviao-elo/`, variante A: o creme é o corpo com o rasto, o lima é a asa e o ponto fica no cruzamento.
 - Atual: `design/logo-exploracao/aviao-virado/`: o MESMO símbolo virado 180º; o ponto passa a ser o nariz, os arcos de cima são as asas, a lente é o corpo e as pontas de baixo são a cauda.
+- Rejeitado: `v6-refinado/` (avião literal + círculo/bilhete = 3 elementos). Atual: `v7-unico/` (uma forma, 2 facetas curvas, avião de papel estilizado).
 - Rejeitado: `aviao-cd/` (monograma CD visto de cima), porque fugiu do pedido.
