@@ -1,0 +1,169 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--b:#134A8E;--bd:#0B2F5E;--r:#E20613;--ink:#14213D;--paper:#F6F3EC;--soft:#EAF0F8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-variant-numeric:lining-nums;width:1920px;height:1080px;overflow:hidden;font-family:Raleway,sans-serif;color:var(--ink);background:#fff}
+body.v{width:1080px;height:1920px}
+.f{position:absolute;inset:0;display:none;overflow:hidden}
+.f.on{display:block}
+.bug{position:absolute;top:44px;right:56px;height:44px;background:#fff;padding:10px 14px;border-radius:6px}
+.bug img{height:24px;display:block}
+.mod{position:absolute;top:52px;left:64px;font-weight:700;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--b)}
+.mod i{display:inline-block;width:28px;height:4px;background:var(--r);vertical-align:middle;margin-right:14px}
+.sub{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);max-width:1400px;text-align:center;font-weight:600;font-size:34px;line-height:1.3;color:#fff;background:rgba(10,25,50,.78);padding:12px 26px;border-radius:6px}
+.stroke{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* F1 */
+#f1 .ph{position:absolute;inset:0;background:url(escola.jpg) center 35%/cover}
+#f1 .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,47,94,.93) 0%,rgba(11,47,94,.75) 42%,rgba(11,47,94,0) 75%)}
+#f1 .logo{position:absolute;left:110px;top:120px;background:#fff;border-radius:10px;padding:22px 26px}
+#f1 .logo img{height:70px;display:block}
+#f1 .kick{position:absolute;left:110px;top:400px;color:#fff;font-weight:600;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
+#f1 .kick b{color:#fff;background:var(--r);padding:4px 12px;margin-right:12px}
+#f1 h1{position:absolute;left:106px;top:460px;width:900px;color:#fff;font-weight:800;font-size:104px;line-height:1.02;letter-spacing:-.01em}
+#f1 .line{position:absolute;left:110px;top:800px;width:140px;height:8px;background:var(--r)}
+/* F2 */
+#f2{background:var(--soft)}
+#f2 .w{position:absolute;top:300px;width:100%;display:flex;justify-content:center;align-items:center;gap:60px;font-weight:900;font-size:170px;letter-spacing:-.02em}
+#f2 .povo{color:var(--b)} #f2 .poder{color:var(--r)} #f2 .plus{color:#9AA9BF;font-weight:300}
+#f2 .gk{position:absolute;top:520px;width:100%;display:flex;justify-content:center;gap:330px;font-size:30px;font-style:italic;color:#5A6B85;font-weight:500;padding-right:40px}
+#f2 .eq{position:absolute;top:640px;left:50%;transform:translateX(-50%);width:900px;height:6px;background:var(--ink);opacity:.15}
+#f2 .dem{position:absolute;top:690px;width:100%;text-align:center;font-weight:800;font-size:96px;letter-spacing:.28em;color:var(--ink)}
+#f2 .dem span{color:var(--r)}
+#f2 .cap{position:absolute;top:840px;width:100%;text-align:center;font-size:32px;color:#3B4A63;font-weight:500}
+/* F3 */
+#f3{background:#1B1A17}
+#f3 .arc{position:absolute;left:110px;top:150px;width:1060px;height:720px;border:4px dashed #8C8068;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:#BFB49C;background:repeating-linear-gradient(45deg,#24221E 0 22px,#201E1A 22px 44px);filter:sepia(.4)}
+#f3 .arc b{font-size:34px;letter-spacing:.12em}
+#f3 .arc small{font-size:24px;opacity:.8}
+#f3 .tl{position:absolute;left:1260px;top:200px;width:560px;color:#fff}
+#f3 .yr{font-weight:900;font-size:150px;line-height:1;color:#fff}
+#f3 .yr.r{color:#FF4A55}
+#f3 .lb{font-size:32px;font-weight:600;margin:10px 0 70px;color:#E9E2D2;line-height:1.25}
+#f3 .bar{position:absolute;left:1230px;top:215px;width:6px;height:620px;background:linear-gradient(#fff,#FF4A55)}
+#f3 .grain{position:absolute;inset:0;background:radial-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+/* F4 */
+#f4{background:var(--bd)}
+#f4 .bk{position:absolute;left:120px;top:150px;width:520px;height:760px;background:#0F3A73;border-radius:14px;border:3px solid #2C5C99;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+#f4 .bk .em{width:130px;height:130px;border-radius:50%;border:5px solid #fff;margin-bottom:36px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;letter-spacing:.1em}
+#f4 .bk h3{font-size:46px;font-weight:800;line-height:1.1}
+#f4 .bk p{font-size:24px;opacity:.8;margin-top:14px;letter-spacing:.1em;text-transform:uppercase}
+#f4 .pg{position:absolute;left:740px;top:150px;width:1060px;height:760px;background:var(--paper);border-radius:6px;padding:70px 80px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#f4 .art{font-weight:800;font-size:30px;color:var(--r);letter-spacing:.12em;text-transform:uppercase}
+#f4 .art2{margin-top:44px}
+#f4 q{display:block;font-size:42px;line-height:1.38;font-weight:500;margin-top:14px;quotes:none}
+#f4 mark{background:linear-gradient(transparent 55%,rgba(226,6,19,.28) 55%);color:inherit;font-weight:700}
+/* F5 */
+#f5{background:#fff}
+#f5 .t{position:absolute;top:110px;width:100%;text-align:center;font-weight:800;font-size:58px;color:var(--b)}
+#f5 svg.temple{position:absolute;left:160px;top:210px}
+#f5 .lab{position:absolute;top:840px;left:160px;width:1600px;display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-weight:700;font-size:28px;line-height:1.2;color:var(--ink)}
+/* F6 */
+#f6{background:var(--soft)}
+#f6 .t{position:absolute;top:120px;left:120px;font-weight:800;font-size:60px;color:var(--b)}
+#f6 .t small{display:block;font-size:30px;font-weight:500;color:#3B4A63;margin-top:10px}
+#f6 .cards{position:absolute;top:340px;left:120px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+#f6 .c{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(19,74,142,.12)}
+#f6 .c .img{height:300px;background:repeating-linear-gradient(45deg,#DCE5F1 0 18px,#E7EDF6 18px 36px);display:flex;align-items:center;justify-content:center;color:#6C82A3;font-size:20px;font-weight:600;letter-spacing:.06em}
+#f6 .c .bd{padding:26px 26px 30px;border-top:6px solid var(--b)}
+#f6 .c:nth-child(2) .bd{border-color:var(--r)}#f6 .c:nth-child(4) .bd{border-color:var(--r)}
+#f6 .c h4{font-size:34px;font-weight:800;line-height:1.12}
+#f6 .c p{font-size:22px;color:#5A6B85;margin-top:8px}
+/* F7 */
+#f7 .ph{position:absolute;left:0;top:0;width:1050px;height:1080px;background:url(fila.jpg) 40% center/cover}
+#f7 .rt{position:absolute;left:1050px;top:0;right:0;bottom:0;background:var(--b);padding:150px 90px 0 100px;color:#fff}
+#f7 .rt .k{font-size:26px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.85}
+#f7 .rt h2{font-size:58px;font-weight:800;margin:14px 0 50px;line-height:1.05}
+#f7 .chip{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:700;margin-bottom:26px}
+#f7 .chip i{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--b);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;font-weight:900}
+#f7 .chip.dim{opacity:.35}
+#f7 .sub{left:525px;max-width:900px;font-size:30px}
+/* F8 */
+#f8{background:#fff}
+#f8 .words{position:absolute;top:260px;width:100%;text-align:center;font-weight:900;font-size:120px;line-height:1.08;letter-spacing:-.01em}
+#f8 .words span{display:block}
+#f8 .words .a{color:var(--b)} #f8 .words .b{color:var(--b)} #f8 .words .c{color:var(--r)}
+#f8 .lg{position:absolute;bottom:110px;left:50%;transform:translateX(-50%)}
+#f8 .lg img{height:96px}
+#f8 .bar{position:absolute;bottom:0;left:0;right:0;height:18px;background:linear-gradient(90deg,var(--b) 0 70%,var(--r) 70%)}
+/* vertical */
+body.v #f8 .words{top:520px;font-size:120px}
+body.v #f8 .lg{bottom:260px}
+body.v #f8 .lg img{height:84px}
+</style></head>
+<body>
+<!-- F1 Abertura -->
+<div class="f" id="f1"><div class="ph"></div><div class="ov"></div>
+<div class="logo"><img src="logo_h.png"></div>
+<div class="kick"><b>Módulo 01</b>Democracia e Estado de Direito Democrático</div>
+<h1>O que é viver em democracia?</h1><div class="line"></div>
+<div class="sub">Já pensou no que significa viver em democracia?</div></div>
+
+<!-- F2 Povo + Poder -->
+<div class="f" id="f2"><div class="mod"><i></i>Compreender a democracia</div><div class="bug"><img src="logo_h.png"></div>
+<div class="w"><span class="povo">POVO</span><span class="plus">+</span><span class="poder">PODER</span></div>
+<div class="gk"><span>dêmos</span><span>krátos</span></div>
+<div class="eq"></div>
+<div class="dem">DEMO<span>CRACIA</span></div>
+<div class="cap">O poder político tem origem nos cidadãos.</div></div>
+
+<!-- F3 Arquivo -->
+<div class="f" id="f3">
+<div class="arc"><b>IMAGEM DE ARQUIVO</b><small>Abertura política (1990) · Eleições de 1991</small><small>— a fornecer pela CNE / arquivo oficial —</small></div>
+<div class="bar"></div>
+<div class="tl"><div class="yr">1990</div><div class="lb">Abertura política</div>
+<div class="yr r">1991</div><div class="lb">Primeiras eleições pluralistas</div></div>
+<div class="grain"></div></div>
+
+<!-- F4 Constituição -->
+<div class="f" id="f4"><div class="bug"><img src="logo_h.png"></div>
+<div class="bk"><div class="em">CRCV</div><h3>Constituição<br>da República<br>de Cabo Verde</h3><p>Princípios fundamentais</p></div>
+<div class="pg"><div class="art">Artigo 3.º · n.º 1</div>
+<q>«A <mark>soberania pertence ao povo</mark>, que a exerce pelas formas e nos termos previstos na Constituição.»</q>
+<div class="art art2">Artigo 3.º · n.º 3</div>
+<q>«O Estado <mark>subordina-se à Constituição</mark> e funda-se na legalidade democrática.»</q></div></div>
+
+<!-- F5 Pilares -->
+<div class="f" id="f5"><div class="bug"><img src="logo_h.png"></div>
+<div class="t">Os pilares da democracia</div>
+<svg class="temple" width="1600" height="620" viewBox="0 0 1600 620">
+ <g class="stroke" stroke="#134A8E" stroke-width="10">
+  <path d="M60 150 L800 20 L1540 150 Z" stroke="#E20613"/>
+  <path d="M40 180 H1560"/>
+  <path d="M40 590 H1560"/><path d="M80 560 H1520"/>
+ </g>
+ <g class="stroke" stroke="#134A8E" stroke-width="10" id="cols">
+  <rect x="100" y="210" width="133" height="330" rx="10"/><rect x="367" y="210" width="133" height="330" rx="10"/>
+  <rect x="633" y="210" width="133" height="330" rx="10"/><rect x="900" y="210" width="133" height="330" rx="10"/>
+  <rect x="1167" y="210" width="133" height="330" rx="10"/><rect x="1433" y="210" width="133" height="330" rx="10" stroke-dasharray="1 0"/>
+ </g>
+ <g fill="#E20613" font-family="Raleway" font-weight="900" font-size="64" text-anchor="middle">
+  <text x="166" y="400">1</text><text x="433" y="400">2</text><text x="700" y="400">3</text><text x="966" y="400">4</text><text x="1233" y="400">5</text><text x="1500" y="400">6</text>
+ </g>
+</svg>
+<div class="lab"><span>Dignidade<br>humana</span><span>Liberdade</span><span>Igualdade</span><span>Pluralismo<br>político</span><span>Separação<br>de poderes</span><span>Tribunais<br>independentes</span></div></div>
+
+<!-- F6 Órgãos -->
+<div class="f" id="f6"><div class="bug"><img src="logo_h.png"></div>
+<div class="t">Órgãos de soberania<small>Cada um exerce as suas competências, nos limites da Constituição.</small></div>
+<div class="cards">
+ <div class="c"><div class="img">FOTO · PALÁCIO DO PLATEAU</div><div class="bd"><h4>Presidente da República</h4></div></div>
+ <div class="c"><div class="img">FOTO · ASSEMBLEIA NACIONAL</div><div class="bd"><h4>Assembleia Nacional</h4></div></div>
+ <div class="c"><div class="img">FOTO · PALÁCIO DO GOVERNO</div><div class="bd"><h4>Governo</h4></div></div>
+ <div class="c"><div class="img">FOTO · TRIBUNAIS</div><div class="bd"><h4>Tribunais</h4></div></div>
+</div></div>
+
+<!-- F7 Sufrágio -->
+<div class="f" id="f7"><div class="ph"></div>
+<div class="rt"><div class="k">O voto é</div><h2>Sufrágio</h2>
+<div class="chip"><i>✓</i>Universal</div><div class="chip"><i>✓</i>Igual</div><div class="chip"><i>✓</i>Direto</div><div class="chip"><i>✓</i>Secreto</div><div class="chip dim"><i>✓</i>Periódico</div></div>
+<div class="sub">Através do voto, os cidadãos escolhem os seus representantes.</div></div>
+
+<!-- F8 Fecho -->
+<div class="f" id="f8"><div class="words"><span class="a">Conheça.</span><span class="b">Compreenda.</span><span class="c">Participe.</span></div>
+<div class="lg"><img src="logo_h.png"></div><div class="bar"></div></div>
+<script>
+const f=new URLSearchParams(location.search).get('f')||'f1';document.getElementById(f).classList.add('on');
+if(new URLSearchParams(location.search).get('v'))document.body.classList.add('v');
+</script>
+</body></html>
