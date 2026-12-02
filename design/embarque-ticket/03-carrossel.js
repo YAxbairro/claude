@@ -44,7 +44,7 @@ ${flap('11,6%','xl lime')}
 <div><h4>≈ 3× O INVESTIMENTO DIRETO ESTRANGEIRO</h4><span>(IDE: 4,0% do PIB)</span></div></div>
 <div class="src">Fonte: Banco de Cabo Verde — Relatório do Estado da Economia 2024.</div></div>`);
 // 4 turismo
-S.push(`<div class="s">${top(4)}
+S.push(`<div class="s lt">${top(4,false)}
 <div class="lbl">TURISMO</div>
 ${flap('25%','xl')}
 <p class="lead b">do PIB vem do turismo.</p>
@@ -53,7 +53,7 @@ ${flap('25%','xl')}
 <div class="src">Fontes: Banco Mundial; INE Cabo Verde (2024).</div></div>`);
 // 5 problema
 const probs=[['BUROCRACIA','Processos lentos e difíceis de seguir à distância.','ATRASADO'],['INFORMAÇÃO DISPERSA','Onde começar? Que apoios existem?','SEM INFO'],['ELO DE COMUNICAÇÃO','Ligação fraca entre o país e as comunidades.','INTERROMPIDO'],['FALTA DE CONFIANÇA','Sem parceiros no terreno, o investimento fica adiado.','ADIADO']];
-S.push(`<div class="s">${top(5)}
+S.push(`<div class="s lt">${top(5,false)}
 <div class="lbl">O PROBLEMA</div>
 <h1 class="h2">A VONTADE EXISTE.<br>O CAMINHO ESTÁ<br><s>BLOQUEADO.</s></h1>
 <div class="board pb">${probs.map(([h,d,st])=>`<div class="prow"><div><h5>${h}</h5><span>${d}</span></div>${flap(st,'st2')}</div>`).join('')}</div></div>`);
@@ -65,19 +65,21 @@ S.push(`<div class="s lime">${top(6,false)}
 <div class="cta">Inscreve-te: link na bio →</div></div>`);
 const html=`<html><head><style>
 *{margin:0;box-sizing:border-box}
-body{width:${W*n}px;height:${H}px;position:relative;overflow:hidden;font-family:Inter;background:linear-gradient(104deg,#011B57 0%,${N} 10%,#013C80 27%,#02587F 43%,#05706C 57%,#178A58 69%,#4FAE47 80%,#B2DE48 90%,${L} 97%)}
+body{width:${W*n}px;height:${H}px;position:relative;overflow:hidden;font-family:Inter;background:linear-gradient(in oklab 100deg,${N} 8%,${L} 92%)}
 .s{position:absolute;top:0;width:${W}px;height:${H}px;padding:0 72px}
 ${[0,1,2,3,4,5].map(i=>`.s${i}{left:${i*W}px}`).join('')}
-.glow{position:absolute;inset:0;z-index:1;background:radial-gradient(1400px 900px at 1100px -200px,rgba(30,86,200,.55),transparent 70%),radial-gradient(1600px 1000px at 3300px 1500px,rgba(110,200,190,.18),transparent 70%),radial-gradient(1400px 900px at 6300px -100px,rgba(255,255,255,.18),transparent 70%)}
 .route{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 .s>*{position:relative;z-index:3}
 .grain{position:absolute;inset:0;background:${noise(.16,.85)};mix-blend-mode:overlay;z-index:20}
 .top{display:flex;justify-content:space-between;align-items:center;padding-top:56px}
 .logo{height:84px;width:auto}
 .tr{text-align:right;color:${MUT};font:700 18px Inter;letter-spacing:5px}.tr b{display:block;color:${CR}}.tr span{font-weight:500}
-.lime .tr{color:${N}}.s4 .tr span{color:${CR}}
-.s3 .lead,.s3 .kv span,.s3 .src{color:#EEF3FC}.s3 .kv{border-color:${CR}}.s3 .lbl,.s3 .tr span{color:${CR}}.s4 .board{background:rgba(1,27,87,.88)}
-.s4 .lbl{color:${L}}.s4 h1{color:${CR}}.s4 h1 s{color:${N};background:linear-gradient(transparent 12%,${L} 12%,${L} 92%,transparent 92%)}.lime .tr b{color:${N}}
+.lime .tr{color:${N}}
+.lt .tr,.lt .tr b{color:${N}}.lt .lbl{color:${N}}.lt h1{color:${N}}.lt .lead,.lt .lead.b{color:${N}}
+.lt .kv{border-color:${N}}.lt .kv h4{color:${N}}.lt .kv span{color:#0B2A6E}.lt .src{color:#0B2A6E}
+.lt h1 s{color:${N};background:linear-gradient(transparent 12%,${L} 12%,${L} 92%,transparent 92%)}
+.lt h1 s{background:none;text-decoration:line-through;text-decoration-thickness:10px;text-decoration-color:${N}}.lt .board{background:${N};border-color:${N}}.s2 .kv span,.s2 .src,.s2 .tr span,.s1 .tr span{color:#E4ECF5}
+.lime .tr b{color:${N}}
 .lbl{margin-top:96px;font:800 22px Inter;letter-spacing:7px;color:${L}}
 .lime .lbl{color:${N}}
 h1{margin-top:22px;font:400 118px/1.04 Anton;color:${CR}}
@@ -116,7 +118,7 @@ h3{margin-top:70px;font:400 62px/1.05 Anton;color:${L}}
 .gate small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3};margin-bottom:6px}.gate b{font:800 28px Inter;color:${N}}
 .gate .go{grid-column:1/-1;border-top:3px dashed rgba(1,39,118,.35);padding-top:24px}
 .cta{position:absolute;left:72px;bottom:72px;font:800 34px Inter;color:${N}}
-</style></head><body><div class="glow"></div>${S.map((x,i)=>x.replace('class="s','class="s s'+i+' ').replace('class="s s'+i+' "','class="s s'+i+'"')).join('')}${route}<div class="grain"></div></body></html>`;
+</style></head><body>${S.map((x,i)=>x.replace('class="s','class="s s'+i+' ').replace('class="s s'+i+' "','class="s s'+i+'"')).join('')}${route}<div class="grain"></div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:W*n,height:H}});await p.setContent(html);await p.waitForTimeout(500);
 const out=path.join(__dirname,'03-carrossel');for(let i=0;i<n;i++)await p.screenshot({path:`${out}/03-carrossel-${i+1}.png`,clip:{x:i*W,y:0,width:W,height:H}});
 await p.screenshot({path:`${out}/03-carrossel-panorama.png`});await b.close();})();
