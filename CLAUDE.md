@@ -21,5 +21,5 @@
 - Mostrar sempre VÁRIOS conceitos, nunca um só.
 - A última versão que "melhorou" está em `design/logo-exploracao/aviao-elo/`, variante A: o creme é o corpo com o rasto, o lima é a asa e o ponto fica no cruzamento.
 - Atual: `design/logo-exploracao/aviao-virado/`: o MESMO símbolo virado 180º; o ponto passa a ser o nariz, os arcos de cima são as asas, a lente é o corpo e as pontas de baixo são a cauda.
-- Rejeitado: `v6-refinado/` (avião literal + círculo/bilhete = 3 elementos). Rejeitado também: `v7-unico/`. Atual: `v9-original-aviao/` (original visto de frente como avião: laço = fuselagem, pontas = asas, ponto = cauda) (uma forma, 2 facetas curvas, avião de papel estilizado).
+- Rejeitado: `v6-refinado/` (avião literal + círculo/bilhete = 3 elementos). Rejeitado também: `v7-unico/`. Rejeitado também v9/v10 (só rodar/esticar não é design). ESCOLHIDO pelo utilizador: rascunho fal `v11-fal/brutos/g04-0.png` = símbolo original intacto + avião em espaço negativo (lente central = fuselagem, ponto = nariz, cortes diagonais nos arcos interiores = asas). Vetor em `v12-aviao-negativo/`. Antigo: `v9-original-aviao/` (original visto de frente como avião: laço = fuselagem, pontas = asas, ponto = cauda) (uma forma, 2 facetas curvas, avião de papel estilizado).
 - Rejeitado: `aviao-cd/` (monograma CD visto de cima), porque fugiu do pedido.
