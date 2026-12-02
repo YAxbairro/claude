@@ -1,0 +1,17 @@
+4 · base
+4 · talão
+4 · picotado
+4 · entalhe de bilhete
+4 · entalhe + picote
+8 · base
+8 · talão
+8 · picotado
+8 · entalhe de bilhete
+8 · entalhe + picote
+9 · base
+9 · talão
+9 · picotado
+9 · entalhe de bilhete
+9 · entalhe + picote
+8 · rota tracejada
+9 · rota tracejada
