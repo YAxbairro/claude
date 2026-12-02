@@ -10,7 +10,7 @@ const noise=(o,f)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmln
 const flap=(s,cls='')=>`<div class="flap ${cls}">${[...s].map(c=>c===' '?'<i class="sp"></i>':`<b>${c}</b>`).join('')}</div>`;
 const W=1080,H=1350,n=6;
 // rota contínua
-const route=`<svg class="route" width="${W*n}" height="${H}"><path d="M-40,1150 C500,1240 800,1190 1300,1180 S2300,1250 2700,1180 S3500,1260 3900,1180 S4900,1270 5200,1230 S5900,1260 6520,1180" fill="none" stroke="${SKY}" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" opacity=".7"/>
+const route=`<svg class="route" width="${W*n}" height="${H}"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W*n}" y2="0"><stop offset="0" stop-color="${SKY}"/><stop offset=".55" stop-color="${SKY}"/><stop offset=".72" stop-color="${CR}"/><stop offset=".86" stop-color="${N}"/><stop offset="1" stop-color="${N}"/></linearGradient></defs><path d="M-40,1150 C500,1240 800,1190 1300,1180 S2300,1250 2700,1180 S3500,1260 3900,1180 S4900,1270 5200,1230 S5900,1260 6520,1180" fill="none" stroke="url(#rg)" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" opacity=".7"/>
 ${[[1300,1180],[2700,1180],[3900,1180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${L}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="${L}" stroke-width="2" opacity=".5"/>`).join('')}</svg>`;
 const top=(i,dark=true)=>`<div class="top">${dark?logoE:logoA}<div class="tr"><b>PARTIDAS · DEPARTURES</b><span>${String(i).padStart(2,'0')} / 06</span></div></div>`;
 const S=[];
@@ -65,17 +65,17 @@ S.push(`<div class="s lime">${top(6,false)}
 <div class="cta">Inscreve-te: link na bio →</div></div>`);
 const html=`<html><head><style>
 *{margin:0;box-sizing:border-box}
-body{width:${W*n}px;height:${H}px;position:relative;overflow:hidden;font-family:Inter;background:${N}}
-.s{position:absolute;top:0;width:${W}px;height:${H}px;padding:0 72px;background:radial-gradient(900px 700px at 80% 0%,#0A3A9E 0%,${N} 60%,#011B57 100%)}
-${[0,1,2,3,4,5].map(i=>`.s:nth-of-type(${i+1}){left:${i*W}px}`).join('')}
-.s.lime{background:radial-gradient(900px 700px at 80% 0%,#F6FF8A 0%,${L} 55%,#D9E83A 100%)}
+body{width:${W*n}px;height:${H}px;position:relative;overflow:hidden;font-family:Inter;background:linear-gradient(90deg,#011B57 0px,${N} 900px,#04308C 1900px,#0E3FA6 2800px,#1E56C8 3600px,#3468D2 4300px,#4F82DC 4950px,#8FB7C8 5280px,#C9E36E 5460px,${L} 5660px,${L} 6480px)}
+.s{position:absolute;top:0;width:${W}px;height:${H}px;padding:0 72px}
+${[0,1,2,3,4,5].map(i=>`.s${i}{left:${i*W}px}`).join('')}
+.glow{position:absolute;inset:0;z-index:1;background:radial-gradient(1400px 900px at 1100px -200px,rgba(30,86,200,.55),transparent 70%),radial-gradient(1600px 1000px at 3300px 1500px,rgba(110,152,232,.35),transparent 70%),radial-gradient(1400px 900px at 6300px -100px,rgba(255,255,255,.35),transparent 70%)}
 .route{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 .s>*{position:relative;z-index:3}
 .grain{position:absolute;inset:0;background:${noise(.16,.85)};mix-blend-mode:overlay;z-index:20}
 .top{display:flex;justify-content:space-between;align-items:center;padding-top:56px}
 .logo{height:84px;width:auto}
 .tr{text-align:right;color:${MUT};font:700 18px Inter;letter-spacing:5px}.tr b{display:block;color:${CR}}.tr span{font-weight:500}
-.lime .tr{color:${B3}}.lime .tr b{color:${N}}
+.lime .tr,.s4 .tr{color:${N}}.s4 .tr b{color:${N}}.lime .tr b{color:${N}}
 .lbl{margin-top:96px;font:800 22px Inter;letter-spacing:7px;color:${L}}
 .lime .lbl{color:${N}}
 h1{margin-top:22px;font:400 118px/1.04 Anton;color:${CR}}
@@ -114,7 +114,7 @@ h3{margin-top:70px;font:400 62px/1.05 Anton;color:${L}}
 .gate small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3};margin-bottom:6px}.gate b{font:800 28px Inter;color:${N}}
 .gate .go{grid-column:1/-1;border-top:3px dashed rgba(1,39,118,.35);padding-top:24px}
 .cta{position:absolute;left:72px;bottom:72px;font:800 34px Inter;color:${N}}
-</style></head><body>${S.join('')}${route}<div class="grain"></div></body></html>`;
+</style></head><body><div class="glow"></div>${S.map((x,i)=>x.replace('class="s','class="s s'+i+' ').replace('class="s s'+i+' "','class="s s'+i+'"')).join('')}${route}<div class="grain"></div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:W*n,height:H}});await p.setContent(html);await p.waitForTimeout(500);
 const out=path.join(__dirname,'03-carrossel');for(let i=0;i<n;i++)await p.screenshot({path:`${out}/03-carrossel-${i+1}.png`,clip:{x:i*W,y:0,width:W,height:H}});
 await p.screenshot({path:`${out}/03-carrossel-panorama.png`});await b.close();})();
