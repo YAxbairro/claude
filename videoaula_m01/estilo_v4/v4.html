@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--b:#134A8E;--r:#E20613;--ink:#1E1A14;--night:5,18,40}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-variant-numeric:lining-nums;background:#05101F}
+.f{position:absolute;inset:0;display:none;overflow:hidden}.f.on{display:block}
+/* ---------- comuns ---------- */
+.grain{position:absolute;inset:-40px;pointer-events:none;opacity:.22;mix-blend-mode:overlay;z-index:30;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.lb{position:absolute;left:0;right:0;height:72px;background:#000;z-index:40}
+.bug{position:absolute;top:100px;right:80px;z-index:35}.bug img{height:36px;display:block;opacity:.9}
+.chap{position:absolute;left:120px;top:104px;z-index:35;font:600 20px Raleway;letter-spacing:.38em;text-transform:uppercase}
+.chap b{color:var(--r);font-weight:800;margin-right:18px}
+.chap.l{color:#fff}.chap.d{color:var(--b)}
+.big{position:absolute;font:900 300px/.84 Raleway;letter-spacing:-.04em;text-transform:uppercase}
+.say{position:absolute;font:600 40px/1.3 Raleway}
+.say b{background:var(--r);color:#fff;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tw{font-family:'Courier Prime';position:relative}
+.hl{background:linear-gradient(transparent 60%,rgba(226,6,19,.42) 60%)}
+.tape{position:absolute;width:190px;height:50px;background:rgba(226,6,19,.82);z-index:8}
+.tape.w{background:rgba(245,240,228,.82)}
+.stamp{position:absolute;border:5px solid var(--r);color:var(--r);font:700 30px 'Courier Prime';padding:8px 20px;letter-spacing:.1em;transform:rotate(-8deg);z-index:9}
+.card{position:absolute;background:#F8F3E8;box-shadow:8px 16px 30px rgba(40,25,5,.35);color:var(--ink)}
+.card:before{content:"";position:absolute;inset:0;opacity:.3;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .6 0 0 0 0 .52 0 0 0 0 .4 0 0 0 .5 0'/></filter><rect width='400' height='400' filter='url(%23p)'/></svg>")}
+.sh{position:absolute;filter:drop-shadow(8px 16px 20px rgba(40,25,5,.4))}
+.pic{width:100%;height:100%;background:#FBF8F1;padding:14px;position:relative}
+.pic .im{width:100%;height:100%;background-size:cover;background-position:center}
+.ph{background:repeating-linear-gradient(45deg,#D9D0BE 0 18px,#E3DBCB 18px 36px);display:flex;align-items:center;justify-content:center;text-align:center;font:400 22px/1.4 'Courier Prime';color:#6B604C}
+/* ---------- NOITE: filmagem a toda a largura ---------- */
+.bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:saturate(1.05) contrast(1.1) brightness(.78)}
+.night .chap{color:#fff}
+.night .big{color:#fff}
+.night .say{color:#fff}
+.outl{color:transparent!important;-webkit-text-stroke:4px rgba(255,255,255,.92)}
+.knock{-webkit-background-clip:text;background-clip:text;color:transparent!important;background-size:1960px 1120px;background-position:-20px -20px;filter:brightness(1.3) saturate(1.15)}
+.loc{position:absolute;white-space:nowrap;font:400 24px/1.5 'Courier Prime';color:#fff;letter-spacing:.04em;padding-left:18px;border-left:3px solid var(--r);text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:20}
+/* ---------- DIA: dossiê de papel filmado numa mesa ---------- */
+.day{background:#D9CFBA}
+.desk{position:absolute;inset:-60px;background:radial-gradient(ellipse at 35% 25%,#F6F1E6 0%,#EAE2D1 50%,#D6CAB2 100%)}
+.desk:after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .36 0 0 0 .5 0'/></filter><rect width='600' height='600' filter='url(%23p)'/></svg>")}
+.table{position:absolute;inset:0;transform:perspective(2400px) rotateX(13deg) scale(1.04);transform-origin:50% 70%}
+.lamp{position:absolute;inset:0;pointer-events:none;z-index:25;background:radial-gradient(ellipse 70% 75% at 55% 55%,rgba(255,230,180,.08) 0%,rgba(0,0,0,0) 55%,rgba(20,12,0,.55) 100%)}
+.day .big{color:var(--b)}
+.day .say{color:var(--ink)}
+.outlb{color:transparent!important;-webkit-text-stroke:5px var(--b)}
+</style></head><body>
+
+<!-- F1 · TÍTULO (noite) -->
+<div class="f night" id="f1"><div class="bg" style="background-image:url(escola.jpg);background-position:center 35%"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(var(--night),.97) 0%,rgba(var(--night),.75) 40%,rgba(var(--night),.15) 75%)"></div>
+<div class="chap" style="left:0;right:0;text-align:center;top:560px;letter-spacing:.5em">CNE e-Learning <b style="margin:0 14px">·</b> Módulo 01</div>
+<div class="say" style="left:0;right:0;text-align:center;top:620px;font:300 64px Raleway;letter-spacing:.02em">O que é viver em</div>
+<div class="big" style="left:0;right:0;text-align:center;top:700px;font-size:230px">Democracia<span style="color:var(--r)">?</span></div>
+<div class="loc" style="left:120px;top:110px">Praia, Santiago · 15.11.2026</div>
+<div class="bug"><img src="logo_h_w.png"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F2 · POVO + PODER (noite) -->
+<div class="f night" id="f2"><div class="bg" style="background-image:url(mesa.jpg);filter:brightness(.36) saturate(.9)"></div>
+<div class="chap"><b>01</b>O poder do povo</div>
+<div class="big knock" style="left:96px;top:200px;font-size:470px;background-image:url(mesa.jpg)">Povo</div>
+<div class="big" style="left:110px;top:625px;font-size:250px;color:var(--r)!important">+ Poder</div>
+<div class="card" style="left:1340px;top:640px;width:460px;padding:30px 34px;transform:rotate(2.5deg)">
+<div class="tw" style="font-size:26px;line-height:1.6"><b>dêmos</b> — povo<br><b>krátos</b> — poder<br><span style="color:#8A7E66">grego antigo</span></div></div>
+<div class="tape w" style="left:1490px;top:620px;transform:rotate(-5deg)"></div>
+<div class="say" style="left:120px;top:905px">O poder político tem <b>origem nos cidadãos.</b></div>
+<div class="bug"><img src="logo_h_w.png"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F3 · ARQUIVO (dia) -->
+<div class="f day" id="f3"><div class="desk"></div>
+<div class="table">
+<div class="sh" style="left:860px;top:150px;width:930px;height:620px;transform:rotate(2.5deg)"><div class="pic torn"><div class="im" style="background-image:url(escola.jpg);filter:grayscale(1) contrast(1.3) sepia(.22)"></div></div></div>
+<div class="tape" style="left:1220px;top:128px;transform:rotate(-4deg)"></div>
+<div class="card" style="left:1180px;top:690px;width:520px;padding:26px 32px;transform:rotate(-3deg);z-index:6"><div class="tw" style="font-size:25px;line-height:1.65"><b style="color:var(--r)">1990</b> — abertura política<br><b style="color:var(--r)">1991</b> — primeiras eleições pluralistas</div></div>
+<div class="stamp" style="left:880px;top:740px">ARQUIVO</div>
+</div>
+<div class="chap d"><b>02</b>Uma nova etapa</div>
+<div class="big" style="left:105px;top:250px;font-size:300px">1991</div>
+<div class="say" style="left:120px;top:540px;width:640px;font-size:44px;font-weight:800;color:var(--b)">Abertura política e as primeiras eleições pluralistas.</div>
+<div class="tw" style="position:absolute;left:120px;top:870px;font-size:22px;color:#6B604C;z-index:26">[ imagem ilustrativa — arquivo a fornecer ]</div>
+<div class="bug"><img src="logo_h_t.png"></div><div class="lamp"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F4 · SOBERANIA (dia) -->
+<div class="f day" id="f4"><div class="desk"></div>
+<div class="table">
+<div class="card" style="left:120px;top:430px;width:1080px;padding:50px 64px;transform:rotate(-1.2deg)">
+<div class="tw" style="font-weight:700;font-size:26px;color:var(--r);letter-spacing:.1em;margin-bottom:18px">CONSTITUIÇÃO DA REPÚBLICA · ART. 3.º</div>
+<p class="tw" style="font-size:34px;line-height:1.5">1. A <span class="hl">soberania pertence ao povo</span>, que a exerce pelas formas e nos termos previstos na Constituição.</p>
+<p class="tw" style="font-size:34px;line-height:1.5;margin-top:20px">3. O Estado <span class="hl">subordina-se à Constituição</span> e funda-se na legalidade democrática.</p></div>
+<div class="tape" style="left:560px;top:410px;transform:rotate(2deg)"></div>
+<div class="stamp" style="left:1000px;top:860px">CRCV</div>
+</div>
+<div class="chap d"><b>03</b>A lei acima de todos</div>
+<div class="big outlb" style="left:95px;top:170px;font-size:270px">Soberania</div>
+<div class="say" style="left:1300px;top:560px;width:520px;font:900 70px/1.05 Raleway;color:var(--b);z-index:26">Ninguém está <span style="color:var(--r)">acima da lei.</span></div>
+<div class="bug"><img src="logo_h_t.png"></div><div class="lamp"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F5 · PILARES (dia) -->
+<div class="f day" id="f5"><div class="desk"></div>
+<div class="table" id="pil"></div>
+<div class="chap d"><b>04</b>Os alicerces</div>
+<div class="big" style="left:110px;top:170px;font-size:200px">6 pilares</div>
+<div class="bug"><img src="logo_h_t.png"></div><div class="lamp"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F6 · ÓRGÃOS (dia) -->
+<div class="f day" id="f6"><div class="desk"></div>
+<div class="table" id="org"></div>
+<div class="chap d"><b>05</b>Quem exerce o poder</div>
+<div class="big" style="left:110px;top:170px;font-size:140px;letter-spacing:-.03em">Órgãos de <span style="color:var(--r)">soberania</span></div>
+<div class="bug"><img src="logo_h_t.png"></div><div class="lamp"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F7 · SUFRÁGIO (noite) -->
+<div class="f night" id="f7"><div class="bg" style="background-image:url(fila.jpg);background-position:30% center"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--night),.95) 0%,rgba(var(--night),.8) 35%,rgba(var(--night),.08) 70%)"></div>
+<div class="chap"><b>06</b>A voz de cada um</div>
+<div class="big" style="left:110px;top:180px;font-size:190px">Sufrágio</div>
+<div class="card" style="left:130px;top:400px;width:560px;padding:36px 44px;transform:rotate(-2deg)" id="suf"></div>
+<div class="tape" style="left:330px;top:380px;transform:rotate(4deg)"></div>
+<div class="loc" style="left:1330px;top:880px">Praia, Santiago<br>Eleição Presidencial · 15.11.2026</div>
+<div class="bug"><img src="logo_h_w.png"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F8 · PARTICIPAÇÃO (dia, fotos a cores) -->
+<div class="f day" id="f8"><div class="desk"></div>
+<div class="table">
+<div class="sh" style="left:90px;top:380px;width:600px;height:420px;transform:rotate(-3deg)"><div class="pic torn"><div class="im" style="background-image:url(jovens.jpg);background-position:30% center"></div></div></div>
+<div class="sh" style="left:660px;top:440px;width:620px;height:430px;transform:rotate(2deg)"><div class="pic torn"><div class="im" style="background-image:url(fila.jpg);background-position:40% center"></div></div></div>
+<div class="sh" style="left:1250px;top:370px;width:600px;height:420px;transform:rotate(-1.5deg)"><div class="pic torn"><div class="im ph">FOTO A INSERIR<br>idosos / associações</div></div></div>
+<div class="tape w" style="left:300px;top:360px;transform:rotate(4deg)"></div><div class="tape" style="left:880px;top:420px;transform:rotate(-3deg)"></div><div class="tape w" style="left:1460px;top:350px;transform:rotate(2deg)"></div>
+</div>
+<div class="chap d"><b>07</b>Para além do voto</div>
+<div class="big" style="left:110px;top:170px;font-size:130px;letter-spacing:-.03em">Participar<span style="color:var(--r)">.</span> Respeitar<span style="color:var(--r)">.</span></div>
+<div class="big outlb" style="left:110px;top:880px;font-size:118px;letter-spacing:-.03em;white-space:nowrap;z-index:26">Conhecer. Acompanhar.</div>
+<div class="bug"><img src="logo_h_t.png"></div><div class="lamp"></div><div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<!-- F9 · FECHO (noite) -->
+<div class="f night" id="f9"><div class="bg" style="background-image:url(mesa.jpg);filter:brightness(.28) saturate(.8)"></div>
+<div class="big" style="left:0;right:0;top:220px;text-align:center;font-size:175px;line-height:1.02;text-transform:none;letter-spacing:-.035em">Conheça.<br>Compreenda.<br><span style="color:#FF2A35">Participe.</span></div>
+<div style="position:absolute;bottom:130px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:30px"><img src="logo_h_w.png" style="height:70px"></div>
+<div class="grain"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>
+
+<script>
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function torn(){const p=[];const n=26,j=1.1;
+for(let i=0;i<=n;i++)p.push(`${i/n*100}% ${rnd()*j}%`);
+for(let i=1;i<=n/2;i++)p.push(`${100-rnd()*j*.6}% ${i/(n/2)*100}%`);
+for(let i=n;i>=0;i--)p.push(`${i/n*100}% ${100-rnd()*j}%`);
+for(let i=n/2-1;i>0;i--)p.push(`${rnd()*j*.6}% ${i/(n/2)*100}%`);
+return `polygon(${p.join(',')})`}
+const P=['Dignidade humana','Liberdade','Igualdade','Pluralismo político','Separação de poderes','Tribunais independentes'];
+document.getElementById('pil').innerHTML=P.map((t,i)=>`<div class="card" style="left:${120+i*285}px;top:${460+(i%2)*36}px;width:255px;height:420px;transform:rotate(${[-2,1.5,-1,2,-1.5,1][i]}deg);border-top:14px solid ${i%2?'var(--r)':'var(--b)'};padding:28px 24px">
+<div style="font:900 110px/1 Raleway;color:${i%2?'var(--r)':'var(--b)'}">${i+1}</div><div class="tw" style="font:700 30px/1.2 'Courier Prime';margin-top:120px">${t}</div></div>`).join('')+
+'<div class="tape w" style="left:300px;top:440px;transform:rotate(-6deg)"></div><div class="tape" style="left:1180px;top:470px;transform:rotate(5deg)"></div>';
+const O=[['Presidente da República','Palácio do Plateau'],['Assembleia Nacional','Assembleia Nacional'],['Governo','Palácio do Governo'],['Tribunais','Supremo Tribunal de Justiça']];
+document.getElementById('org').innerHTML=O.map((o,i)=>`<div class="sh" style="left:${115+i*440}px;top:${390+(i%2)*46}px;width:400px;height:540px;transform:rotate(${[-2.5,1.8,-1.2,2.4][i]}deg)"><div class="pic" style="padding:14px 14px 110px"><div class="im ph">FOTO A INSERIR<br>${o[1]}</div><div class="tw" style="position:absolute;left:22px;right:22px;bottom:24px;font:700 30px/1.15 'Courier Prime';color:${i%2?'var(--r)':'var(--b)'}">${o[0]}</div></div></div>`).join('')+
+'<div class="tape" style="left:250px;top:370px;transform:rotate(-3deg)"></div><div class="tape w" style="left:1110px;top:380px;transform:rotate(4deg)"></div>';
+const S=['universal','igual','direto','secreto','periódico'];
+document.getElementById('suf').innerHTML='<div class="tw" style="font-weight:700;font-size:22px;color:#8A7E66;letter-spacing:.12em;margin-bottom:14px">O SUFRÁGIO É:</div>'+S.map((s,i)=>`<div style="display:flex;align-items:center;gap:22px;margin-bottom:12px;position:relative"><svg width="50" height="50" viewBox="0 0 58 58"><rect x="5" y="5" width="48" height="48" fill="none" stroke="#1E1A14" stroke-width="4"/>${i<4?'<path d="M12 30 L25 44 L52 6" fill="none" stroke="#E20613" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg><span class="tw" style="font-size:44px">${s}</span></div>`).join('');
+document.querySelectorAll('.torn').forEach(e=>e.style.clipPath=torn());
+document.getElementById(new URLSearchParams(location.search).get('f')).classList.add('on');
+</script>
+</body></html>
