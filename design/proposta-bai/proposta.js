@@ -246,5 +246,6 @@ const f=`${out}/mockups/bai-${k}.png`;await p.screenshot({path:f,omitBackground:
 const doc='<html><head><meta charset="utf-8"><style>'+SCSS+'@page{size:1920px 1080px;margin:0}</style></head><body>'+S.join('').replace('MK_post',mk.post).replace('MK_backdrop',mk.backdrop).replace('MK_cracha',mk.cracha)+'</body></html>';
 await p.setViewportSize({width:1920,height:1080});await p.setContent(doc);await p.waitForTimeout(800);
 const els=await p.$$('.sl');for(let i=0;i<els.length;i++)await els[i].screenshot({path:`${out}/slides/slide-${String(i+1).padStart(2,'0')}.png`});
-await p.pdf({path:`${out}/Proposta_Parceria_BAI_Conecta_Diaspora_2027.pdf`,width:'1920px',height:'1080px',printBackground:true});
+// PDF leve (≈2 MB) a partir dos PNG
+require('child_process').execSync(`python3 -c "from PIL import Image;import glob;i=[Image.open(f).convert('RGB') for f in sorted(glob.glob('${out}/slides/*.png'))];i[0].save('${out}/Proposta_Parceria_BAI_Conecta_Diaspora_2027.pdf',save_all=True,append_images=i[1:],resolution=144,quality=85)"`);
 await b.close();})();
