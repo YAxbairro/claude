@@ -235,7 +235,7 @@ S.push(`<div class="sl dark">${bgArt(arc(-60,330,900,60,SKY,.5,300)+arc(1100,112
 .fc .ct .z{background:${L};border-top:4px dashed rgba(1,39,118,.45);padding:30px 44px;display:flex;align-items:center;justify-content:space-between}
 .fc .ct .z span{font:400 46px Anton;color:${N}}.fc .ct .z img{height:80px}
 </style><div class="in"><div class="fc"><div><div class="lbl">VAMOS CONVERSAR?</div><div class="h">DA DIÁSPORA<br>A CABO VERDE.<br><em>IDEIAS QUE<br>NOS LIGAM.</em></div></div>
-<div class="ct"><div class="a"><small>CONTACTO</small><b>${CONTACTO.nome}</b><small>TELEFONE</small><b>${CONTACTO.tel}</b><small>E-MAIL</small><b>${CONTACTO.email}</b></div>
+<div class="ct"><div class="a"><small>CONTACTO</small><b>${CONTACTO.nome}</b>${CONTACTO.tel?`<small>TELEFONE</small><b>${CONTACTO.tel}</b>`:''}<small>E-MAIL</small><b>${CONTACTO.email}</b></div>
 <div class="z"><span>4 JAN 2027</span><img src="${BAI}"></div></div></div></div>
 ${foot(9,true)}<div class="grain"></div></div>`);
 
