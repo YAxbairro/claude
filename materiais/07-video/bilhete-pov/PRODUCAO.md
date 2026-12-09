@@ -1,260 +1,212 @@
-# Vídeo «O bilhete», ponto de vista do bilhete: kit de produção
+# Vídeo «O bilhete»: cena a cena
 
-Trabalhamos em 4 fases, sempre **um chat novo por tarefa**:
+**10 cenas de 8 s = cerca de 80 s.** 8 s é o máximo que o Gemini (Veo) faz de cada vez.
 
-1. **Character sheets.** Geras 5 imagens de referência (personagens, objetos, lugares).
-2. **Keyframes.** Geras 1 imagem por cena, anexando as character sheets.
-3. **Storyboard.** Mandas-me os 10 keyframes. Eu monto o storyboard e corrijo o que estiver fora.
-4. **Animação.** Animas cada keyframe com o comando da cena (imagem → vídeo, 8 s, com o que acontece em cada segundo).
+Tudo é visto pelo bilhete. Nunca aparecem o bilhete, o passaporte por fora, o bolso ou o peito. Fazes **um chat por imagem**, depois animas essa imagem com o comando de vídeo da mesma cena.
 
-**Ferramentas no computador.**
-- Imagens: Gemini (gemini.google.com) com o modelo de imagem (Nano Banana) ou o Google AI Studio.
-- Vídeo: Google Flow (labs.google/flow) em **Frames to Video** ou **Ingredients to Video**. É melhor do que o chat do Gemini porque aceita imagem inicial **e** imagem final, o que mantém a continuidade.
-- Formato: **16:9** em tudo.
+Fichas de personagem: **só 2**, porque só duas pessoas aparecem em mais do que uma cena. Cada ficha mostra a pessoa **só nos ângulos em que ela aparece**. As outras pessoas aparecem uma única vez e estão descritas dentro da própria cena.
 
----
-
-## A REGRA DO POV (o que falhou da primeira vez)
-
-O modelo não percebe «a câmara é o bilhete». Desenha o bilhete como um objeto gigante na cena (foi o que aconteceu). Resolvemos com um truque dos jogos de condução, o **«capô do carro»**:
-
-> Em TODAS as imagens e vídeos, a parte de baixo do ecrã mostra **a ponta de cima do bilhete, desfocada, vista por trás**: papel creme com a risca lima à direita. Ocupa cerca de 12 % da altura do ecrã. É sempre o mesmo pedaço, no mesmo sítio. Tudo o resto é o que o bilhete vê.
-
-Mais 3 regras:
-- **A altura da câmara diz onde está o bilhete:**
-  - na ranhura da impressora, a olhar para cima;
-  - na mão dele, à altura da cintura;
-  - no colo, a olhar para a janela;
-  - no bolso da camisa, à altura do peito, a olhar em frente.
-- **O Ivo raramente aparece de corpo inteiro.** Vemos a mão dele, o queixo, a cara de baixo para cima e as costas da mão. Só se vê inteiro quando o bilhete está fora dele (por exemplo, nas mãos da funcionária).
-- **Sem texto.** Painéis, cartazes e o bilhete não têm letras legíveis. O texto e o logo entram na montagem.
+| Cena | O que acontece | Quem aparece | Anexar |
+|---|---|---|---|
+| 1 | Sai da impressora | Funcionária | Ficha F |
+| 2 | Scanner, entra no passaporte | Funcionária | Ficha F |
+| 3 | Entrega: «Boa viagem!» | Funcionária + Ivo | Ficha F + Ficha I |
+| 4 | Aeroporto, na mão dele | multidão | — |
+| 5 | Porta de embarque | hospedeiro | — |
+| 6 | Voo: as ilhas na janela | Ivo (perfil) | Ficha I |
+| 7 | Porta do avião na Praia | — | — |
+| 8 | Táxi, do bolso a olhar para fora | taxista | — |
+| 9 | Chegada ao evento: «Bem-vindo a casa!» | amiga | — |
+| 10 | Talão destacado, plano final | — | — |
 
 ---
 
-## FASE 1 · Character sheets (5 imagens, 1 chat cada)
+## FICHAS (fazer primeiro)
 
-### CS1 · Ivo, o viajante
+### Ficha F · Funcionária do check-in (cenas 1, 2 e 3)
 ```
-Character design sheet, 3D animated film style (Pixar-like), clean neutral light-grey background, soft studio lighting, no text, no labels.
-Character: IVO, a Cape Verdean man, 32 years old, warm medium-dark brown skin, short black tightly curled hair with a short fade on the sides, short neat black beard, kind dark brown eyes, wide warm smile, slim athletic build.
-Show on one sheet:
-- Full-body turnaround: front, three-quarter, side, back.
-- Outfit A (Lisbon, winter): navy-blue cotton overshirt jacket, open, over a white linen shirt with ONE chest pocket on his left side, beige chinos, white sneakers.
-- Outfit B (Praia, summer): the same white linen shirt, sleeves rolled up, no jacket, the chest pocket clearly visible.
-- Row of 4 facial close-ups: excited, emotional with teary eyes, laughing, calm and looking down.
-- Close-up of his right hand holding a navy-blue passport.
-Consistent proportions across all views.
+Character reference sheet, 3D animated film style (Pixar-like), plain light-grey background, soft light, no text, no labels.
+One character only: a Portuguese airline check-in agent, late 20s, light olive skin, brown hair in a neat low bun, big friendly smile, navy-blue uniform blazer, lime-yellow neck scarf.
+Show her ONLY in these 3 views, side by side:
+1) seen from far below (very low angle), leaning forward over a counter, smiling down at the camera, one hand reaching toward it;
+2) front view from the chest up, eyes focused down, concentrated, holding something small at chest height;
+3) front view from the chest up, smiling warmly, arm extended forward as if handing something over.
 ```
 
-### CS2 · Funcionária do check-in (Lisboa)
+### Ficha I · Ivo, o viajante (cenas 3 e 6)
 ```
-Character design sheet, 3D animated film style (Pixar-like), clean neutral light-grey background, soft studio lighting, no text, no labels.
-Character: a Portuguese airline check-in agent, late 20s, light olive skin, brown hair in a neat low bun, friendly big smile, navy-blue airline uniform blazer with a lime-yellow neck scarf.
-Show: front, three-quarter and side views from the waist up; a close-up of her hands holding a boarding pass; 3 expressions: welcoming smile, concentrated while scanning, warm goodbye.
-```
-
-### CS3 · Elenco secundário
-```
-Character design sheet, 3D animated film style (Pixar-like), clean neutral light-grey background, soft studio lighting, no text, no labels. Three characters side by side, each in front and three-quarter view:
-1) FLIGHT ATTENDANT: Cape Verdean man, 40s, bald, short grey beard, navy uniform with lime-yellow tie, welcoming smile.
-2) TAXI DRIVER: Cape Verdean man, 60s, grey stubble, flat cap, short-sleeve patterned shirt, cheerful wrinkles around the eyes.
-3) FRIEND: Cape Verdean woman, early 30s, long box braids, gold hoop earrings, navy t-shirt, big joyful smile, arms open for a hug.
-```
-
-### CS4 · Referência do POV (só o que o bilhete vê)
-O bilhete, o passaporte, o bolso e o peito **não aparecem**. Esta imagem serve só para fixar o ângulo da câmara em cada fase.
-```
-POV reference sheet, 3D animated film style (Pixar-like), cinematic lighting, no text. Four panels in a 2x2 grid, each one a FIRST-PERSON view seen through the eyes of a paper boarding pass. The boarding pass itself, the passport, the shirt, the pocket and the chest are NEVER visible. At the very bottom edge of each panel only a thin, heavily blurred sliver of plain cream paper (max 5% of the height).
-1) PRINTER: looking up out of a narrow printer slot, dark rollers blurred at top and bottom, a smiling check-in agent leaning over the counter, bright airport ceiling.
-2) HAND, WAIST HEIGHT: walking forward through an airport hall, travelers with suitcases coming toward us, slight motion blur, the tip of a thumb blurred on the left edge.
-3) LAP: looking at an airplane window from below, clouds and blue ocean outside.
-4) CHEST HEIGHT, LOOKING OUT: from the back seat of a taxi, looking forward through the windshield at a sunny colorful street by the ocean, the driver smiling in the rear-view mirror.
-```
-
-### CS5 · Lugares e cor (style frames)
-```
-Environment style sheet, 3D animated film style (Pixar-like), warm cinematic lighting, no readable text, no logos. Four panels in a 2x2 grid:
-1) LISBON AIRPORT check-in hall, winter morning, cool soft daylight, tall glass windows, planes outside, travelers with suitcases.
-2) AIRPLANE CABIN by the window, golden sunlight, view of clouds and deep blue Atlantic ocean.
-3) PRAIA, Cape Verde: sunny street of Plateau with colorful pastel houses, the ocean behind, dry mountains, warm afternoon light, a white taxi.
-4) EVENT VENUE: modern auditorium full of young Cape Verdeans, stage with warm lights, decorations in navy blue (#012776) and lime yellow (#ECFA4D), banners without text.
-Color palette overall: navy blue, lime yellow, cream, warm sunlight.
+Character reference sheet, 3D animated film style (Pixar-like), plain light-grey background, soft light, no text, no labels.
+One character only: IVO, a Cape Verdean man, 32, warm medium-dark brown skin, short black tightly curled hair with a short fade, short neat black beard, kind dark brown eyes, wide warm smile. Wearing an open navy-blue overshirt jacket over a white linen shirt.
+Show him ONLY in these 2 views, side by side:
+1) seen from below at waist height, looking down at the camera, smiling, excited, hand reaching toward the camera;
+2) close-up side profile, leaning toward an airplane window, eyes shining with emotion, soft golden light on his face.
 ```
 
 ---
 
-## FASE 2 · Keyframes (10 imagens)
+## CENAS
 
-Em cada chat **anexa as sheets indicadas**, cola o comando e pede **16:9**. O início do comando é sempre igual; não o cortes.
+O início dos comandos de imagem é sempre o mesmo (POV). Não o cortes.
 
-**Início comum (já está incluído em cada comando abaixo):** `First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.`
+### CENA 1 · A impressora (0–8 s) · anexar Ficha F
 
-### K1 · Nascer na impressora · anexar CS2, CS4 (painel 1)
+**Imagem**
 ```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: we are coming out of the slot of a check-in printer. The top and bottom of the frame are framed by dark rubber printer rollers, very close, out of focus. Through the slot, LOW ANGLE looking up: the check-in agent from the attached sheet leans over the counter, smiling down at the camera, her hand reaching toward us. Behind her, the bright ceiling of Lisbon airport.
+First-person POV seen through the eyes of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass itself is never visible.
+We are inside the exit slot of a check-in printer at Lisbon airport, looking UP and OUT through the narrow slot: dark rubber rollers blurred at the top and bottom of the frame. Through the opening, the check-in agent from the attached sheet (view 1) leans over the counter and smiles down at us, her hand reaching toward the camera. Bright airport ceiling lights behind her.
 ```
-
-### K2 · O scanner · anexar CS2, CS4 (painel 1)
+**Vídeo**
 ```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: we are lying face-up under a barcode scanner at the check-in counter. Above us, the scanner window glows; a bright RED laser line crosses the whole frame horizontally. On the right edge, the agent's fingers hold us (big, close, soft focus). Background: soft airport lights.
-```
-
-### K3 · Dentro do passaporte, a entrega · anexar CS1 (roupa A), CS2, CS4
-```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: we are tucked inside an open navy-blue passport: the passport pages frame the left and right edges of the image, very close. Over the counter, IVO (attached sheet, outfit A: navy jacket over white linen shirt) reaches his hand toward us to take the passport, smiling, excited. The agent's hands hold the passport from below. Lisbon check-in hall behind him.
+Animate this image. First-person POV of a boarding pass being printed; the ticket itself is never visible. Keep the agent identical. 3D Pixar-like, 8 seconds, no text.
+0-2s: darkness, the rollers turn with a whirring sound, the camera moves forward in small mechanical jerks, a slit of light grows.
+2-5s: the camera slides fully out of the slot, the rollers leave the frame, the bright airport opens up, the agent smiles wider.
+5-8s: her fingers come huge toward the lens and pinch us; the camera lifts up smoothly toward her face.
+AUDIO: printer whirring and clicking, soft airport murmur, one gentle music note at 3s.
 ```
 
-### K4 · O aeroporto · anexar CS1 (roupa A), CS4, CS5
+### CENA 2 · O scanner e o passaporte (8–16 s) · anexar Ficha F
+
+**Imagem**
 ```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: camera at waist height, peeking out of the passport held in IVO's hand while he walks forward through Lisbon airport. On the left edge, his thumb holding the passport (close, soft focus). Ahead: travelers rolling suitcases, a family hugging goodbye, a big departures board with flip panels (no readable text), tall windows with planes in morning light.
+First-person POV seen through the eyes of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass itself is never visible.
+We are held face-up under a barcode scanner at the check-in counter. The scanner glass fills the top of the frame and a bright RED laser line crosses the whole image horizontally. Behind the scanner, softly out of focus, the agent from the attached sheet (view 2) looks down at us, concentrated. Her fingertips hold the right edge of the frame.
+```
+**Vídeo**
+```
+Animate this image. First-person POV of a boarding pass; the ticket itself is never visible. Keep the agent identical. 3D Pixar-like, 8 seconds, no text.
+0-3s: the red laser sweeps slowly from top to bottom of the frame and back.
+3s: BEEP, the laser turns off, the agent smiles.
+4-6s: the camera moves sideways toward an open navy-blue passport.
+6-8s: we slide between the passport pages: cream pages close in on the left and right edges of the frame, the light softens.
+AUDIO: scanner hum, clear beep at 3s, paper sliding.
 ```
 
-### K5 · Porta de embarque · anexar CS1, CS3 (hospedeiro), CS4
-```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: camera at waist height, at the end of the jet bridge, looking into the open airplane door. The FLIGHT ATTENDANT from the attached sheet stands at the door smiling and gesturing welcome. Warm cabin light inside. A small GREEN light glow on the left from the gate scanner we just passed.
-```
+### CENA 3 · A entrega (16–24 s) · anexar Ficha F + Ficha I
 
-### K6 · O voo e as ilhas · anexar CS1, CS4, CS5
+**Imagem**
 ```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: we rest on IVO's lap inside the passport, looking at the airplane window. Through the oval window: the deep blue Atlantic and the volcanic island of Santiago, Cape Verde, with mountains and turquoise coast, golden light. On the right edge, IVO's face in profile leaning toward the window, eyes shining, emotional.
+First-person POV seen through the eyes of a paper boarding pass tucked inside a passport. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass and the passport cover are never visible.
+Blurred cream passport pages frame the left and right edges of the image. Across the counter, IVO from the attached sheet (view 1, navy jacket over white shirt) reaches toward us, smiling, excited. On the lower left, the agent's hand from the other sheet pushes us toward him. Lisbon check-in hall behind him, morning light.
 ```
-
-### K7 · Aterragem na Praia · anexar CS1 (roupa B), CS4, CS5
+**Vídeo**
 ```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: camera at waist height at the top of the airplane stairs, the door just opened. Blinding warm sunlight, slight lens flare. Below: the sunny tarmac of Praia airport, palm trees, dry brown mountains, blue sky. IVO's arm on the left edge holding his navy jacket over his shoulder.
-```
-
-### K8 · O bolso da camisa (táxi) · anexar CS1 (roupa B), CS3 (taxista), CS4, CS5
-```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: camera at CHEST height looking OUTWARD (we only see what is in front of the chest, never the shirt or pocket), sitting in the back seat of a taxi, looking forward through the windshield: a sunny street in Plateau, Praia, colorful pastel houses, the ocean at the end of the street. The TAXI DRIVER from the attached sheet smiles at us in the rear-view mirror.
-```
-
-### K9 · O abraço no evento · anexar CS1 (roupa B), CS3 (amiga), CS4, CS5
-```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: camera at chest height looking OUTWARD (never the shirt or pocket), entering the event venue (attached style sheet): a crowded auditorium of young Cape Verdeans, navy and lime decorations, warm stage lights. In front of us, the FRIEND from the attached sheet runs toward us with open arms, laughing, about to hug.
-```
-
-### K10 · O talão · anexar CS2 ou CS3 (uma pessoa da organização), CS4, CS5
-```
-First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: we have landed face-up on a navy-blue table at the event entrance, looking up. Above us: warm stage lights and the ceiling of the auditorium, gentle bokeh, a few lime-yellow and navy decorations. A large calm empty area in the center of the frame (space for the logo). Peaceful, warm, final.
-```
-
----
-
-## FASE 3 · Storyboard
-Mandas-me os 10 keyframes. Eu monto o storyboard, verifico a continuidade (cara, roupa, bilhete, altura da câmara) e digo-te quais refazer antes de animar.
-
----
-
-## FASE 4 · Animação (imagem → vídeo, 8 s cada)
-
-Para cada cena usa o **keyframe como imagem inicial**. No Flow, em «Frames to Video», usa também o **keyframe seguinte como imagem final**: assim as cenas ligam-se sozinhas. O início do comando é sempre igual.
-
-**Início comum:** `Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.`
-
-### A1 · Impressora
-```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-2s: the printer rollers turn with a whirring sound, the camera moves slowly forward in small mechanical steps.
-2-5s: the camera slides fully out of the slot, the rollers move out of frame, the bright airport opens up; the agent smiles wider.
-5-8s: her fingers come close to the lens and pinch the ticket; the camera lifts up smoothly toward her face.
-AUDIO: printer whirring and clicks, soft airport murmur, one gentle music note at 3s.
-```
-
-### A2 · Scanner
-```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-3s: the red laser line sweeps slowly from the top to the bottom of the frame and back.
-3-4s: BEEP, the laser turns off.
-4-8s: the agent's hand moves the camera sideways and slides it between the pages of an open navy passport; the pages close in on the left and right edges of the frame.
-AUDIO: scanner hum, a clear beep at 3s, paper sliding.
-```
-
-### A3 · Entrega
-```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-3s: the agent pushes the passport across the counter toward Ivo and says warmly in Portuguese: "Boa viagem!"
-3-6s: Ivo's hand takes the passport; the camera moves toward him and tilts up to his face; he looks down at us and smiles, emotional.
-6-8s: he says softly "Obrigado" and turns; the camera swings as he starts to walk.
+Animate this image. First-person POV of a boarding pass inside a passport; the ticket is never visible. Keep Ivo and the agent identical. 3D Pixar-like, 8 seconds, no text.
+0-3s: the camera moves across the counter toward Ivo; off-screen, the agent says warmly in Portuguese: "Boa viagem!"
+3-6s: Ivo's hand takes us; the camera tilts up to his face from below; he looks down at us and smiles, emotional.
+6-8s: he says softly "Obrigado" and turns; the camera swings as he starts walking.
 AUDIO: her voice, his voice, airport ambience, a warm music motif begins.
 ```
 
-### A4 · Aeroporto
+### CENA 4 · O aeroporto (24–32 s) · sem fichas
+
+**Imagem**
 ```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-8s: continuous forward walking shot at waist height, with a gentle rhythmic sway of each step. Travelers pass on both sides, a suitcase rolls past close to the lens, the family hugs goodbye, the flip panels of the departures board flutter, planes visible through the windows. Never goes into a pocket.
+First-person POV seen through the eyes of a paper boarding pass peeking out of a passport held in a man's hand. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass and the passport are never visible.
+Camera at waist height, moving forward through Lisbon airport. The blurred tip of a thumb on the left edge. Ahead: travelers rolling suitcases toward us, a family hugging goodbye, a big departures board with flip panels (no readable text), tall windows with planes in morning sun. Slight motion blur.
+```
+**Vídeo**
+```
+Animate this image. First-person POV at waist height from a boarding pass in a walking man's hand; the ticket is never visible. 3D Pixar-like, 8 seconds, no text.
+0-8s: continuous forward walk with a gentle rhythmic sway on each step. A suitcase rolls past very close to the lens at 2s, the family hugs at 4s, the flip panels of the board flutter at 6s, planes visible through the windows.
 AUDIO: footsteps, rolling wheels, flip board clacking, distant unintelligible announcements, upbeat music.
 ```
 
-### A5 · Embarque
+### CENA 5 · Porta de embarque (32–40 s) · sem fichas
+
+**Imagem**
 ```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
+First-person POV seen through the eyes of a paper boarding pass in a man's hand. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass is never visible.
+Camera at waist height at the end of the jet bridge, looking into the open airplane door. A Cape Verdean flight attendant, 40s, bald, short grey beard, navy uniform with a lime-yellow tie, stands at the door smiling and gesturing welcome. Warm cabin light inside. A soft GREEN glow on the left edge from the gate scanner.
+```
+**Vídeo**
+```
+Animate this image. First-person POV at waist height from a boarding pass; the ticket is never visible. 3D Pixar-like, 8 seconds, no text.
 0-2s: a green scanner light flashes across the frame, beep.
-2-5s: the camera walks forward to the airplane door; the flight attendant smiles and nods.
+2-5s: the camera moves forward to the door; the flight attendant smiles and nods: "Bem-vindo a bordo."
 5-8s: we pass through the door into the warm cabin, rows of seats ahead.
-AUDIO: gate beep, hollow jet bridge footsteps, cabin chime.
+AUDIO: gate beep, hollow jet bridge footsteps, cabin chime, his voice.
 ```
 
-### A6 · Voo
+### CENA 6 · O voo (40–48 s) · anexar Ficha I
+
+**Imagem**
 ```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-3s: through the window, clouds drift away and reveal the ocean.
-3-6s: the island of Santiago slides into view, mountains and turquoise coast, the plane banks gently.
-6-8s: Ivo leans closer to the window, a tear in his eye, a small smile.
+First-person POV seen through the eyes of a paper boarding pass resting on a man's lap. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass, the passport and his lap are never visible.
+Looking up at an oval airplane window: outside, the deep blue Atlantic and the volcanic island of Santiago, Cape Verde, mountains and turquoise coast, golden light. On the right side, IVO from the attached sheet (view 2) in close profile, leaning toward the window, eyes shining.
+```
+**Vídeo**
+```
+Animate this image. First-person POV from a boarding pass on a man's lap; the ticket is never visible. Keep Ivo identical. 3D Pixar-like, 8 seconds, no text.
+0-3s: clouds drift away outside the window and reveal the ocean.
+3-6s: the island slides into view, the plane banks gently, sunlight moves across Ivo's face.
+6-8s: Ivo leans closer, a tear in his eye, a small smile.
 AUDIO: engine hum, emotional music swelling.
 ```
 
-### A7 · Aterragem
+### CENA 7 · Chegada à Praia (48–56 s) · sem fichas
+
+**Imagem**
 ```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-2s: the light is blinding, then the eyes adjust and the landscape appears.
-2-6s: the camera goes down the stairs step by step, swaying, toward the sunny tarmac; palm trees move in the warm wind.
-6-8s: Ivo stops at the bottom and takes a deep breath; the camera rises slightly with his chest.
+First-person POV seen through the eyes of a paper boarding pass in a man's hand. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass is never visible.
+Camera at waist height at the top of the airplane stairs, the door just opened: blinding warm sunlight, soft lens flare. Below: the sunny tarmac of Praia airport, palm trees, dry brown mountains, bright blue sky. On the left edge, a man's arm holding a navy jacket.
+```
+**Vídeo**
+```
+Animate this image. First-person POV at waist height from a boarding pass; the ticket is never visible. 3D Pixar-like, 8 seconds, no text.
+0-2s: the light is blinding, then the exposure adjusts and the landscape appears.
+2-6s: the camera goes down the stairs step by step, swaying, palm trees moving in the warm wind.
+6-8s: at the bottom he stops and breathes in deeply; the camera rises slowly with his chest.
 AUDIO: warm wind, distant Cape Verdean music, a happy sigh.
 ```
 
-### A8 · Bolso e táxi
+### CENA 8 · O táxi, do bolso para fora (56–64 s) · sem fichas
+
+**Imagem**
 ```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-8s: the taxi drives through the streets of Plateau; colorful houses pass by the windows, the ocean shines at the end of the street; people on the sidewalk wave. At 4s the driver laughs and looks at us in the mirror. Gentle bumps of the road move the camera slightly.
+First-person POV seen through the eyes of a paper boarding pass in a man's shirt pocket, looking OUTWARD. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass, the shirt, the pocket and the chest are never visible.
+Camera at chest height in the back seat of a taxi, looking forward through the windshield: a sunny street in Plateau, Praia, colorful pastel houses, the ocean at the end of the street. In the rear-view mirror, a cheerful Cape Verdean taxi driver in his 60s, grey stubble, flat cap, smiling at us.
+```
+**Vídeo**
+```
+Animate this image. First-person POV at chest height from a boarding pass in a shirt pocket, always looking outward; the ticket, shirt and pocket are never visible. 3D Pixar-like, 8 seconds, no text.
+0-8s: the taxi drives through Plateau; colorful houses slide past the windows, the ocean shines ahead, people on the sidewalk wave. At 4s the driver laughs and winks in the mirror. Gentle bumps of the road move the camera slightly.
 AUDIO: taxi engine, funaná music from the car radio, street sounds, the driver laughing.
 ```
 
-### A9 · Abraço
+### CENA 9 · O evento (64–72 s) · sem fichas
+
+**Imagem**
 ```
-Animate this image. First-person POV of a paper boarding pass: the camera is attached to the ticket, the thin blurred cream sliver stays fixed at the very bottom of the frame the whole time; never show the ticket, the pocket or the chest. Keep all characters identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-3s: the friend runs toward us through the crowd, laughing.
-3-5s: she hugs Ivo; the camera is squeezed, the frame goes dark for a moment between them; muffled laughter.
-5-8s: they step back; she says in Portuguese: "Bem-vindo a casa!" The crowd cheers behind her.
+First-person POV seen through the eyes of a paper boarding pass in a man's shirt pocket, looking OUTWARD. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass, the shirt and the chest are never visible.
+Camera at chest height entering a modern auditorium full of young Cape Verdeans, navy-blue and lime-yellow decorations without text, warm stage lights. Right in front of us, a Cape Verdean woman, early 30s, long box braids, gold hoop earrings, navy t-shirt, runs toward us with open arms, laughing.
+```
+**Vídeo**
+```
+Animate this image. First-person POV at chest height from a boarding pass in a shirt pocket, always looking outward; the ticket and shirt are never visible. 3D Pixar-like, 8 seconds, no text.
+0-3s: she runs toward us through the crowd, laughing.
+3-5s: she hugs him; the frame goes dark for a moment, squeezed between them, muffled laughter.
+5-8s: she steps back, holds his shoulders and says in Portuguese: "Bem-vindo a casa!" The crowd cheers behind her.
 AUDIO: crowd, laughter, her voice, music getting louder.
 ```
 
-### A10 · Talão
+### CENA 10 · O talão (72–80 s) · sem fichas
+
+**Imagem**
 ```
-Animate this image. First-person POV of a paper boarding pass. Keep the scene identical to the image. 3D animated (Pixar-like), smooth natural motion, no text appearing. 8 seconds.
-0-2s: a soft paper TEAR sound; the view jolts slightly.
-2-5s: the camera floats down gently and settles on the table, looking up at the warm stage lights.
-5-8s: complete stillness, the lights glow softly; the center of the frame stays calm and empty.
+First-person POV seen through the eyes of a paper boarding pass lying face-up on a table. 3D animated film style (Pixar-like), cinematic lighting, 16:9, no readable text. The boarding pass is never visible.
+Looking straight up: warm stage lights and the auditorium ceiling, gentle bokeh, a few navy and lime-yellow decorations at the edges. A large calm, empty area in the center of the frame. Peaceful, warm, final.
+```
+**Vídeo**
+```
+Animate this image. First-person POV of a boarding pass; the ticket is never visible. 3D Pixar-like, 8 seconds, no text.
+0-2s: a soft paper TEAR sound, the view jolts slightly.
+2-5s: the camera floats down gently and settles, looking up at the warm stage lights.
+5-8s: complete stillness, the lights glow softly, the center stays calm and empty.
 AUDIO: paper tearing, applause starting, final warm music chord.
 ```
 
 ---
 
-## Se der errado
-
-| Problema | Solução |
-|---|---|
-| O bilhete aparece como um objeto gigante na cena | Acrescentar: `Do not show the boarding pass in the scene. We only see what it sees, plus its blurred edge at the bottom.` |
-| O Ivo muda de cara | Anexar outra vez a CS1 e escrever: `Ivo must look exactly like the attached character sheet.` |
-| Aparece texto ou letras | Acrescentar: `Absolutely no letters, words or numbers anywhere.` |
-| A câmara fica parada no vídeo | Repetir o movimento da câmara em cada intervalo de segundos (`camera moves forward…`). |
+## Depois
+- Mandas-me as 10 imagens antes de animar. Eu monto o storyboard e digo-te quais refazer.
+- No fim mandas-me os 10 vídeos. Eu junto tudo e ponho o logo e a data na cena 10.
