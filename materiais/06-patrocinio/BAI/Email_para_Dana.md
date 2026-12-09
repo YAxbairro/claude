@@ -2,6 +2,32 @@
 
 **Anexo:** `Proposta_Parceria_BAI_Conecta_Diaspora_2027.pdf` (em `design/proposta-bai/saida/`)
 
+## Versão curta (a enviar)
+
+**Assunto:** Conecta Diáspora 2027: proposta de parceria para o BAI
+
+---
+
+Olá Dana,
+
+Espero que esteja tudo bem. Pedi à Andrea que me facultasse o seu e-mail para lhe fazer chegar esta proposta.
+
+Faço parte da organização do **Conecta Diáspora 2027**, um encontro de jovens cabo-verdianos da diáspora e de cá, a **4 de janeiro de 2027**, na Cidade da Praia. Vamos ouvir quem regressou e empreendeu, conversar com as entidades de apoio ao empreendedorismo e criar ligações que se transformem em projetos e investimento.
+
+Acreditamos que é uma ótima oportunidade para o BAI. É exatamente o público da Conta Nha Terra, do Investir em Cabo Verde e do BAI Imóveis: pessoas que querem investir no país com um banco em que confiem. Por isso, gostaríamos de convidar o BAI para ser **Parceiro Principal e Anfitrião**, com o evento no Auditório BAI.
+
+Envio a proposta em anexo. Teríamos muito gosto em apresentá-la numa reunião rápida ainda esta semana.
+
+Obrigado e até breve,
+
+[Nome]
+Organização Conecta Diáspora 2027
+[Telefone]
+
+---
+
+## Versão longa (alternativa)
+
 **Assunto:** Conecta Diáspora 2027 no Auditório BAI: uma oportunidade com a diáspora
 
 ---
