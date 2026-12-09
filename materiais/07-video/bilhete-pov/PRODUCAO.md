@@ -134,13 +134,13 @@ SCENE: camera at waist height at the top of the airplane stairs, the door just o
 ### K8 · O bolso da camisa (táxi) · anexar CS1 (roupa B), CS3 (taxista), CS4, CS5
 ```
 First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: camera at CHEST height inside the shirt pocket, sitting in the back seat of a taxi, looking forward through the windshield: a sunny street in Plateau, Praia, colorful pastel houses, the ocean at the end of the street. The TAXI DRIVER from the attached sheet smiles at us in the rear-view mirror.
+SCENE: camera at CHEST height looking OUTWARD (we only see what is in front of the chest, never the shirt or pocket), sitting in the back seat of a taxi, looking forward through the windshield: a sunny street in Plateau, Praia, colorful pastel houses, the ocean at the end of the street. The TAXI DRIVER from the attached sheet smiles at us in the rear-view mirror.
 ```
 
 ### K9 · O abraço no evento · anexar CS1 (roupa B), CS3 (amiga), CS4, CS5
 ```
 First-person POV shot from the point of view of a paper boarding pass. 3D animated film style (Pixar-like), cinematic lighting, 16:9. At the very bottom edge of the frame, only a thin, heavily blurred sliver of plain cream paper (max 5% of the frame height, no printing), like the hood of a car in a driving game; everything else is what the ticket sees. The boarding pass is NEVER shown as a separate object in the scene. No readable text.
-SCENE: camera at chest height in the shirt pocket, entering the event venue (attached style sheet): a crowded auditorium of young Cape Verdeans, navy and lime decorations, warm stage lights. In front of us, the FRIEND from the attached sheet runs toward us with open arms, laughing, about to hug.
+SCENE: camera at chest height looking OUTWARD (never the shirt or pocket), entering the event venue (attached style sheet): a crowded auditorium of young Cape Verdeans, navy and lime decorations, warm stage lights. In front of us, the FRIEND from the attached sheet runs toward us with open arms, laughing, about to hug.
 ```
 
 ### K10 · O talão · anexar CS2 ou CS3 (uma pessoa da organização), CS4, CS5
