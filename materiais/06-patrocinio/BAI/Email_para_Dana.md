@@ -2,7 +2,7 @@
 
 **Anexo:** `Proposta_Parceria_BAI_Conecta_Diaspora_2027.pdf` (em `design/proposta-bai/saida/`)
 
-**Assunto:** Conecta Diáspora 2027 no Auditório BAI: proposta de parceria (4 de janeiro)
+**Assunto:** Conecta Diáspora 2027 no Auditório BAI: uma oportunidade com a diáspora
 
 ---
 
@@ -10,13 +10,17 @@ Cara Dana,
 
 Espero que esteja bem.
 
-Escrevo-lhe em nome da organização do **Conecta Diáspora 2027**, o Encontro de Jovens Cabo-verdianos que vai acontecer a **4 de janeiro de 2027**, na Cidade da Praia, quando muitos membros da diáspora estão no país de férias. O encontro gira à volta de três temas: empreendedorismo, partilha e conexões. Haverá experiências de quem regressou e empreendeu e uma conversa com as entidades de apoio ao empreendedorismo.
+Começo por me apresentar. Chamo-me [Nome]. Sou cliente do BAI há cerca de oito anos e, há mais de três, trabalho de perto com o banco através da [Nome da consultora], que presta serviços ao BAI. Conheço bem o BAI, como cliente e como parceiro de trabalho, e sei a confiança que transmite a quem está cá e a quem está lá fora. É por isso que lhe escrevo.
 
-A diáspora já sustenta uma parte importante da economia: as remessas chegaram a 278 milhões de euros em 2024, 11,6 % do PIB. Falta um momento organizado para transformar essa ligação em investimento, e é isso que queremos criar.
+Estou a organizar o **Conecta Diáspora 2027**, o Encontro de Jovens Cabo-verdianos, que vai acontecer a **4 de janeiro de 2027**, na Cidade da Praia, quando muitos membros da diáspora estão em casa de férias. O encontro junta jovens da diáspora e de cá, empreendedores e entidades de apoio à volta de três ideias: empreendedorismo, partilha e conexões.
 
-Pensámos logo no BAI. Com a Conta BAI Nha Terra, o Investir em Cabo Verde e o BAI Imóveis, o banco já fala com este público. Por isso propomos que o BAI seja **Parceiro Principal e Anfitrião** desta primeira edição. O evento decorreria no Auditório BAI, com exclusividade no setor bancário, uma intervenção no palco, um balcão BAI no dia e destaque em toda a comunicação.
+Vejo aqui uma oportunidade clara para o BAI. Em 2024, a diáspora enviou 278 milhões de euros em remessas, 11,6 % do PIB. Quem envia dinheiro todos os meses é quem, um dia, quer comprar casa, abrir uma empresa ou investir no país, e quer fazê-lo com um banco em que confie. O BAI já tem as respostas certas para essas pessoas: a Conta BAI Nha Terra, o Investir em Cabo Verde e o BAI Imóveis. O evento põe-nas frente a frente com esse público.
 
-Envio a proposta em anexo. Teríamos muito gosto em apresentá-la numa reunião de 30 minutos ainda esta semana e, se possível, visitar o auditório. Como o evento aproveita as férias da diáspora, o ideal seria decidirmos o formato até 15 de dezembro.
+Por isso, gostaríamos que o BAI fosse **Parceiro Principal e Anfitrião** desta primeira edição. O evento decorreria no Auditório BAI, com exclusividade no setor bancário, uma intervenção no palco, um balcão BAI no dia e destaque em toda a comunicação. Os detalhes estão na proposta em anexo, e estamos abertos a ajustar o formato ao que fizer mais sentido para o banco.
+
+Teria muito gosto em apresentar a proposta numa reunião de 30 minutos ainda esta semana e, se possível, visitar o auditório. Como o evento aproveita as férias da diáspora, o ideal seria acertarmos o formato até 15 de dezembro.
+
+Obrigado pelo seu tempo. Fico a aguardar o seu contacto.
 
 Com os melhores cumprimentos,
 
@@ -27,6 +31,8 @@ Organização Conecta Diáspora 2027
 ---
 
 ## Antes de enviar
+
+- **Nome da consultora:** substituir [Nome da consultora]. Se o seu contrato tiver regras sobre contactos comerciais com o cliente, confirme que não há conflito ao assinar como organizador.
 
 - **Confirmar o cargo e o apelido da Dana.** A proposta diz só «À atenção de Dana · BAI Cabo Verde», por isso não tem de mudar nada. Se ela não for a pessoa que decide, peça-lhe no e-mail que o reencaminhe.
 - **Contactos no último diapositivo.** Crie `design/proposta-bai/contacto.json` com `{"nome":"…","tel":"…","email":"…"}` e corra `NODE_PATH=$(npm root -g) node proposta.js` para gerar o PDF de novo. Em alternativa, envie o PDF como está e ponha os contactos só na assinatura.
