@@ -5,11 +5,16 @@ Este ficheiro passa o trabalho de uma sessão do Claude na nuvem para o Claude C
 ## Objetivo
 Conseguir **uma** marcação de visto Schengen de curta duração no **CCV Praia**, através do **Portal E-VISA** (https://pedidodevistos.mne.gov.pt/VistosOnline/).
 - Viagem: partida a 5 de fevereiro de 2027 e regresso a 20 de fevereiro de 2027.
-- O atendimento tem de ser entre **4 e 15 de janeiro de 2027**: pelo menos 15 dias antes da viagem, mais até 15 dias de análise.
+- Atendimento: **18 a 21 de janeiro de 2027** (ver o calendário abaixo).
 
-## Factos verificados (2 de dezembro de 2026)
+## Factos verificados (atualizado a 10 de dezembro de 2026)
 - O CCV abre as vagas online **às sextas-feiras às 10h00** no Portal E-VISA, cada sexta para uma semana de atendimento cerca de 4 semanas depois. Fonte: eurovisaccv.eu, comunicado "Agendamento Online Visto Schengen: 4 datas para dezembro de 2026" (aberturas a 6, 13, 20 e 27 de novembro).
-- **O calendário de janeiro de 2027 ainda não tinha sido publicado.** Confirma em https://eurovisaccv.eu/noticias/ qual é a sexta-feira que abre as vagas para 4 a 15 de janeiro.
+- **Calendário de janeiro de 2027** (publicado pelo CCV a 2 de dezembro; https://eurovisaccv.eu/2026/12/02/agendamento-online-janeiro-2027/):
+  - **4 de dezembro, às 10h00**: vagas para 4–8 e 11–15 de janeiro. **Esta data já passou** (a sessão só soube a 10 de dezembro).
+  - **18 de dezembro, às 10h00** (sexta-feira): vagas para 18–22 e 25–29 de janeiro. **É esta a data-alvo.**
+  - Só servem os dias **18, 19, 20 ou 21 de janeiro**, porque o pedido tem de entrar pelo menos 15 dias antes da partida a 5 de fevereiro. Configura o `passos_reserva` para escolher a **primeira data livre entre 18 e 21 de janeiro** e **nunca** uma data de 22 a 29 de janeiro.
+  - Mesmo com o dia 18 de janeiro, a análise (até 15 dias) fica apertada. Garante que o Yax leva o processo completo ao atendimento.
+- Dificuldades na plataforma E-VISA: o CCV pede que se use o formulário "Sugestões, Elogios e Reclamações", dentro da plataforma, depois do login (comunicado de 8 de dezembro de 2026).
 - O portal tem **Google reCAPTCHA**. O login usa o **nome de utilizador, não o email**.
 - O portal **bloqueia IPs de datacenter** ("Request could not be processed"). Por isso o robô tem de correr no IP de casa, e não há VPS.
 - **Marcações duplicadas: o CCV cancela TODAS sem aviso.**
@@ -44,7 +49,7 @@ Conseguir **uma** marcação de visto Schengen de curta duração no **CCV Praia
    - `passos_reserva`: escolher o posto **"CCV Praia / Centro Comum de Vistos"**, o tipo de visto de curta duração, a primeira data livre (`PRIMEIRA_DATA_LIVRE`) e o preenchimento com `{{pessoais.*}}`. Termina antes do botão final; a trava protege, mas não dependas dela;
    - se o portal for JSF/PrimeFaces e tiver ViewState, prefere `passos_ate_vagas` em vez de `url_vagas`.
 5. **Ensaio a seco**: `iniciar.bat --agora` fora do horário de abertura. Tem de chegar a `Estado: sem`. Revê `logs/` e `capturas/`. Ajusta o que for preciso.
-6. **Agendar a sexta-feira certa**: ou o Yax faz duplo clique em `iniciar.bat` antes de sair, ou crias uma tarefa no Agendador de Tarefas do Windows às 08:55 desse dia. Desativa a suspensão do PC (`powercfg /change standby-timeout-ac 0`).
+6. **Sexta-feira, 18 de dezembro de 2026**: ou o Yax faz duplo clique em `iniciar.bat` antes de sair, ou crias uma tarefa no Agendador de Tarefas do Windows às 08:55 desse dia. Tudo tem de estar testado até quinta-feira, 17 de dezembro. Desativa a suspensão do PC (`powercfg /change standby-timeout-ac 0`).
 7. **Chrome Remote Desktop** no PC e no telemóvel, para ele confirmar a partir do trabalho.
 
 ## Plano A em paralelo (não é do robô)
