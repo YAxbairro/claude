@@ -73,19 +73,19 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:In
 .bd .hh{display:flex;justify-content:space-between;align-items:center;font:800 20px Inter;letter-spacing:6px;color:${SKY};border-bottom:2px solid #16306F;padding-bottom:16px}
 .bd .hh em{font-style:normal;color:${L}}
 .nm{margin-top:18px;display:flex;gap:30px}.nm .flap b{height:84px;padding:0 8px}.nm .flap b s{font-size:62px}.nm .flap{gap:6px}.nm .flap i{width:18px}
-.ls{margin-top:14px}.li{display:grid;grid-template-columns:100px 1fr 170px;align-items:center;padding:12px 0;border-top:2px solid #16306F}.li span{font:400 34px Anton;color:${SKY}}.li b{font:400 38px Anton;color:${CR};letter-spacing:.5px}.li em{justify-self:end;font:800 17px Inter;font-style:normal;letter-spacing:3px;color:${N};background:${L};padding:7px 11px;border-radius:6px}
+.ls{margin-top:14px}.li{display:grid;grid-template-columns:100px 1fr 210px;align-items:center;padding:12px 0;border-top:2px solid #16306F}.li span{font:400 34px Anton;color:${SKY}}.li b{font:400 38px Anton;color:${CR};letter-spacing:.5px}.li em{justify-self:end;font:800 17px Inter;font-style:normal;letter-spacing:3px;color:${N};background:${L};padding:7px 11px;border-radius:6px}
 .rw{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:14px;margin-top:22px;padding-top:18px;border-top:2px solid #16306F}
 .rw small{display:block;font:800 16px Inter;letter-spacing:4px;color:${SKY}}.rw b{display:block;font:400 42px Anton;color:${CR};margin-top:4px}
 .rw .st{align-self:end;justify-self:end;background:${L};color:${N};font:800 20px Inter;letter-spacing:4px;padding:10px 14px;border-radius:6px}
-.foot{position:absolute;left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font:700 27px Inter;color:${CR}}.foot span{font:800 23px Inter;letter-spacing:5px;color:${SKY}}
+.foot{position:absolute;left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font:700 26px Inter;color:${CR}}.foot span{font:800 21px Inter;letter-spacing:3px;color:${SKY}}
 </style></head><body><svg width="1080" height="1350" style="position:absolute">${arc(-60,500,600,120,SKY,.5)}${arc(560,700,1140,260,L,.7)}<circle cx="1140" cy="260" r="7" fill="${L}"/></svg>
 <div class="top">${LG('logo-aviao-horizontal-sobre-escuro.svg')}<b>CHEGADAS · ARRIVALS</b></div>
 <img class="ph" src="${PH}">
-<div class="bd"><div class="hh"><span>VOO CD 2027 · CONVIDADO</span><em>● A BORDO</em></div>
+<div class="bd"><div class="hh"><span>VOO CD 2027 · O PERCURSO</span><em>● ATERROU</em></div>
 <div class="nm">${flap('ANTÓNIO')}${flap('DE PINA','lime')}</div>
-<div class="ls">${[['2021','FORBES AFRICA 30 UNDER 30','CAPA'],['CEO','SCOUTZ · SPORTS TECH','FUNDADOR'],['BOT','DOLPHINS BASKETBALL CLUB','DONO'],['CV','CABO VERDE BASKETBALL LEAGUE','FUNDADOR'],['2024','MIPAD 100 · AFRODESCENDENTES','INFLUENTE']].map(([a,b,c])=>`<div class="li"><span>${a}</span><b>${b}</b><em>${c}</em></div>`).join('')}</div>
-<div class="rw"><div><small>ORIGEM</small><b>EUA</b></div><div><small>DESTINO</small><b>PRAIA</b></div><div><small>DATA</small><b>04 JAN</b></div><span class="st">CONFIRMADO</span></div></div>
-<div class="foot">Empreendedor da diáspora · EUA ↔ África<span>4 JAN 2027 · PRAIA</span></div><div class="g"></div></body></html>`]);
+<div class="ls">${[['ILG','WILMINGTON · DELAWARE','NASCEU'],['PA','LINCOLN UNIVERSITY · NCAA','ESTUDOU'],['ESP','B.C. MARTORELL · ESPANHA','JOGADOR PRO'],['POR','ELÉCTRICO FC · PORTUGAL','JOGADOR PRO'],['RAI','PRAIA LEAGUE · CABO VERDE','DE VOLTA']].map(([a,b,c])=>`<div class="li"><span>${a}</span><b>${b}</b><em>${c}</em></div>`).join('')}</div>
+<div class="rw"><div><small>ORIGEM</small><b>EUA</b></div><div><small>ESCALAS</small><b>ESP · POR</b></div><div><small>DESTINO</small><b>PRAIA</b></div><span class="st">CONFIRMADO</span></div></div>
+<div class="foot">Jogou na Europa. Voltou para construir em casa.<span>4 JAN 2027 · PRAIA</span></div><div class="g"></div></body></html>`]);
 
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(const [n,h] of P){await p.setContent(h);await p.waitForTimeout(500);await p.screenshot({path:`${out}/05-convidado-${n}.png`});}
