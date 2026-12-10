@@ -1,42 +1,51 @@
-# Convidados potenciais: quem vai estar em Cabo Verde perto de 4 jan 2027
+# Convidados corporativos potenciais: 4 jan 2027
 
-Pesquisa feita a 10 dez 2026 nas agendas Soldout, Fluxxo e CVX, e nas páginas dos promotores.
-Critério: tem atuação marcada em Cabo Verde entre 18 dez e 6 jan, tem uma história de diáspora (ou tem alcance) e é fácil de abordar.
+Pesquisa feita a 10 dez 2026 com Inforpress, Forbes África Lusófona, Balai, o Fórum IFC no Sal (out 2026), o portal Investidor da Diáspora e a NPR.
 
-**Já confirmado:** António de Pina (vive na Praia).
+**Nota:** entre 20 dez e 6 jan não há nenhuma conferência ou fórum de investimento marcado em Cabo Verde. Os grandes encontros deste ano já passaram: o Fórum IFC no Sal (26-27 out), o Kumunidadi Summit (27-28 nov) e o SIEDCV em Marselha (6-7 dez).
+Por isso o caminho é convidar diretamente três tipos de pessoas:
+- quem **vive ou já está na Praia**;
+- as **instituições de investimento** que têm sede na Praia;
+- a **diáspora corporativa** que vem passar as festas.
+
+**Já confirmado:** António de Pina (Forbes Africa 30 Under 30, vive na Praia).
 
 ## Top 10
 
-| # | Nome | Onde e quando está em CV | Porque convidar | Como chegar |
+| # | Nome | Quem é | Porque encaixa | Está cá a 4 jan? |
 |---|---|---|---|---|
-| 1 | **Tony Fika** | KUTELU TAKEOFF, Kontainer Spot (Praia), **2 a 4 jan** | Já está na Praia no fim de semana do evento. Artista cabo-verdiano que atua na Europa e nos EUA. Contou que teve de trabalhar na construção civil para viver da música: é uma história de diáspora real. | Kutelu Entertainment (promotor do TAKEOFF) · @tony_fika_official |
-| 2 | **Suzanna Lubrano** | Festival Old School Music, Kontainer Spot (Praia), **29 dez** | Cresceu na Holanda (Roterdão) e é um dos nomes mais conhecidos da diáspora. Fala para um público mais velho e com poder de compra. | Old School Music + Kutelu (coorganizam) |
-| 3 | **Djodje** | HOMETOWN, Largo Quebra Canela (Praia), **23 dez** | É o maior nome do cartaz. Vive e trabalha a partir de Portugal. Tem muito alcance junto dos jovens. | VIVE Entertainment / CEO Entertainment (promotores do HOMETOWN) |
-| 4 | **CESF** ("Cess") | HOMETOWN (Praia), **23 dez** | Rapper da Praia, com 28 anos. Faz o contraponto "quem ficou" num painel com quem partiu, e chega aos jovens. | Os mesmos promotores do HOMETOWN |
-| 5 | **Ricky Boy** | Ricky Boy & Friends, Mindel Hotel (Mindelo), **18 dez** | Celebra 25 anos de carreira, com concertos em Lisboa e no Mindelo. É uma voz histórica da diáspora em Portugal. Falta saber se fica até ao Ano Novo. | Organização do Ricky Boy & Friends |
-| 6 | **Beto Dias** | Mindel Hotel (Mindelo), **19 dez** | Nome muito popular do funaná e da coladeira na diáspora. Falta confirmar se passa as festas cá. | Organização do concerto no Mindel Hotel |
-| 7 | **Dudu Araújo** | Concerto especial, Auditório Nacional (Praia), **23 dez** | Concerto a solo num palco institucional. Encaixa bem no tom do evento. | Produção do concerto / Auditório Nacional |
-| 8 | **Promotores do Palmarès (Palmares Club Paris)** | Le Palmarès, Hangar 7 (**2 jan**) + Sunset Palmares, Prainha (**5 jan**) | Trazem todos os anos a diáspora cabo-verdiana de França para a Praia: são exatamente o nosso público. São bons como parceiros de divulgação ou como orador num painel sobre "voltar nas férias". | Palmares Club Paris (página no Fluxxo) |
-| 9 | **Tiakola** (organização DBB XXL) | DBB XXL, Praia, **4 jan às 22h, o mesmo dia** | Estrela do rap francês (de origem congolesa, sem ligação a Cabo Verde). É difícil trazê-lo como orador, mas a DBB XXL é uma parceria natural: o Conecta durante o dia e o DBB à noite, com promoção cruzada. | DBB – La soirée à díbébé · @dbb.xxl |
-| 10 | **Niska** (DBB XXL) | DBB XXL, Praia, **6 jan** | Tal como o Tiakola, serve mais para parceria e visibilidade do que como orador. | @dbb.xxl |
+| 1 | **Vanuza Barbosa** | Secretária de Estado das Comunidades | Acabou de chegar do Salão dos Empresários da Diáspora em Marselha e lidera o Mapeamento da Diáspora. Pode fazer a abertura oficial. | Alta (Praia) |
+| 2 | **Loide Monteiro** | Presidente da AMES&CD (Associação de Mulheres Empresárias de Cabo Verde e da Diáspora) | Quer mobilizar 50 empresárias da diáspora até 2031 com os programas "Transforma e Conecta". O nome encaixa com o nosso. | Alta (Praia) |
+| 3 | **Marcos Rodrigues** | Empresário de tecnologia (TIC), ex-emigrante em Portugal | Diz que tem "a maior empresa cabo-verdiana de tecnologia", com mais de 20 empregos diretos. É o caso perfeito de "voltei e investi". | Alta (Santiago) |
+| 4 | **Abdel Camará** | Strategic advisor luso-guineense que mudou a base do Reino Unido para a Praia (Forbes África Lusófona, ago 2026) | Liga capital e conhecimento entre África, a Europa e a diáspora. Criou o "The Inner Table", um networking para líderes. | Alta (vive na Praia) |
+| 5 | **Cabo Verde TradeInvest** (presidente) | Agência de investimento do Estado (balcão único) | É o painel "Como investir em Cabo Verde": incentivos e Estatuto do Investidor da Diáspora. | Alta (Praia) |
+| 6 | **Pró-Capital** (presidente do conselho de administração) | Capital de risco público para startups | Fala de financiamento para quem quer começar um negócio, e dá dinheiro real em cima da mesa. | Alta (Praia) |
+| 7 | **Bolsa de Valores de Cabo Verde** | Tem uma campanha para a diáspora investir através da bolsa (maio 2026) | É um tema diferente, "investir sem estar cá", que atrai a diáspora. | Alta (Praia) |
+| 8 | **Nilza Rodrigues** | Diretora editorial da Forbes Portugal e da Forbes África Lusófona | Pode moderar um painel ou trazer a Forbes como media partner. A Forbes ÁL já organiza uma gala dedicada à diáspora cabo-verdiana. | A confirmar (Lisboa) |
+| 9 | **Jennifer Barbosa** | Empresária cabo-verdiana em Atlanta | Organizou o evento de investimento do Mundial com o Presidente José Maria Neves (NPR, jun 2026). É a ponte entre os empresários negros dos EUA e Cabo Verde. | A confirmar |
+| 10 | **John Barros** | Ex-chefe de desenvolvimento económico de Boston, com raízes no Fogo | É o nome mais forte da diáspora corporativa e política dos EUA, e costuma vir a Cabo Verde. | A confirmar |
+
+## Outros nomes
+
+- **Romina Dias** (saúde, Boa Vista, ex-emigrante no Brasil) e **Michel dos Santos** (agricultura em Santiago, emigrante em França): são testemunhos do portal Investidor da Diáspora e bons para o mesmo painel do Marcos Rodrigues.
+- **Organizadores do SIEDCV** (Salão Internacional dos Empresários da Diáspora, França): têm toda a rede de empresários da diáspora em França, que vem passar as festas a Cabo Verde.
+- **Fundação da Liderança Juvenil / "Cabo Verde 100"**: a lista dos 100 líderes é anunciada a 13 dez no Tech Park e serve de fonte de nomes jovens.
+
+## Atenção
+
+- **Gilberto Barros**, presidente do conselho de administração do BCA, foi orador no Fórum IFC. É um nome forte, mas o BCA concorre com o BAI, a quem já propusemos o patrocínio. **Só o convidamos se o BAI não fechar.**
 
 ## Recomendação de ataque
 
-1. **Tony Fika e Suzanna Lubrano são os primeiros**: estão na Praia mesmo à volta do dia 4 e têm uma história de diáspora clara. Entramos pelos promotores (Kutelu), que organizam o TAKEOFF e o Old School no mesmo espaço.
-2. **Djodje e CESF** pelo HOMETOWN (23 dez), porque é o mesmo contacto para os dois. Se o Djodje não estiver cá no dia 4, um vídeo curto dele já vale para as redes.
-3. **Palmarès e DBB XXL como parceiros**, não como oradores, porque trazem o público da diáspora francesa que já está na Praia nessa semana.
-
-## Por confirmar
-
-- **"Fei"**: não encontrei nenhum show com este nome nas agendas de dezembro e janeiro. Preciso do nome completo ou do @ do Instagram.
-- **Onde vivem Beto Dias e Dudu Araújo, e se ficam até ao dia 4**: confirmar com os promotores antes de convidar.
-- **Lineups ainda por anunciar**: o WAUW Festival (30 dez e 3 jan), o Modo Voo Fest (29 dez), o I Love Cabo Verde (28 dez) e o DBB XXL de 1 jan. Vale a pena voltar a ver as agendas na semana de 20 dez.
+1. **Esta semana:** convidar a Vanuza Barbosa, a Loide Monteiro, o Abdel Camará e o Marcos Rodrigues. Estão todos na Praia e cada um já tem um papel claro no evento (abertura, empresárias, networking, "voltei e investi").
+2. **Painel "Como investir"** com a TradeInvest, a Pró-Capital e a BVC: um convite institucional por carta.
+3. **Diáspora de fora** (Jennifer Barbosa, John Barros, Nilza Rodrigues): mensagem por LinkedIn ou e-mail para saber se passam as festas cá. Se não vierem, uma intervenção por vídeo também serve.
 
 ## Fontes
 
-- soldout.cv/eventos (dezembro 2026 e janeiro 2027)
-- fluxxo.cv/eventos: páginas do HOMETOWN, TAKEOFF e Palmares in Praia
-- cvx.cv/eventos-bilhetes-tickets: Ricky Boy, Beto Dias e Dudu Araújo
-- cvx.cv/event/dbb-xxl-tiakola-praia e cvx.cv/event/dbb-xxl-niska
-- oldschoolmusic.pt (Suzanna Lubrano, 29 dez)
-- balai.cv (entrevista ao Tony Fika)
+- inforpress.cv: AMES&CD (10 nov 2026); Secretária de Estado no SIEDCV (dez 2026)
+- forbesafricalusofona.com: Abdel Camará (24 ago 2026); diáspora como fonte de investimento (3 nov 2026)
+- investirnaafricalusofona.com: oradores do Fórum IFC 2026
+- investidordadiaspora.cv: testemunhos e instituições
+- NPR/WABE (20 jun 2026): Jennifer Barbosa
+- Boston Magazine: John Barros
