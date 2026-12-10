@@ -1,0 +1,17 @@
+{
+  "name": "visto-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assistente pessoal de marcação no Portal E-VISA: vigia, preenche e chama o Yax para confirmar (o reCAPTCHA e o Confirmar são sempre humanos).",
+  "main": "robo.js",
+  "scripts": {
+    "robo": "node robo.js",
+    "agora": "node robo.js --agora",
+    "explorar": "node explorar.js",
+    "alarme": "node testar-alarme.js",
+    "teste-local": "node teste/teste-local.js"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}
