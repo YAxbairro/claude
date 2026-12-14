@@ -6,13 +6,15 @@
 1. **Seguir as referências.** Cada logo segue UMA só referência: a forma do número, o peso, a composição e o lugar do texto.
 2. **Minimalista.** Limpo, sem exageros, sem esforço visível.
 3. **Cores da CNE.** Azul #154C8F e vermelho #E20613 (só como acento). Usar branco. O azul-escuro #04355D só entra quando a referência tem fundo escuro.
-4. **Elemento do voto subtil e estilizado.** Faz PARTE do logo: nasce do próprio número ou do elemento estilizado da referência (o corte, o swoosh, o arco, a linha fina, a risca).
-5. **Vários elementos do voto, não só o X.** Cruz X, ranhura, boletim, boletim dobrado, urna, quadrado de voto.
-6. **Variações reais.** Muda a ideia, não só a cor ou um pormenor.
-7. **Rascunhos antes de entregar.** Validar tudo antes de enviar.
+4. **O voto nasce de CORTES ou AJUSTES no próprio número** (ranhuras, separações, deslocações). Nunca formas acrescentadas por cima. Escolha validada pelo Yax: a 1.02 da ronda anterior, uma ranhura no braço do 3.
+5. **Elemento do voto subtil e estilizado.** Faz PARTE do logo: nasce do próprio número ou do elemento estilizado da referência (o corte, o swoosh, o arco, a linha fina, a risca).
+6. **Vários elementos do voto, não só o X.** Cruz X, ranhura, boletim, boletim dobrado, urna, quadrado de voto.
+7. **Variações reais.** Muda a ideia, não só a cor ou um pormenor.
+8. **Rascunhos antes de entregar.** Validar tudo antes de enviar.
 
 ### EVITAR
 - Visto ✓: a marca de voto é sempre X. O swoosh não pode parecer um visto.
+- Formas acrescentadas (quadrados, X desenhados, triângulos) em vez de cortes no número.
 - Elementos separados ou soltos: ícones ao lado, urnas desenhadas à parte, símbolos colados.
 - Coisas por cima do número: sobreposições que tapam ou riscam o 33.
 - Misturar referências.
