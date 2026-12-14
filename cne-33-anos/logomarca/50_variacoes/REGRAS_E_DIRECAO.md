@@ -34,3 +34,8 @@
 | 5 | 33 itálico serifado + bloco de texto em maiúsculas | a risca diagonal fina | boletim / ranhura / X |
 
 Cada referência tem 10 variações, codificadas como `ref-elemento-n`.
+
+## Ideia-chave (exemplo do Yax, 15/12)
+Uma PARTE do número passa a ser um elemento do voto, mas o número continua a ler-se.
+Exemplo: o braço do meio do 3 vira um boletim solto e inclinado.
+Outros elementos seguem a mesma lógica: a barriga do 3 como urna, o braço como quadrado de voto, dois boletins cruzados como X.
