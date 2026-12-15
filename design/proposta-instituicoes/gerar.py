@@ -44,6 +44,19 @@ dict(slug='bvc',file='Proposta_Parceria_BVC_Conecta_Diaspora_2027',short='BVC',n
  pnote='Apoio à medida, se fizer sentido: divulgação aos vossos contactos e aos operadores de bolsa, apoio logístico ou financeiro.',
  cp=[['VISIBILIDADE','Logo como parceiro institucional no backdrop, palco, roll-ups, crachás e ecrã, e em toda a comunicação.'],['VOZ NO PALCO','Intervenção na abertura e a sessão «Investir na bolsa a partir da diáspora».'],['BALCÃO BVC','Espaço próprio para explicar ações, obrigações e títulos do Tesouro, e como começar.'],['CAMPANHA','Presença em todas as publicações até 4 de janeiro e conteúdo conjunto sobre investir na bolsa de Cabo Verde.'],['INVESTIDORES','Contactos dos participantes interessados em investir (com consentimento), para seguimento pela BVC.'],['RELATÓRIO','Depois do evento: participantes, países de origem, alcance digital, fotografias e vídeo.']],
  recebe='O QUE A BVC RECEBE',stub='Da remessa ao investimento'),
+dict(slug='progarante',file='Proposta_Parceria_Pro-Garante_Conecta_Diaspora_2027',short='PRÓ-GARANTE',nome='Pró-Garante',daX='da Pró-Garante',aX='a Pró-Garante',
+ col=('img/pg-cor.svg','image/svg+xml'),wht=('img/pg-branco.svg','image/svg+xml'),chip=False,h=dict(cover=32,post=64,cracha=44,close=30),bdw=260,
+ pill='À ATENÇÃO DO CONSELHO DE ADMINISTRAÇÃO · PRÓ-GARANTE',
+ h1='A DIÁSPORA TEM<br>O PROJETO.<br><em>A GARANTIA ABRE O CRÉDITO.</em>',
+ q='E precisa de crédito para começar.',stamp='PRÓ-GARANTE',
+ h3='A PRÓ-GARANTE <em>JÁ ABRE O CRÉDITO.</em>',
+ why=[['PORTA 01','GARANTIAS ATÉ 100%','O Protocolo de Garantias Empresariais aproxima o crédito bancário das empresas, com garantia até 100% e regras iguais em todos os bancos.'],['PORTA 02','PARA QUEM COMEÇA','Start-Up Jovem 100%, Stimula Empreenda + e a Linha Especial de Microcrédito: garantias pensadas para quem está a começar.'],['PORTA 03','PRÉ-APROVADAS','Com a Empresa Excelência, as empresas distinguidas chegam ao banco já com a garantia validada.']],
+ note='<b>Em oito anos: 5 392 empresas apoiadas, 12 507 milhões de CVE de investimento e 33 546 empregos.</b> No Conecta, a Pró-Garante encontra quem tem projeto mas ainda não tem crédito, da diáspora e de cá.',
+ src='Fontes: progarante.cv (dados acumulados até outubro de 2026).',
+ pr=[['01','PARCEIRO INSTITUCIONAL','A Pró-Garante apoia institucionalmente a primeira edição e assina o evento ao lado da organização.'],['02','PAINEL DO CRÉDITO','Um orador da Pró-Garante no painel «Do projeto ao crédito»: como a garantia ajuda a chegar ao crédito bancário e que linhas existem.'],['03','BALCÃO PRÓ-GARANTE','Um espaço no evento para orientar empreendedores sobre as garantias e as linhas disponíveis.']],
+ pnote='Apoio à medida, se fizer sentido: divulgação aos vossos contactos e aos bancos parceiros, apoio logístico ou financeiro.',
+ cp=[['VISIBILIDADE','Logo como parceiro institucional no backdrop, palco, roll-ups, crachás e ecrã, e em toda a comunicação.'],['VOZ NO PALCO','Intervenção na abertura e lugar no painel «Do projeto ao crédito».'],['BALCÃO PRÓ-GARANTE','Espaço próprio para explicar as garantias e as linhas para jovens, mulheres e microcrédito.'],['CAMPANHA','Presença em todas as publicações até 4 de janeiro e conteúdo conjunto sobre como chegar ao crédito.'],['EMPREENDEDORES','Contactos dos empreendedores com projetos (com consentimento), para orientação pela Pró-Garante.'],['RELATÓRIO','Depois do evento: participantes, países de origem, alcance digital, fotografias e vídeo.']],
+ recebe='PRÓ-GARANTE RECEBE',stub='Do projeto ao crédito'),
 ]
 def line(s,prefix,new):
     L=s.split('\n'); idx=[i for i,l in enumerate(L) if l.startswith(prefix)]
