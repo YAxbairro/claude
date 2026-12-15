@@ -41,3 +41,16 @@ open('F1.svg','w').write(svg(F1,VB));open('F3.svg','w').write(svg(F3,(-30,-20,13
 open('F1n.svg','w').write(svg(mark(34,'#FFFFFF',cut=cut)+txt(lx(440)+22,440,'#FFFFFF'),VB,BL))
 open('F3n.svg','w').write(svg(mark(56,'#FFFFFF')+f'<line x1="760" y1="300" x2="760" y2="545" stroke="#FFFFFF" stroke-width="3"/>'+txt(790,420,'#FFFFFF'),(-30,-20,1320,700),BL))
 open('F4n.svg','w').write(svg(mark(56,'#FFFFFF',cut=cut)+txt(lx(440)+26,440,'#FFFFFF'),VB,BL))
+# F7: heavy mark, text centred below
+cx=400
+def txtc(y,col=DK,acol=BL):
+  return f'<text x="{cx}" y="{y}" text-anchor="middle" font-family="M" font-weight="700" font-size="40" letter-spacing="20" fill="{acol}">ANOS</text><text x="{cx}" y="{y+48}" text-anchor="middle" font-family="M" font-weight="600" font-size="26" letter-spacing="8" fill="{col}">CNE · CABO VERDE</text>'
+VBV=(40,40,720,700)
+open('F7.svg','w').write(svg(mark(56)+txtc(650),VBV));open('F7n.svg','w').write(svg(mark(56,'#FFFFFF')+txtc(650,'#FFFFFF','#FFFFFF'),VBV,BL))
+# F8: medium weight, red divider, larger boletim
+def big_red(m,k=1.12):
+  P=np.array([[float(v) for v in q.split(',')] for q in red.split()]);c=P.mean(0);Q=c+(P-c)*k
+  return m.replace(f'<polygon points="{red}"',f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in Q)}"')
+F8=big_red(mark(46))+f'<line x1="760" y1="300" x2="760" y2="545" stroke="{RD}" stroke-width="5"/>'+txt(790,420)
+open('F8.svg','w').write(svg(F8,(-30,-20,1320,700)))
+open('F8n.svg','w').write(svg(big_red(mark(46,'#FFFFFF'))+f'<line x1="760" y1="300" x2="760" y2="545" stroke="{RD}" stroke-width="5"/>'+txt(790,420,'#FFFFFF'),(-30,-20,1320,700),BL))
