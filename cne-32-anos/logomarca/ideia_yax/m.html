@@ -1,0 +1,46 @@
+<html><head><style>@font-face{font-family:M;src:url(file:///root/.fonts/Montserrat.ttf)}body{margin:0}</style></head><body>
+<div id=o></div><span style="font-family:M;font-weight:600">.</span>
+<script>
+const BL='#154C8F',RD='#E20613';
+const P=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+// skeleton (H=400, baseline y=0)
+const c3=[100,-125],r3=120;
+const m0=P(...c3,r3,-112);               // middle point where diagonal meets bowl
+const TOP=[[0,-400],[195,-400]];
+const bowlEnd=P(...c3,r3,158);
+const c2=[352,-288],r2=104;
+const s2=P(...c2,r2,192),e2=P(...c2,r2,45);
+const bx=205, bend=[470,-5];
+function skel(){
+ // 3: top bar + diagonal + bowl (clockwise from m0 to bottom then on to lower-left terminal)
+ const d3=`M${TOP[0]} L${TOP[1]} L${m0} A${r3},${r3} 0 1,1 ${bowlEnd}`;
+ // 2: bowl + diagonal down to base, base continues the 3's bottom to the right
+ const d2=`M${s2} A${r2},${r2} 0 0,1 ${e2} L${bx},-5 L${bend}`;
+ const base=`M${c3[0]},-5 L${bx},-5`;
+ return {d3,d2,base};}
+function spark(c,s=1){const cx=292,cy=-214,w=30*s,h=50*s,k=-1.0; // slanted parallelogram along the 2 diagonal direction
+ const p=[[cx-w/2-k*h/2,cy-h/2],[cx+w/2-k*h/2,cy-h/2],[cx+w/2+k*h/2,cy+h/2],[cx-w/2+k*h/2,cy+h/2]];
+ return `<polygon points="${p.map(q=>q.join(',')).join(' ')}" fill="${c}"/>`;}
+function mono(col,W=34){const s=skel();const a=`fill="none" stroke="${col}" stroke-width="${W}" stroke-linejoin="miter" stroke-miterlimit="8" stroke-linecap="butt"`;
+ const p1=`M${TOP[0]} L${TOP[1]} L${m0}`,p2=`M${TOP[1]} L${m0} A${r3},${r3} 0 1,1 ${bowlEnd}`;return `<path d="${p1}" ${a}/><path d="${p2}" ${a.replace('miter','round')}/>`+`<path d="${s.base}" ${a}/><path d="${s.d2}" ${a}/>`;}
+// broad-nib calligraphic stroke: sweep a nib along each path
+function nib(col,len=58,ang=-35,thin=7){const s=skel();const NS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(NS,'svg');document.body.appendChild(svg);let out='';
+ const nx=Math.cos(ang*Math.PI/180)*len/2,ny=Math.sin(ang*Math.PI/180)*len/2;
+ for(const d of [s.d3,s.base,s.d2]){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);svg.appendChild(p);
+  const L=p.getTotalLength(),n=Math.ceil(L/2);let prev=null;
+  for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);
+   if(prev){out+=`<polygon points="${prev.x-nx},${prev.y-ny} ${prev.x+nx},${prev.y+ny} ${q.x+nx},${q.y+ny} ${q.x-nx},${q.y-ny}"/>`;}prev=q;}}
+ svg.remove();return `<g fill="${col}" stroke="${col}" stroke-width="${thin}" stroke-linejoin="round">${out}</g>`;}
+function txt(col,x,y){return `<text x="${x}" y="${y}" font-family="M" font-weight="600" font-size="34" letter-spacing="9" fill="${col}">ANOS</text><text x="${x}" y="${y+44}" font-family="M" font-weight="600" font-size="34" letter-spacing="9" fill="${col}">CNE · CABO VERDE</text>`;}
+function doc(body,bg,vb){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="1200" height="${1200*vb.split(' ')[3]/vb.split(' ')[2]}"><rect x="-2000" y="-2000" width="5000" height="5000" fill="${bg}"/>${body}</svg>`;}
+const VB='-110 -520 700 640', VBT='-90 -480 1300 560';
+const italic=b=>`<g transform="skewX(-9) translate(-30,0)">${b}</g>`;
+window.V={
+ A1:doc(mono(BL)+spark(RD),'#fff',VB),
+ A2:doc(mono('#fff')+spark(RD),BL,VB),
+ B1:doc(italic(nib(BL)+spark(RD)),'#fff',VB),
+ B2:doc(italic(nib('#fff')+spark(RD)),BL,VB),
+ A3:doc(mono(BL)+spark(RD)+`<line x1="560" y1="-330" x2="560" y2="-10" stroke="${BL}" stroke-width="3"/>`+txt('#2B2F36',600,-150),'#fff',VBT),
+ B3:doc(italic(nib(BL)+spark(RD))+`<line x1="560" y1="-330" x2="560" y2="-10" stroke="${BL}" stroke-width="3"/>`+txt('#2B2F36',600,-150),'#fff',VBT)};
+</script></body></html>
