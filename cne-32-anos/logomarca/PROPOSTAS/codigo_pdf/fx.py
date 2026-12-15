@@ -69,7 +69,6 @@ for p,name,desc,sig,cols in PROPS:
 </div>'''
   pages.append(f'''<section class="pg"><div class="kick">Proposta 0{p} · {name}</div><h1>Variações e aplicações</h1>{var}{apps}{foot(pn)}</section>''');pn+=1
 cards=''.join(f'<div class="card"><div class="cl">{logo(p)}</div><div class="cn">Proposta 0{p} · {n}</div><div class="box"><i></i>Aprovar</div></div>' for p,n,*_ in PROPS)
-pages.append(f'''<section class="pg"><div class="kick">Decisão</div><h1>As três propostas lado a lado</h1><div class="cards">{cards}</div>
-<div class="decide"><div><span>Proposta escolhida</span><i></i></div><div><span>Observações</span><i></i></div><div><span>Data e assinatura</span><i></i></div></div>{foot(pn)}</section>''')
+pages.append(f'''<section class="pg"><div class="kick">Decisão</div><h1>As três propostas lado a lado</h1><div class="cards">{cards}</div>{foot(pn)}</section>''')
 css=open('fx.css').read().replace('$B',B).replace('$RD',RD)
 open('fx.html','w').write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(pages)}</body></html>')
