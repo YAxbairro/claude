@@ -31,9 +31,9 @@ def logo(p,kind='lock',mode='pos',style=''):
   return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" style="{style}">{body}</svg>'
 LEMA='Compromisso com a integridade eleitoral e a democracia'
 PROPS=[
- (1,'O Boletim','O 3 e o 2 desenhados como um só traço geométrico. Um pedaço do próprio 3 destaca-se em vermelho e entra na ranhura da urna, aberta na diagonal do número.','O voto que entra na urna: a participação de cada cidadão como parte da própria instituição.',[('Azul CNE',B),('Vermelho CNE',RD)]),
- (2,'A Ligação','Um 32 sólido, com uma faixa vermelha que nasce no centro do 3 e atravessa o 2. Os filetes brancos cortam o número e dão-lhe movimento.','A continuidade: 32 anos de processos eleitorais ligados por um mesmo compromisso.',[('Azul CNE',B),('Vermelho CNE',RD),('Branco','#FFFFFF')]),
- (3,'O Gesto','Um 32 em traço caligráfico, como escrito à mão, com um losango vermelho entre os dois números.','A proximidade: a mão do cidadão, o gesto humano por trás de cada voto. Uma leitura calorosa e celebrativa.',[('Azul CNE',B),('Vermelho CNE',RD)]),
+ (1,'O Boletim','O 3 e o 2 nascem de um traço único, de espessura constante, que dá ao número rigor e solidez. Na diagonal, um segmento do próprio 3 destaca-se a vermelho e encaixa numa ranhura branca: é o boletim de voto a entrar na urna. O símbolo não ilustra o ato eleitoral; integra-o no próprio número.','Cada voto faz parte da história da CNE. Trinta e dois anos construídos, boletim a boletim, com a participação de cada cidadão.',[('Azul CNE',B),('Vermelho CNE',RD)]),
+ (2,'A Ligação','Um 32 de traço largo e geométrico, atravessado por uma faixa vermelha que parte do centro do 3 e cruza o 2 até à sua base. Os dois números deixam de estar lado a lado e passam a estar entrelaçados. Filetes brancos acompanham as curvas e dão movimento ao conjunto.','A ligação entre eleições, gerações e instituições: 32 anos de um mesmo compromisso, sem interrupções.',[('Azul CNE',B),('Vermelho CNE',RD),('Branco','#FFFFFF')]),
+ (3,'O Gesto','Um 32 desenhado em traço caligráfico, fluido e expressivo, como se fosse escrito à mão. Entre os dois números, um losango vermelho marca o ponto de encontro e dá ritmo à composição.','Por trás de cada eleição estão pessoas. O gesto manual lembra que a democracia se faz pela mão de cada cidadão: próxima, humana e viva.',[('Azul CNE',B),('Vermelho CNE',RD)]),
 ]
 def foot(n,dark=False):return f'<div class="foot {"dk" if dark else ""}"><span>CNE · 32 Anos · Logomarca comemorativa</span><span>{n:02d}</span></div>'
 pages=[]
@@ -46,8 +46,8 @@ pages.append(f'''<section class="cover"><div class="ghost">32</div>
 # intro
 pages.append(f'''<section class="intro"><div class="i-left"><div class="kick w">O lema</div><div class="i-lema">“{LEMA}”</div></div>
 <div class="i-right"><div class="kick">Enquadramento</div><h1>Três caminhos para celebrar 32 anos</h1>
-<p>A CNE assinala 32 anos ao serviço da democracia cabo-verdiana. A logomarca comemorativa acompanhará todas as ações do aniversário: comunicação digital, eventos, materiais impressos e audiovisual.</p>
-<p>Apresentam-se três propostas, cada uma com uma ideia própria. Todas partem do número 32, usam a fonte institucional da CNE (Montserrat) e as suas cores oficiais.</p>
+<p>A Comissão Nacional de Eleições assinala 32 anos ao serviço da democracia cabo-verdiana. Para marcar a data, propõe-se uma logomarca comemorativa que acompanhe todas as ações do aniversário: comunicação digital, eventos, materiais impressos e produção audiovisual.</p>
+<p>Apresentam-se três propostas, cada uma com uma ideia própria. Todas partem do número 32 e respeitam a identidade da instituição: as cores oficiais e a fonte Montserrat, usada no logótipo da CNE.</p>
 <div class="i-grid"><div><b>01</b>Leitura imediata do 32</div><div><b>02</b>Cores oficiais da CNE</div><div><b>03</b>Minimalismo e clareza</div><div><b>04</b>Versátil em todos os suportes</div></div>
 <div class="i-cols"><div class="sw" style="background:{B}"><span>Azul CNE<br>{B}</span></div><div class="sw" style="background:{RD}"><span>Vermelho CNE<br>{RD}</span></div><div class="sw fnt"><span class="aa">Aa</span><span>Montserrat</span></div></div>
 </div>{foot(2)}</section>''')
@@ -56,7 +56,7 @@ for p,name,desc,sig,cols in PROPS:
   sw=''.join(f'<div class="chip"><i style="background:{c}"></i><b>{l}</b><small>{c}</small></div>' for l,c in cols)
   pages.append(f'''<section class="hero"><div class="h-logo">{logo(p)}</div>
 <div class="h-side"><div class="h-num">0{p}</div><div class="kick w">Proposta 0{p}</div><h2>{name}</h2>
-<div class="lab">Conceito</div><p>{desc}</p><div class="lab">Significado</div><p>{sig}</p><div class="lab">Cores</div><div class="chips">{sw}</div></div>{foot(pn,True)}</section>''');pn+=1
+<div class="lab">Memória descritiva</div><p>{desc}</p><div class="lab">Leitura simbólica</div><p>{sig}</p><div class="lab">Cores</div><div class="chips">{sw}</div></div>{foot(pn,True)}</section>''');pn+=1
   var=f'''<div class="var"><div class="vt"><div class="vb" style="background:#fff">{logo(p)}</div><span>Positiva</span></div>
 <div class="vt"><div class="vb" style="background:{B}">{logo(p,'lock','neg')}</div><span>Negativa</span></div>
 <div class="vt"><div class="vb" style="background:#fff">{logo(p,'lock','mono')}</div><span>Monocromática</span></div>
