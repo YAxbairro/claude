@@ -31,9 +31,9 @@ def logo(p,kind='lock',mode='pos',style=''):
   return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" style="{style}">{body}</svg>'
 LEMA='Compromisso com a integridade eleitoral e a democracia'
 PROPS=[
- (1,'O Boletim','O 3 e o 2 nascem de um traço único, de espessura constante, que dá ao número rigor e solidez. Na diagonal, um segmento do próprio 3 destaca-se a vermelho e encaixa numa ranhura branca: é o boletim de voto a entrar na urna. O símbolo não ilustra o ato eleitoral; integra-o no próprio número.','Cada voto faz parte da história da CNE. Trinta e dois anos construídos, boletim a boletim, com a participação de cada cidadão.',[('Azul CNE',B),('Vermelho CNE',RD)]),
- (2,'A Ligação','Um 32 de traço largo e geométrico, atravessado por uma faixa vermelha que parte do centro do 3 e cruza o 2 até à sua base. Os dois números deixam de estar lado a lado e passam a estar entrelaçados. Filetes brancos acompanham as curvas e dão movimento ao conjunto.','A ligação entre eleições, gerações e instituições: 32 anos de um mesmo compromisso, sem interrupções.',[('Azul CNE',B),('Vermelho CNE',RD),('Branco','#FFFFFF')]),
- (3,'O Gesto','Um 32 desenhado em traço caligráfico, fluido e expressivo, como se fosse escrito à mão. Entre os dois números, um losango vermelho marca o ponto de encontro e dá ritmo à composição.','Por trás de cada eleição estão pessoas. O gesto manual lembra que a democracia se faz pela mão de cada cidadão: próxima, humana e viva.',[('Azul CNE',B),('Vermelho CNE',RD)]),
+ (1,'O Boletim',[('Traço azul contínuo','forma o número 32 e, ao mesmo tempo, o corpo da urna.'),('Segmento vermelho','é o boletim de voto. É um pedaço do próprio 3.'),('Linha branca na diagonal','é a ranhura da urna, por onde o boletim entra.')],'O 32 é uma urna a receber um voto: os 32 anos da CNE contados em votos.',[('Azul CNE',B),('Vermelho CNE',RD)]),
+ (2,'A Ligação',[('Faixa vermelha','nasce no centro do 3 e atravessa o 2: liga os dois números num só.'),('Cruzamento vermelho e azul','forma um X, a marca que o eleitor faz no boletim. É o mesmo X do logótipo da CNE.'),('Filetes brancos','acompanham as curvas e dão volume e movimento ao número.')],'No centro do 32 está o voto: o X que cada eleitor marca no boletim.',[('Azul CNE',B),('Vermelho CNE',RD),('Branco','#FFFFFF')]),
+ (3,'O Gesto',[('Traço caligráfico','o 32 parece escrito à mão, como o gesto do eleitor ao votar.'),('Losango vermelho','fica entre o 3 e o 2 e marca, a vermelho, o ponto do voto.'),('Azul e vermelho CNE','mantêm a ligação direta à identidade da instituição.')],'Votar é um gesto pessoal, feito pela mão de cada cidadão.',[('Azul CNE',B),('Vermelho CNE',RD)]),
 ]
 def foot(n,dark=False):return f'<div class="foot {"dk" if dark else ""}"><span>CNE · 32 Anos · Logomarca comemorativa</span><span>{n:02d}</span></div>'
 pages=[]
@@ -56,7 +56,7 @@ for p,name,desc,sig,cols in PROPS:
   sw=''.join(f'<div class="chip"><i style="background:{c}"></i><b>{l}</b><small>{c}</small></div>' for l,c in cols)
   pages.append(f'''<section class="hero"><div class="h-logo">{logo(p)}</div>
 <div class="h-side"><div class="h-num">0{p}</div><div class="kick w">Proposta 0{p}</div><h2>{name}</h2>
-<div class="lab">Memória descritiva</div><p>{desc}</p><div class="lab">Leitura simbólica</div><p>{sig}</p><div class="lab">Cores</div><div class="chips">{sw}</div></div>{foot(pn,True)}</section>''');pn+=1
+<div class="lab">O que se vê</div><ul class="els">{''.join(f'<li><b>{e}</b>{t}</li>' for e,t in desc)}</ul><div class="lab">A ideia</div><p class="idea">{sig}</p><div class="lab">Cores</div><div class="chips">{sw}</div></div>{foot(pn,True)}</section>''');pn+=1
   var=f'''<div class="var"><div class="vt"><div class="vb" style="background:#fff">{logo(p)}</div><span>Positiva</span></div>
 <div class="vt"><div class="vb" style="background:{B}">{logo(p,'lock','neg')}</div><span>Negativa</span></div>
 <div class="vt"><div class="vb" style="background:#fff">{logo(p,'lock','mono')}</div><span>Monocromática</span></div>

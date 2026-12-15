@@ -69,3 +69,6 @@ p{font-size:10.5pt;line-height:1.6;margin-bottom:4mm}
 .box{font-size:9pt;color:#556;margin-top:3mm;display:flex;align-items:center;gap:2mm}.box i{width:4mm;height:4mm;border:1.5px solid $B;border-radius:.8mm}
 .decide{margin-top:9mm;display:grid;grid-template-columns:1fr 2fr 1fr;gap:8mm}
 .decide div{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:#7a8799}.decide i{display:block;border-bottom:1px solid #9aa5b4;height:9mm}
+
+.els{list-style:none;padding:0;margin:0 0 6mm}.els li{font-size:9.6pt;line-height:1.5;padding:2.2mm 0;border-top:1px solid rgba(255,255,255,.18)}.els b{display:block;font-size:8.2pt;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-bottom:.6mm}
+.h-side .idea{font-size:13pt;font-weight:600;line-height:1.4;border-left:3px solid $RD;padding-left:4mm;margin-bottom:7mm}
