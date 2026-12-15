@@ -29,5 +29,5 @@
 
 ## Google Drive (entregas)
 - Pasta do cliente: https://drive.google.com/drive/folders/1zAjYw2jPYzosC5Ie7o8lqaem_dbUn2mq
-  - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6) · `03 Inscrição (QR)/` (QR + link).
+  - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6) · `03 Inscrição (QR)/` (QR + link) · `04 Propostas de parceria/` (PDFs das propostas a patrocinadores).
 - Cada peça nova aprovada: subir para a subpasta certa.
