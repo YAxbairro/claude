@@ -11,7 +11,7 @@ b=inner(s)
 out['P1']=('35 40 1130 640',f'{b}<text x="708" y="512" font-family="M" font-weight="400" font-size="25" fill="{GR}">{la}</text><text x="708" y="546" font-family="M" font-weight="400" font-size="25" fill="{GR}">{lb}</text>')
 # P2: traced symbol identical + Montserrat text
 v=json.load(open('v2layers.json'));Lv=v['L']
-sym=Lv['navy'].replace('#000000','#154C8F')+Lv['light'].replace('#000000','#5B82B1')+Lv['red'].replace('#000000','#E20613')
+sym=Lv['navy'].replace('#000000','#154C8F')+Lv['light'].replace('#000000','#FFFFFF')+Lv['red'].replace('#000000','#E20613')
 t=f'''<g transform="scale(0.3333333)">{sym}</g>
 <text x="752" y="1555" text-anchor="middle" font-family="M" font-weight="700" font-size="150" fill="#154C8F">32 ANOS</text>
 <text x="752" y="1655" text-anchor="middle" font-family="M" font-weight="400" font-size="60" fill="{GR}">{la}</text>
