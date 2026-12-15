@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="190 460 1125 1340" width="1125" height="1340"><rect x="-99999" y="-99999" width="299999" height="299999" fill="#FFFFFF"/><g transform="scale(0.3333333)"><g transform="translate(0.000000,6000.000000) scale(0.100000,-0.100000)"
-fill="#0C3661" stroke="none">
+fill="#154C8F" stroke="none">
 <path d="M28940 44520 c-292 -12 -621 -55 -1045 -136 -141 -27 -323 -71 -505
 -124 -325 -93 -675 -217 -881 -310 -63 -28 -154 -70 -204 -93 -99 -45 -511
 -262 -535 -281 -8 -7 -67 -44 -130 -82 -222 -132 -520 -339 -774 -537 -331
@@ -104,7 +104,7 @@ fill="#0C3661" stroke="none">
 -265 30 -80 9 -199 22 -265 30 -254 29 -404 47 -515 60 -63 8 -180 21 -260 30
 -80 8 -164 17 -187 20 -30 3 -47 0 -63 -13z"/>
 </g><g transform="translate(0.000000,6000.000000) scale(0.100000,-0.100000)"
-fill="#2E74AE" stroke="none">
+fill="#5B82B1" stroke="none">
 <path d="M30530 42950 c-41 -5 -102 -13 -135 -19 -33 -6 -85 -11 -115 -11 -30
 0 -71 -4 -90 -9 -19 -5 -81 -12 -136 -15 -56 -3 -114 -10 -128 -16 -15 -5 -42
 -10 -60 -10 -19 0 -80 -14 -137 -30 -57 -17 -131 -37 -164 -46 -33 -9 -82 -24
@@ -172,7 +172,7 @@ fill="#2E74AE" stroke="none">
 12 -44 44 -65 72 -82 113 -123 162 -142 172 -11 6 -29 29 -41 52 -48 95 -115
 178 -143 178 -3 0 -6 -14 -6 -30z"/>
 </g><g transform="translate(0.000000,6000.000000) scale(0.100000,-0.100000)"
-fill="#E61B27" stroke="none">
+fill="#E20613" stroke="none">
 <path d="M16261 36819 c-46 -21 -635 -631 -766 -794 -31 -38 -80 -93 -108
 -120 -62 -60 -246 -259 -294 -318 -39 -48 -195 -215 -391 -419 -72 -77 -150
 -164 -172 -193 -23 -30 -44 -55 -49 -55 -4 0 -100 -99 -212 -221 -727 -787
@@ -215,6 +215,6 @@ fill="#E61B27" stroke="none">
 -275 300 -25 22 -199 217 -244 274 -52 64 -111 106 -150 106 -27 0 -61 -31
 -286 -259z"/>
 </g></g>
-<text x="752" y="1555" text-anchor="middle" font-family="M" font-weight="700" font-size="150" fill="#0C3661">32 ANOS</text>
+<text x="752" y="1555" text-anchor="middle" font-family="M" font-weight="700" font-size="150" fill="#154C8F">32 ANOS</text>
 <text x="752" y="1655" text-anchor="middle" font-family="M" font-weight="400" font-size="60" fill="#2B2F36">Compromisso com a integridade</text>
 <text x="752" y="1735" text-anchor="middle" font-family="M" font-weight="400" font-size="60" fill="#2B2F36">eleitoral e a democracia</text></svg>

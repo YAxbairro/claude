@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 60 4320 1700" width="4320" height="1700"><rect x="-99999" y="-99999" width="299999" height="299999" fill="#FFFFFF"/><g transform="translate(0.000000,1848.000000) scale(0.100000,-0.100000)"
-fill="#184E90" stroke="none">
+fill="#154C8F" stroke="none">
 <path d="M16930 17109 c-512 -57 -1310 -289 -1806 -524 -346 -164 -863 -513
 -1244 -841 -253 -217 -734 -714 -935 -964 -393 -491 -610 -822 -814 -1240
 -240 -494 -249 -705 -50 -1119 250 -520 586 -672 869 -392 92 91 173 219 350
@@ -42,14 +42,14 @@ fill="#184E90" stroke="none">
 413 549 683 975 929 1467 621 1242 722 1715 507 2369 -151 460 -389 674 -681
 610z"/>
 </g><g transform="translate(0.000000,1848.000000) scale(0.100000,-0.100000)"
-fill="#E30D19" stroke="none">
+fill="#E20613" stroke="none">
 <path d="M11485 12146 c-22 -13 -51 -38 -63 -56 -86 -116 -361 -665 -542
 -1080 -37 -85 -120 -265 -185 -400 -201 -420 -203 -436 -78 -673 35 -67 123
 -241 195 -387 349 -702 435 -828 553 -806 81 16 183 175 315 491 156 374 285
 654 525 1140 191 387 210 439 210 580 0 89 -3 106 -26 150 -65 123 -188 309
 -274 415 -51 63 -127 170 -168 237 -117 190 -259 367 -319 399 -41 21 -97 17
 -143 -10z"/>
-</g><line x1="2230" y1="560" x2="2230" y2="1600" stroke="#184E90" stroke-width="8"/>
-<text x="2340" y="1060" font-family="M" font-weight="600" font-size="330" letter-spacing="40" fill="#184E90">ANOS</text>
+</g><line x1="2230" y1="560" x2="2230" y2="1600" stroke="#154C8F" stroke-width="8"/>
+<text x="2340" y="1060" font-family="M" font-weight="600" font-size="330" letter-spacing="40" fill="#154C8F">ANOS</text>
 <text x="2346" y="1300" font-family="M" font-weight="400" font-size="112" fill="#2B2F36">Compromisso com a integridade</text>
 <text x="2346" y="1450" font-family="M" font-weight="400" font-size="112" fill="#2B2F36">eleitoral e a democracia</text></svg>

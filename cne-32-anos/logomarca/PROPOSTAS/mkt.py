@@ -11,17 +11,17 @@ b=inner(s)
 out['P1']=('35 40 1130 640',f'{b}<text x="708" y="512" font-family="M" font-weight="400" font-size="25" fill="{GR}">{la}</text><text x="708" y="546" font-family="M" font-weight="400" font-size="25" fill="{GR}">{lb}</text>')
 # P2: traced symbol identical + Montserrat text
 v=json.load(open('v2layers.json'));Lv=v['L']
-sym=Lv['navy'].replace('#000000','#0C3661')+Lv['light'].replace('#000000','#2E74AE')+Lv['red'].replace('#000000','#E61B27')
+sym=Lv['navy'].replace('#000000','#154C8F')+Lv['light'].replace('#000000','#5B82B1')+Lv['red'].replace('#000000','#E20613')
 t=f'''<g transform="scale(0.3333333)">{sym}</g>
-<text x="752" y="1555" text-anchor="middle" font-family="M" font-weight="700" font-size="150" fill="#0C3661">32 ANOS</text>
+<text x="752" y="1555" text-anchor="middle" font-family="M" font-weight="700" font-size="150" fill="#154C8F">32 ANOS</text>
 <text x="752" y="1655" text-anchor="middle" font-family="M" font-weight="400" font-size="60" fill="{GR}">{la}</text>
 <text x="752" y="1735" text-anchor="middle" font-family="M" font-weight="400" font-size="60" fill="{GR}">{lb}</text>'''
 out['P2']=('190 460 1125 1340',t)
 # P3: calligraphic 32 + text block right
 s=open(R+'Proposta_3/CNE32_P3_transparente.svg').read();b=inner(s)
 X=2230
-t=f'''{b}<line x1="{X}" y1="560" x2="{X}" y2="1600" stroke="#184E90" stroke-width="8"/>
-<text x="{X+110}" y="1060" font-family="M" font-weight="600" font-size="330" letter-spacing="40" fill="#184E90">ANOS</text>
+t=f'''{b}<line x1="{X}" y1="560" x2="{X}" y2="1600" stroke="#154C8F" stroke-width="8"/>
+<text x="{X+110}" y="1060" font-family="M" font-weight="600" font-size="330" letter-spacing="40" fill="#154C8F">ANOS</text>
 <text x="{X+116}" y="1300" font-family="M" font-weight="400" font-size="112" fill="{GR}">{la}</text>
 <text x="{X+116}" y="1450" font-family="M" font-weight="400" font-size="112" fill="{GR}">{lb}</text>'''
 out['P3']=('-30 60 4320 1700',t)

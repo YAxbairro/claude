@@ -5,9 +5,9 @@ def load(p,vb):
   s=re.sub(r'viewBox="[^"]*"',f'viewBox="{vb}"',s,count=1)
   s=re.sub(r'(<svg[^>]*?) width="[\d.]+" height="[\d.]+"',r'\1',s,count=1)
   return s.replace('<svg ','<svg preserveAspectRatio="xMidYMid meet" ',1)
-P1=load('Proposta_1_aprovada/CNE32_P1_horizontal_transparente.svg','75 60 1075 590')
-P2=load('Proposta_2/CNE32_P2_transparente.svg','690 1520 3120 3730')
-P3=load('Proposta_3/CNE32_P3_transparente.svg','50 120 2070 1570')
+P1=load('Proposta_1_aprovada/CNE32_P1_com_lema_transparente.svg','35 40 1130 640')
+P2=load('Proposta_2/CNE32_P2_com_lema_transparente.svg','190 460 1125 1340')
+P3=load('Proposta_3/CNE32_P3_com_lema_transparente.svg','-30 60 4320 1700')
 B='#154C8F';RD='#E20613'
 LEMA='Compromisso com a integridade eleitoral e a democracia'
 def foot(n):return f'<div class="foot"><span>CNE · 32 Anos · Propostas de logomarca</span><span>{n:02d}</span></div>'
@@ -18,13 +18,13 @@ props=[
   'O voto que entra na urna: a participação de cada cidadão como parte da própria instituição.',
   [('Azul CNE','#154C8F'),('Vermelho CNE','#E20613')]),
  ('02','A Ligação',P2,img('Proposta_2/CNE32_P2.png'),
-  'Um 32 sólido, com uma faixa vermelha que nasce no centro do 3 e atravessa o 2. Os reflexos em azul-claro dão volume e movimento ao número.',
+  'Um 32 sólido, com uma faixa vermelha que nasce no centro do 3 e atravessa o 2. Os reflexos num tom mais claro do azul CNE dão volume e movimento ao número.',
   'A continuidade: 32 anos de processos eleitorais ligados por um mesmo compromisso. Integra o lema na própria assinatura.',
-  [('Azul escuro','#0C3661'),('Azul claro','#2E74AE'),('Vermelho','#E61B27')]),
+  [('Azul CNE','#154C8F'),('Azul CNE claro','#5B82B1'),('Vermelho CNE','#E20613')]),
  ('03','O Gesto',P3,img('Proposta_3/CNE32_P3.png'),
   'Um 32 em traço caligráfico, como escrito à mão, com um losango vermelho entre os dois números.',
   'A proximidade: a mão do cidadão, o gesto humano por trás de cada voto. Uma leitura mais calorosa e celebrativa.',
-  [('Azul','#184E90'),('Vermelho','#E30D19')]),
+  [('Azul CNE','#154C8F'),('Vermelho CNE','#E20613')]),
 ]
 pages=[]
 pages.append(f'''<section class="cover"><div class="cv-top">Comissão Nacional de Eleições · Cabo Verde</div>
