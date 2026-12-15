@@ -170,7 +170,7 @@ S.push(`<div class="sl" style="background:linear-gradient(in oklab 100deg,${DK} 
 ${foot(4,true)}<div class="grain"></div></div>`);
 
 // 5 A PROPOSTA — três bilhetes
-const pr=[['01','SEGURADORA OFICIAL','A Aliança é a única seguradora parceira da primeira edição (exclusividade no setor segurador) e assina o evento ao lado da organização.'],['02','EVENTO PROTEGIDO','Apoio em espécie: responsabilidade civil do evento e acidentes pessoais dos participantes. Comunicado como «Evento protegido pela Aliança».'],['03','SESSÃO ALIANÇA','Um momento do programa conduzido pela Aliança: «Construir em casa, de longe, sem complicação».']];
+const pr=[['01','SEGURADORA OFICIAL','A Aliança é a única seguradora parceira da primeira edição (exclusividade no setor segurador) e assina o evento ao lado da organização.'],['02','APOIO À MEDIDA','Financeiro, em espécie ou em divulgação. A Aliança escolhe a forma de apoio que fizer mais sentido para si.'],['03','SESSÃO ALIANÇA','Um momento do programa conduzido pela Aliança: «Construir em casa, de longe, sem complicação».']];
 S.push(`<div class="sl cream"><style>
 .tks{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
 .tk{position:relative;border-radius:26px;overflow:hidden;height:470px;display:flex;flex-direction:column;box-shadow:0 24px 44px rgba(1,39,118,.18)}
@@ -184,7 +184,7 @@ S.push(`<div class="sl cream"><style>
 .pnote{margin-top:44px;font:italic 500 26px Inter;color:#4D6390}
 </style><div class="in"><div class="lbl">A PROPOSTA</div><div class="h">ALIANÇA, <em>A SEGURADORA OFICIAL.</em></div>
 <div class="tks">${pr.map(([n,h,d],i)=>`<div class="tk${i==1?' on':''}"><div class="a"><b>${n}</b><h3>${h}</h3><p>${d}</p></div><div class="z"><span>CD 2027 · ALIANÇA</span>${barSvg(120,44)}</div><div class="nt" style="left:-22px"></div><div class="nt" style="right:-22px"></div></div>`).join('')}</div>
-<div class="pnote">Apoio financeiro a acordar em reunião. Estamos abertos a outros formatos.</div></div>
+<div class="pnote">Ideias: seguro do evento · assistência em viagem aos oradores · divulgar a inscrição aos clientes · prémio para sorteio · impressos.</div></div>
 ${foot(5,false)}<div class="grain"></div></div>`);
 
 // 6 O QUE A ALIANÇA RECEBE — painel de partidas
