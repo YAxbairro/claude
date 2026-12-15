@@ -39,7 +39,7 @@ K['N7']=s=>{const S=440,m3=M('3','M',200,S),cap=m3.a,x2=m3.w*0.98,m2=M('2','M',8
  o+=T('ANOS',R+30,-cap+40,'M',700,40,RD,14);o+=T('COMISSÃO NACIONAL DE ELEIÇÕES',0,S*0.17,'M',500,24,DK,R/30*0.42,'start',`textLength="${R}" lengthAdjust="spacing"`);return o;};
 // N8 faixa com inversão
 K['N8']=s=>{const S=440,m3=M('3','M',700,S),cap=m3.a,x2=m3.w*0.95,m2=M('2','M',700,S),R=x2+m2.r;
- const y0=-cap*0.42,x0=-S*0.18,x1=R+S*1.0,y1=S*0.20;
+ const y0=-cap*0.42,x0=-S*0.18,x1=R+S*1.32,y1=S*0.20;
  const dig=c=>T('3',0,0,'M',700,S,c)+T('2',x2,0,'M',700,S,c);
  let o=dig(BL)+`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${BL}"/><defs><clipPath id="cb"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath></defs><g clip-path="url(#cb)">${dig('#fff')}</g>`;
  ext(x0,y0,x1,y1);o+=`<line x1="${R+S*0.08}" y1="${y0+40}" x2="${R+S*0.08}" y2="${y1-40}" stroke="${RD}" stroke-width="5"/>`;
