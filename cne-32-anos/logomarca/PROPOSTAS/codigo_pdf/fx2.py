@@ -51,6 +51,13 @@ for p,name,idea in PROPS:
   pages.append(f'''<section class="hero"><div class="h-two"><div class="h-l">{logo(p,'l1')}<span>Lema 1</span></div><div class="h-l">{logo(p,'l2')}<span>Lema 2</span></div></div>
 <div class="h-side"><div class="h-num">0{p}</div><div class="kick w">Proposta 0{p}</div><h2>{name}</h2><p class="idea">{idea}</p>
 <div class="mini"><div class="mn">{logo(p,'l1','neg')}</div></div></div>{foot(pn,True)}</section>''');pn+=1
+negs=''.join(f'<div class="ng"><div class="ngb">{logo(p,"l1","neg")}</div><span>0{p} · {n}</span></div>' for p,n,_ in PROPS)
+pages.append(f'''<section class="pg"><div class="kick">Versões negativas</div><h1>Sobre o azul CNE</h1><div class="negs">{negs}</div>{foot(pn)}</section>''');pn+=1
+apps=''
+for p,n,_ in PROPS:
+  apps+=f'''<div class="ap"><div class="post"><div class="post-l">{logo(p,'l1','neg')}</div></div>
+<div class="badge-w"><div class="lan"></div><div class="badge"><div class="bd-l">{logo(p,'sym')}</div><div class="bd-n">Nome Apelido</div><div class="bd-r">Convidado</div></div></div><span>0{p} · {n}</span></div>'''
+pages.append(f'''<section class="pg"><div class="kick">Aplicações</div><h1>Redes sociais e credencial</h1><div class="aps">{apps}</div>{foot(pn)}</section>''');pn+=1
 cards=''.join(f'<div class="card"><div class="cl">{logo(p,"sym")}</div><div class="cn">0{p} · {n}</div></div>' for p,n,_ in PROPS)
 pages.append(f'''<section class="pg"><div class="kick">Comparação</div><h1>As quatro propostas</h1><div class="cards c4">{cards}</div>{foot(pn)}</section>''')
 css=open('fx.css').read().replace('$B',B).replace('$RD',RD)+f'''
@@ -66,5 +73,9 @@ css=open('fx.css').read().replace('$B',B).replace('$RD',RD)+f'''
 .mini{{position:absolute;left:14mm;right:14mm;bottom:26mm;height:42mm;border:1px solid rgba(255,255,255,.25);border-radius:2mm;padding:5mm}}.mn{{height:100%}}
 .cards.c4{{grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:10mm}}
 .cards.c4 .cl{{height:80mm}}
+.negs{{display:grid;grid-template-columns:1fr 1fr;gap:6mm}}.ngb{{height:58mm;background:{B};border-radius:2mm;padding:8mm 10mm}}
+.ng span,.ap>span{{display:block;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:#7a8799;margin-top:2mm}}
+.aps{{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}}.ap{{display:flex;flex-direction:column;align-items:center;gap:4mm}}
+.ap .post{{width:52mm;height:52mm;padding:7mm 5mm}}.ap .post-l{{height:100%}}.ap .badge-w{{height:58mm}}
 '''
 open('fx2.html','w').write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(pages)}</body></html>')
