@@ -7,8 +7,9 @@ def inner(s):return re.sub(r'^.*?<svg[^>]*>','',s,flags=re.S).rsplit('</svg>',1)
 v=json.load(open('v2layers.json'))['L']
 P2sym='<g transform="scale(0.3333333)">'+v['navy'].replace('#000000',B)+v['light'].replace('#000000','#FFFFFF')+v['red'].replace('#000000',RD)+'</g>'
 SRC={
- 1:{'lock':(inner(raw('Proposta_1_aprovada/CNE32_P1_com_lema_transparente.svg')),'35 40 1130 640'),
-    'sym':(inner(raw('Proposta_1_aprovada/CNE32_P1_simbolo_transparente.svg')),'75 60 675 590')},
+ 1:{'lock':(inner(raw('Proposta_1_nova/CNE32_P1_lema1_transparente.svg')),'-41 -399 4020 2045'),
+    'lock2':(inner(raw('Proposta_1_nova/CNE32_P1_lema2_transparente.svg')),'-41 -399 4020 2045'),
+    'sym':(inner(raw('Proposta_1_nova/CNE32_P1_simbolo_transparente.svg')),'2 -10 2023 1613')},
  2:{'lock':(inner(raw('Proposta_2/CNE32_P2_com_lema_transparente.svg')),'190 460 1125 1340'),
     'sym':(P2sym,'235 500 1035 820')},
  3:{'lock':(inner(raw('Proposta_3/CNE32_P3_com_lema_transparente.svg')),'-30 60 4320 1700'),
@@ -26,12 +27,13 @@ def recolor(s,mode):
   return s
 def logo(p,kind='lock',mode='pos',style=''):
   body,vb=SRC[p][kind];body=recolor(body,mode);n=next(cnt)
+  if p==1 and mode in ('neg','white'): body=re.sub('#E20613','#FFFFFF',body,flags=re.I)
   ids=set(re.findall(r'id="([^"]+)"',body))
   for i in ids: body=body.replace(f'id="{i}"',f'id="{i}_{n}"').replace(f'url(#{i})',f'url(#{i}_{n})')
   return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" style="{style}">{body}</svg>'
 LEMA='Compromisso com a integridade eleitoral e a democracia'
 PROPS=[
- (1,'O Boletim',[('Traço azul contínuo','forma o número 32 e, ao mesmo tempo, o corpo da urna.'),('Segmento vermelho','é o boletim de voto. É um pedaço do próprio 3.'),('Linha branca na diagonal','é a ranhura da urna, por onde o boletim entra.')],'O 32 é uma urna a receber um voto: os 32 anos da CNE contados em votos.',[('Azul CNE',B),('Vermelho CNE',RD)]),
+ (1,'A Urna',[('O 3 e o 2','descem e formam as duas paredes de uma urna. O espaço entre eles é o boletim.'),('X vermelho','é o voto, marcado dentro da urna.'),('Linha fina na diagonal','é a ranhura por onde o voto entra.'),('Dez estrelas','as estrelas da bandeira de Cabo Verde coroam os 32 anos.')],'O 32 é a própria urna: 32 anos a receber e a proteger o voto dos cabo-verdianos.',[('Azul CNE',B),('Vermelho CNE',RD),('Dourado','#D4A62A')]),
  (2,'A Ligação',[('Faixa vermelha','nasce no centro do 3 e atravessa o 2: liga os dois números num só.'),('Cruzamento vermelho e azul','forma um X, a marca que o eleitor faz no boletim. É o mesmo X do logótipo da CNE.'),('Filetes brancos','acompanham as curvas e dão volume e movimento ao número.')],'No centro do 32 está o voto: o X que cada eleitor marca no boletim.',[('Azul CNE',B),('Vermelho CNE',RD),('Branco','#FFFFFF')]),
  (3,'A Assinatura',[('Traço caligráfico','o 32 é escrito à mão, como uma assinatura: um traço pessoal, próximo e de celebração.'),('Losango vermelho','fica entre o 3 e o 2 e marca, a vermelho, o ponto do voto.'),('Azul e vermelho CNE','mantêm a ligação direta à identidade da instituição.')],'Um aniversário celebrado com proximidade: a CNE assina os seus 32 anos.',[('Azul CNE',B),('Vermelho CNE',RD)]),
 ]
@@ -59,7 +61,7 @@ for p,name,desc,sig,cols in PROPS:
 <div class="lab">O que se vê</div><ul class="els">{''.join(f'<li><b>{e}</b>{t}</li>' for e,t in desc)}</ul><div class="lab">A ideia</div><p class="idea">{sig}</p><div class="lab">Cores</div><div class="chips">{sw}</div></div>{foot(pn,True)}</section>''');pn+=1
   var=f'''<div class="var"><div class="vt"><div class="vb" style="background:#fff">{logo(p)}</div><span>Positiva</span></div>
 <div class="vt"><div class="vb" style="background:{B}">{logo(p,'lock','neg')}</div><span>Negativa</span></div>
-<div class="vt"><div class="vb" style="background:#fff">{logo(p,'lock','mono')}</div><span>Monocromática</span></div>
+{f'<div class="vt"><div class="vb" style="background:#fff">{logo(p,"lock2")}</div><span>Lema 2</span></div>' if p==1 else f'<div class="vt"><div class="vb" style="background:#fff">{logo(p,"lock","mono")}</div><span>Monocromática</span></div>'}
 <div class="vt"><div class="vb" style="background:#EEF2F8">{logo(p,'sym')}</div><span>Símbolo</span></div></div>'''
   apps=f'''<div class="apps">
 <div class="at"><div class="post"><div class="post-l">{logo(p,'lock','neg')}</div></div><span>Publicação nas redes sociais</span></div>
