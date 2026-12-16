@@ -1,0 +1,70 @@
+import re,json,itertools
+R='/home/user/claude/cne-32-anos/logomarca/PROPOSTAS/'
+B='#154C8F';RD='#E20613';GO='#D4A62A'
+cnt=itertools.count()
+def raw(p):return open(R+p).read()
+def inner(s):return re.sub(r'^.*?<svg[^>]*>','',s,flags=re.S).rsplit('</svg>',1)[0]
+vbs=json.load(open('/tmp/claude-0/s/405783198065/scratchpad/lock/vbs.json'))
+v=json.load(open('v2layers.json'))['L']
+P2sym='<g transform="scale(0.3333333)">'+v['navy'].replace('#000000',B)+v['light'].replace('#000000','#FFFFFF')+v['red'].replace('#000000',RD)+'</g>'
+SRC={
+ 1:{'l1':(inner(raw('Proposta_1_nova/CNE32_P1_lema1_transparente.svg')),vbs['P1_lema1']),
+    'l2':(inner(raw('Proposta_1_nova/CNE32_P1_lema2_transparente.svg')),vbs['P1_lema2']),
+    'sym':(inner(raw('Proposta_1_nova/CNE32_P1_simbolo_transparente.svg')),vbs['P1_sym'])},
+ 2:{'l1':(inner(raw('Proposta_2/CNE32_P2_com_lema_transparente.svg')),'190 460 1125 1340'),
+    'l2':(inner(raw('Proposta_2/CNE32_P2_lema2_transparente.svg')),'190 460 1125 1340'),
+    'sym':(P2sym,'235 500 1035 820')},
+ 3:{'l1':(inner(raw('Proposta_3/CNE32_P3_com_lema_transparente.svg')),'-30 60 4320 1700'),
+    'l2':(inner(raw('Proposta_3/CNE32_P3_lema2_transparente.svg')),'-30 60 4650 1700'),
+    'sym':(inner(raw('Proposta_3/CNE32_P3_transparente.svg')),'50 120 2070 1570')},
+ 4:{'l1':(inner(raw('Proposta_4/CNE32_P4_lema1_transparente.svg')),vbs['P4_lema1']),
+    'l2':(inner(raw('Proposta_4/CNE32_P4_lema2_transparente.svg')),vbs['P4_lema2']),
+    'sym':(inner(raw('Proposta_4/CNE32_P4_simbolo_transparente.svg')),vbs['P4_sym'])},
+}
+def recolor(s,mode,p):
+  if mode=='neg':
+    s=re.sub('#154C8F','@@B',s,flags=re.I);s=re.sub('#FFFFFF','@@W',s,flags=re.I)
+    s=re.sub('#2B2F36','#FFFFFF',s,flags=re.I);s=s.replace('@@B','#FFFFFF').replace('@@W',B)
+    if p in (1,4): s=re.sub('#E20613','#FFFFFF',s,flags=re.I)
+  return s
+def logo(p,kind='l1',mode='pos',style=''):
+  body,vb=SRC[p][kind];body=recolor(body,mode,p);n=next(cnt)
+  for i in set(re.findall(r'id="([^"]+)"',body)): body=body.replace(f'id="{i}"',f'id="{i}_{n}"').replace(f'url(#{i})',f'url(#{i}_{n})')
+  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" style="{style}">{body}</svg>'
+L1='Compromisso com a integridade eleitoral e a democracia'
+L2='32 anos de compromisso com a integridade eleitoral e a democracia'
+PROPS=[(1,'A Urna','O 3 e o 2 formam uma urna. O X vermelho é o voto que entra.'),
+       (2,'A Ligação','Uma faixa vermelha liga o 3 ao 2 e forma o X do voto.'),
+       (3,'A Assinatura','O 32 escrito à mão, como uma assinatura da CNE.'),
+       (4,'O Boletim','O boletim é o espaço vazio entre o 3 e o 2, com o X do voto.')]
+def foot(n,dark=False):return f'<div class="foot {"dk" if dark else ""}"><span>CNE · 32 Anos · Logomarca comemorativa</span><span>{n:02d}</span></div>'
+pages=[]
+pages.append(f'''<section class="cover"><div class="ghost">32</div>
+<div class="c-top"><span>Comissão Nacional de Eleições</span><span>Cabo Verde</span></div>
+<div class="c-main"><div class="c-k">Logomarca comemorativa</div><div class="c-t">32 Anos</div><div class="c-bar"></div><div class="c-l">Quatro propostas · dois lemas</div></div>
+<div class="c-logos c4">{''.join(f'<div>{logo(p,"sym","neg")}</div>' for p in (1,2,3,4))}</div>
+<div class="c-bot"><span>Para apreciação</span><span>Dezembro 2026</span></div></section>''')
+pages.append(f'''<section class="lemas"><div class="lm"><div class="kick w">Lema 1</div><div class="lm-t">“{L1}”</div></div>
+<div class="lm lm2"><div class="kick">Lema 2</div><div class="lm-t b">“{L2}”</div></div>{foot(2)}</section>''')
+pn=3
+for p,name,idea in PROPS:
+  pages.append(f'''<section class="hero"><div class="h-two"><div class="h-l">{logo(p,'l1')}<span>Lema 1</span></div><div class="h-l">{logo(p,'l2')}<span>Lema 2</span></div></div>
+<div class="h-side"><div class="h-num">0{p}</div><div class="kick w">Proposta 0{p}</div><h2>{name}</h2><p class="idea">{idea}</p>
+<div class="mini"><div class="mn">{logo(p,'l1','neg')}</div></div></div>{foot(pn,True)}</section>''');pn+=1
+cards=''.join(f'<div class="card"><div class="cl">{logo(p,"sym")}</div><div class="cn">0{p} · {n}</div></div>' for p,n,_ in PROPS)
+pages.append(f'''<section class="pg"><div class="kick">Comparação</div><h1>As quatro propostas</h1><div class="cards c4">{cards}</div>{foot(pn)}</section>''')
+css=open('fx.css').read().replace('$B',B).replace('$RD',RD)+f'''
+.c-logos.c4{{grid-template-columns:repeat(4,1fr)}}
+.lemas{{display:grid;grid-template-columns:1fr 1fr}}
+.lm{{background:{B};color:#fff;padding:30mm 18mm;display:flex;flex-direction:column;justify-content:center}}
+.lm2{{background:#fff;color:{B}}}
+.lm-t{{font-size:24pt;font-weight:700;line-height:1.3;margin-top:6mm}}
+.h-two{{padding:14mm 14mm 20mm;display:flex;flex-direction:column;gap:6mm;justify-content:center}}
+.h-l{{height:68mm;display:flex;flex-direction:column}}.h-l svg{{flex:1;min-height:0}}
+.h-l span{{font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:#7a8799;margin-top:2mm}}
+.h-side .idea{{margin-top:4mm}}
+.mini{{position:absolute;left:14mm;right:14mm;bottom:26mm;height:42mm;border:1px solid rgba(255,255,255,.25);border-radius:2mm;padding:5mm}}.mn{{height:100%}}
+.cards.c4{{grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:10mm}}
+.cards.c4 .cl{{height:80mm}}
+'''
+open('fx2.html','w').write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(pages)}</body></html>')
