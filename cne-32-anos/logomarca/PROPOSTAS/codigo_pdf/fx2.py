@@ -21,7 +21,15 @@ SRC={
     'l2':(inner(raw('Proposta_4/CNE32_P4_lema2_transparente.svg')),vbs['P4_lema2']),
     'sym':(inner(raw('Proposta_4/CNE32_P4_simbolo_transparente.svg')),vbs['P4_sym'])},
 }
+K='#111111'
+def swap(s,m):
+  for i,(a,b) in enumerate(m.items()): s=re.sub(a,f'@@{i}@@',s,flags=re.I)
+  for i,(a,b) in enumerate(m.items()): s=s.replace(f'@@{i}@@',b)
+  return s
 def recolor(s,mode,p):
+  if mode=='mono': return swap(s,{'#E20613':B,'#2B2F36':B,'#D4A62A':B})
+  if mode=='black': return swap(s,{'#154C8F':K,'#E20613':K,'#2B2F36':K,'#D4A62A':K})
+  if mode=='wob': return swap(s,{'#154C8F':'#FFFFFF','#E20613':'#FFFFFF','#2B2F36':'#FFFFFF','#D4A62A':'#FFFFFF','#FFFFFF':K})
   if mode=='neg':
     s=re.sub('#154C8F','@@B',s,flags=re.I);s=re.sub('#FFFFFF','@@W',s,flags=re.I)
     s=re.sub('#2B2F36','#FFFFFF',s,flags=re.I);s=s.replace('@@B','#FFFFFF').replace('@@W',B)
@@ -51,8 +59,10 @@ for p,name,idea in PROPS:
   pages.append(f'''<section class="hero"><div class="h-two"><div class="h-l">{logo(p,'l1')}<span>Lema 1</span></div><div class="h-l">{logo(p,'l2')}<span>Lema 2</span></div></div>
 <div class="h-side"><div class="h-num">0{p}</div><div class="kick w">Proposta 0{p}</div><h2>{name}</h2><p class="idea">{idea}</p>
 <div class="mini"><div class="mn">{logo(p,'l1','neg')}</div></div></div>{foot(pn,True)}</section>''');pn+=1
-negs=''.join(f'<div class="ng"><div class="ngb">{logo(p,"l1","neg")}</div><span>0{p} · {n}</span></div>' for p,n,_ in PROPS)
-pages.append(f'''<section class="pg"><div class="kick">Versões negativas</div><h1>Sobre o azul CNE</h1><div class="negs">{negs}</div>{foot(pn)}</section>''');pn+=1
+for p,n,_ in PROPS:
+  tiles=[('l1','pos','#FFFFFF','Positiva'),('l1','neg',B,'Negativa'),('l1','mono','#FFFFFF','Monocromática azul'),('l1','black','#FFFFFF','Preto'),('l1','wob',K,'Branco sobre preto'),('sym','pos','#EEF2F8','Símbolo')]
+  g=''.join(f'<div class="ng"><div class="ngb" style="background:{bg}">{logo(p,k,m)}</div><span>{t}</span></div>' for k,m,bg,t in tiles)
+  pages.append(f'''<section class="pg"><div class="kick">Proposta 0{p} · {n}</div><h1>Versões</h1><div class="negs">{g}</div>{foot(pn)}</section>''');pn+=1
 apps=''
 for p,n,_ in PROPS:
   apps+=f'''<div class="ap"><div class="post"><div class="post-l">{logo(p,'l1','neg')}</div></div>
@@ -73,9 +83,21 @@ css=open('fx.css').read().replace('$B',B).replace('$RD',RD)+f'''
 .mini{{position:absolute;left:14mm;right:14mm;bottom:26mm;height:42mm;border:1px solid rgba(255,255,255,.25);border-radius:2mm;padding:5mm}}.mn{{height:100%}}
 .cards.c4{{grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:10mm}}
 .cards.c4 .cl{{height:80mm}}
-.negs{{display:grid;grid-template-columns:1fr 1fr;gap:6mm}}.ngb{{height:58mm;background:{B};border-radius:2mm;padding:8mm 10mm}}
+.negs{{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm 6mm}}.ngb{{height:62mm;border-radius:2mm;padding:6mm 7mm;border:1px solid #e3e8f0}}
 .ng span,.ap>span{{display:block;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:#7a8799;margin-top:2mm}}
 .aps{{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}}.ap{{display:flex;flex-direction:column;align-items:center;gap:4mm}}
 .ap .post{{width:52mm;height:52mm;padding:7mm 5mm}}.ap .post-l{{height:100%}}.ap .badge-w{{height:58mm}}
 '''
 open('fx2.html','w').write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(pages)}</body></html>')
+# export every variant as files
+import os
+names={1:'Proposta_1_nova',2:'Proposta_2',3:'Proposta_3',4:'Proposta_4'}
+for p,n,_ in PROPS:
+  d=R+names[p]+'/versoes/';os.makedirs(d,exist_ok=True)
+  for k,kn in (('l1','lema1'),('l2','lema2'),('sym','simbolo')):
+    for m,mn,bg in (('pos','positivo','#FFFFFF'),('neg','negativo',B),('mono','mono_azul','#FFFFFF'),('black','preto','#FFFFFF'),('wob','branco',K)):
+      body,vb=SRC[p][k];body=recolor(body,m,p)
+      x,y,w,h=map(float,vb.split())
+      for suf,b in (('',bg),('_transparente',None)):
+        rect=f'<rect x="{x-50}" y="{y-50}" width="{w+100}" height="{h+100}" fill="{b}"/>' if b else ''
+        open(f'{d}CNE32_P{p}_{kn}_{mn}{suf}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w:.0f}" height="{h:.0f}">{rect}{body}</svg>')
