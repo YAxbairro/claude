@@ -32,7 +32,7 @@ def lockup(markfn,X0,Y0,MW,MH,slash,lema_lines,C,fname):
   return vbx
 POS=dict(blue='#154C8F',red='#E20613',gold='#D4A62A',text='#154C8F',x='#E20613',bg='#FFFFFF')
 NEG=dict(blue='#FFFFFF',red='#FFFFFF',gold='#E8C04A',text='#FFFFFF',x='#FFFFFF',bg='#154C8F')
-L1=['Compromisso com a integridade','eleitoral e a democracia'];L2=['de compromisso com a integridade','eleitoral e a democracia']
+L1=['Compromisso com a integridade','eleitoral e a democracia'];L2=['de independência','ao serviço da democracia']
 # ---- P1 mark (geometric)
 g=open('/tmp/claude-0/s/405783198065/scratchpad/geo/positivo_transparente.svg').read()
 vb=[float(v) for v in re.search(r'viewBox="([^"]+)"',g).group(1).split()]
