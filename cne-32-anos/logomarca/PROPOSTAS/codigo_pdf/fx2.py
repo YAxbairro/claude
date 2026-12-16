@@ -11,10 +11,10 @@ SRC={
  1:{'l1':(inner(raw('Proposta_1_nova/CNE32_P1_lema1_transparente.svg')),vbs['P1_lema1']),
     'l2':(inner(raw('Proposta_1_nova/CNE32_P1_lema2_transparente.svg')),vbs['P1_lema2']),
     'sym':(inner(raw('Proposta_1_nova/CNE32_P1_simbolo_transparente.svg')),vbs['P1_sym'])},
- 2:{'l1':(inner(raw('Proposta_2/CNE32_P2_com_lema_transparente.svg')),'190 460 1125 1340'),
+ 2:{'l1':(inner(raw('Proposta_2/CNE32_P2_lema1_transparente.svg')),'190 460 1125 1340'),
     'l2':(inner(raw('Proposta_2/CNE32_P2_lema2_transparente.svg')),'190 460 1125 1340'),
     'sym':(P2sym,'235 500 1035 820')},
- 3:{'l1':(inner(raw('Proposta_3/CNE32_P3_com_lema_transparente.svg')),'-30 60 4320 1700'),
+ 3:{'l1':(inner(raw('Proposta_3/CNE32_P3_lema1_transparente.svg')),'-30 60 4650 1700'),
     'l2':(inner(raw('Proposta_3/CNE32_P3_lema2_transparente.svg')),'-30 60 4320 1700'),
     'sym':(inner(raw('Proposta_3/CNE32_P3_transparente.svg')),'50 120 2070 1570')},
  4:{'l1':(inner(raw('Proposta_4/CNE32_P4_lema1_transparente.svg')),vbs['P4_lema1']),
@@ -31,7 +31,7 @@ def logo(p,kind='l1',mode='pos',style=''):
   body,vb=SRC[p][kind];body=recolor(body,mode,p);n=next(cnt)
   for i in set(re.findall(r'id="([^"]+)"',body)): body=body.replace(f'id="{i}"',f'id="{i}_{n}"').replace(f'url(#{i})',f'url(#{i}_{n})')
   return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" style="{style}">{body}</svg>'
-L1='Compromisso com a integridade eleitoral e a democracia'
+L1='32 anos de compromisso com a integridade eleitoral e a democracia'
 L2='32 anos de independência ao serviço da democracia'
 PROPS=[(1,'A Urna','O 3 e o 2 formam uma urna. O X vermelho é o voto que entra.'),
        (2,'A Ligação','Uma faixa vermelha liga o 3 ao 2 e forma o X do voto.'),
