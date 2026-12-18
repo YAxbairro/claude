@@ -5,6 +5,12 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 ## Leitura obrigatória antes de qualquer trabalho
 `03-marca.md` (identidade e voz) · `02-estrategia.md` (posicionamento, preços, personas) · `06-pendentes.md` (o que ainda não é facto).
 
+## Atualização (18 dez. 2026)
+- O edifício chama-se **Edifício Reis**, assinatura **ImoAuto**. Logótipo em `marca/reis/`. Fica na rotunda da Av. da Independência, Bairro Cidadela, e já está em obra (rés-do-chão + 4 pisos). A marca "BRAVA" e a página `landing/` são anteriores e têm de ser adaptadas.
+- As fotos reais estão no Drive (pasta "ap miki editado"); os prompts para o Gemini estão em `prompts-gemini/` (página com botões de copiar) e os resultados aprovados em `prompts-gemini/finais/`.
+- **Fotos reais → prédio acabado:** o prédio mantém EXATAMENTE o tamanho, a posição e a perspetiva da foto; só recebe acabamentos, e a área envolvente é melhorada. O render serve só de referência de materiais. Validar sempre com sobreposição a 50% (original vs resultado). Se o prédio estiver longe ou pequeno na foto, recortar, editar o recorte e voltar a colar (`prompts-gemini/recortes/`). Outdoors fazem-se com projeção em perspetiva da arte, não com IA.
+- **Mar:** do terraço vê-se mar real, como uma linha fina no horizonte. Pode ser mostrado assim; nunca aumentado.
+
 ## Regras não negociáveis
 1. **Verdade primeiro.**
    - Nunca mostrar ou dizer "vista mar" nem usar "luxo", "garantido" ou "rentabilidade garantida".
@@ -31,7 +37,8 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 - `marca/`: símbolo SVG e aplicações
 - `campanha/posts.html`: fonte das 9 peças → `campanha/post-XX.jpg` (render com Playwright, 1080×1350)
 - `landing/index.html`: página publicada (seletor, simulador, lista VIP). Configurar `WHATSAPP` e `RESERVADAS` no fim do ficheiro
-- `ferramentas/fal_imagem.py`: gerar ou editar imagens (fal.ai)
+- `ferramentas/fal_imagem.py`: gerar ou editar imagens (fal.ai; saldo esgotado a 18/12)
+- `ferramentas/gemini_imagem.py`: o mesmo, com o Gemini Nano Banana Pro (o modelo que o cliente usa)
 
 ## Agentes disponíveis (`.claude/agents/`)
 `brava-diretor-arte` (imagens e peças) · `brava-copywriter` (textos) · `brava-comercial` (preços, funil, guiões, objeções).

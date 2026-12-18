@@ -1,0 +1,1 @@
+On the large billboard on the right of the first image, replace the current advertisement with the artwork from the second image, fitted exactly inside the board's frame and following its perspective. Keep absolutely everything else identical, including the building, its size and its position.

@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}body{font-family:Manrope;background:#555}
+.sym{width:var(--s,120px);height:auto;display:block}
+.lk{display:flex;align-items:center;gap:28px}.lk .t{display:flex;flex-direction:column;gap:8px}
+.e{font-size:12px;letter-spacing:.55em;opacity:.75}.w{font-weight:500;font-size:54px;letter-spacing:.42em;line-height:1}
+.ass{font-size:11px;letter-spacing:.3em;opacity:.6;display:flex;align-items:center;gap:10px}
+.ass img{height:34px}
+/* folha de logótipos */
+#logos{width:1600px;display:grid;grid-template-columns:1fr 1fr}
+#logos>div{height:460px;display:flex;align-items:center;justify-content:center}
+/* outdoor */
+#outdoor{width:2400px;height:1090px;display:grid;grid-template-columns:1.35fr 1fr;background:#1F1E1C;color:#F3EFE8}
+#outdoor .img{background:url(../../assets/gerado/hero-fachada-golden.jpg) 55% 60%/cover;position:relative}
+#outdoor .img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,30,28,0) 70%,#1F1E1C)}
+#outdoor .txt{padding:100px 90px 90px 30px;display:flex;flex-direction:column}
+#outdoor h1{font-family:'Cormorant Garamond';font-weight:300;font-size:120px;line-height:.95;margin-top:70px}
+#outdoor h1 em{color:#C8A46A}
+#outdoor .sub{font-size:30px;letter-spacing:.16em;white-space:nowrap;text-transform:uppercase;margin-top:44px;opacity:.85}
+#outdoor .cta{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+#outdoor .pv{background:#C8A46A;color:#1F1E1C;font-weight:600;font-size:34px;letter-spacing:.2em;padding:22px 36px;text-transform:uppercase;white-space:nowrap}
+</style></head><body>
+<template id="s"><svg class="sym" viewBox="-4 -4 108 128"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/><rect x="70" y="82" width="22" height="4"/></g></svg></template>
+<div id="logos">
+ <div style="background:#1F1E1C;color:#F3EFE8"><div class="lk" data-s><div class="t"><div class="e">EDIFÍCIO</div><div class="w">REIS</div><div class="ass">UMA ASSINATURA <img src="imoauto-branco.png"></div></div></div></div>
+ <div style="background:#F3EFE8;color:#1F1E1C"><div class="lk" data-s><div class="t"><div class="e">EDIFÍCIO</div><div class="w">REIS</div><div class="ass">UMA ASSINATURA <img src="imoauto-escuro.png"></div></div></div></div>
+ <div style="background:#0F1730;color:#F3EFE8"><div class="lk" data-s><div class="t"><div class="e">EDIFÍCIO</div><div class="w">REIS</div><div class="ass">UMA ASSINATURA <img src="imoauto-branco.png"></div></div></div></div>
+ <div style="background:#8C6446;color:#F3EFE8;gap:60px"><span style="--s:150px" data-only></span><span style="--s:60px" data-only></span><span style="--s:28px" data-only></span></div>
+</div>
+<div id="outdoor">
+ <div class="img"></div>
+ <div class="txt">
+  <div class="lk" data-s style="--s:110px"><div class="t"><div class="e" style="font-size:20px">EDIFÍCIO</div><div class="w" style="font-size:84px">REIS</div></div></div>
+  <h1>A sua casa<br><em>está a nascer aqui.</em></h1>
+  <div class="sub">Apartamentos T3 · Lojas · Garagem</div>
+  <div class="cta"><div class="pv">Pré-venda aberta</div><div class="ass" style="font-size:20px;opacity:.8">UMA ASSINATURA <img src="imoauto-branco.png" style="height:70px"></div></div>
+ </div>
+</div>
+<script>const s=document.getElementById('s').innerHTML;
+document.querySelectorAll('[data-s]').forEach(e=>e.insertAdjacentHTML('afterbegin',s));
+document.querySelectorAll('[data-only]').forEach(e=>e.innerHTML=s);</script>
+<style>#outdoor2{width:2100px;height:1200px;display:grid;grid-template-columns:1.1fr 1fr;background:#1F1E1C;color:#F3EFE8}
+#outdoor2 .img{background:url(../../assets/gerado/hero-fachada-golden.jpg) 50% 60%/cover;position:relative}
+#outdoor2 .img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,30,28,0) 65%,#1F1E1C)}
+#outdoor2 .txt{padding:110px 90px 100px 30px;display:flex;flex-direction:column}
+#outdoor2 h1{font-family:'Cormorant Garamond';font-weight:300;font-size:128px;line-height:.95;margin-top:80px}#outdoor2 h1 em{color:#C8A46A}
+#outdoor2 .sub{font-size:32px;letter-spacing:.14em;text-transform:uppercase;margin-top:44px;opacity:.85}
+#outdoor2 .pv{background:#C8A46A;color:#1F1E1C;font-weight:600;font-size:38px;letter-spacing:.18em;padding:26px 40px;text-transform:uppercase;white-space:nowrap;align-self:flex-start;margin-top:auto}</style>
+<div id="outdoor2"><div class="img"></div><div class="txt"><div class="lk" data-s style="--s:120px"><div class="t"><div class="e" style="font-size:22px">EDIFÍCIO</div><div class="w" style="font-size:92px">REIS</div></div></div>
+<h1>A sua casa<br><em>está a nascer aqui.</em></h1><div class="sub">T3 · Lojas · Garagem</div><div class="pv">Pré-venda aberta</div></div></div>
+<script>document.querySelectorAll('#outdoor2 [data-s]').forEach(e=>e.insertAdjacentHTML('afterbegin',document.getElementById('s').innerHTML));</script>
+</body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;display:grid;grid-template-columns:repeat(3,1fr);font-family:Manrope;background:#333}
+.c{height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#1F1E1C;color:#F3EFE8;border-right:1px solid #444}
+svg{width:150px}.n{font-size:13px;letter-spacing:.3em;opacity:.5}
+.w{font-weight:500;font-size:44px;letter-spacing:.42em;margin-right:-.42em}.e{font-size:11px;letter-spacing:.5em;opacity:.7;margin-right:-.5em}</style></head><body>
+<!-- V1: próximo da referência, pé quadrado separado por um corte limpo -->
+<div class="c"><svg viewBox="-4 -4 108 128"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+<polygon points="0,60 50,10 92,10 92,54 70,54 70,32 38,32 38,72 0,110"/><polygon points="70,62 92,62 92,84 70,84" fill="#C8A46A" stroke="#C8A46A"/></g></svg>
+<div><div class="e">EDIFÍCIO</div><div class="w">REIS</div></div><div class="n">V1 · PÉ DOURADO</div></div>
+<!-- V2: o pé é feito de 3 lajes (as varandas do prédio) -->
+<div class="c"><svg viewBox="-4 -4 108 128"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+<polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/>
+<rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/><rect x="70" y="82" width="22" height="4"/></g></svg>
+<div><div class="e">EDIFÍCIO</div><div class="w">REIS</div></div><div class="n">V2 · TRÊS LAJES</div></div>
+<!-- V3: corte diagonal no pé (degrau) e uma janela recortada no arco -->
+<div class="c"><svg viewBox="-4 -4 108 128"><g stroke-linejoin="round" stroke-width="4">
+<polygon fill="currentColor" stroke="currentColor" points="0,60 50,10 92,10 92,54 70,54 70,32 38,32 38,72 0,110"/>
+<polygon fill="currentColor" stroke="currentColor" points="78,62 92,62 92,90 70,90 70,70"/>
+<rect x="76" y="16" width="10" height="10" fill="#C8A46A" stroke="#C8A46A" stroke-width="1"/></g></svg>
+<div><div class="e">EDIFÍCIO</div><div class="w">REIS</div></div><div class="n">V3 · DEGRAU + JANELA</div></div>
+</body></html>

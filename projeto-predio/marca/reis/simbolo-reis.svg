@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 108 128">
+  <!-- Edifício Reis: R geométrico. Haste a 45°, arco aberto em baixo; o pé são 3 lajes (3 casas por piso), a do meio a dourado. -->
+  <g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+    <polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/>
+    <rect x="70" y="58" width="22" height="4"/>
+    <rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/>
+    <rect x="70" y="82" width="22" height="4"/>
+  </g>
+</svg>
