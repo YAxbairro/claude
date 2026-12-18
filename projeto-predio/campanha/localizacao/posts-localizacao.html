@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8">
+<title>Posts de localização · Edifício Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Fonte dos 4 posts de localização (1080×1350). Render: ferramentas/render_posts_loc.js -->
+<style>
+:root{--basalto:#1F1E1C;--cal:#F3EFE8;--luz:#C8A46A;--luz2:#E2C79A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:Manrope,sans-serif;color:var(--cal);display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--basalto)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lock{position:absolute;top:64px;left:72px;display:flex;align-items:center;gap:20px;z-index:5}
+.lock svg{width:46px;height:auto;color:var(--cal)}
+.lock .e{font-size:15px;letter-spacing:.42em;opacity:.85}
+.lock .w{font-size:40px;letter-spacing:.42em;font-weight:500;line-height:1}
+.sig{position:absolute;right:72px;top:70px;display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;z-index:5}
+.sig img{height:34px}
+.nota{position:absolute;left:72px;right:72px;bottom:44px;font-size:15px;letter-spacing:.04em;opacity:.6;z-index:5;line-height:1.5}
+.h1{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:.95;letter-spacing:-.01em}
+.h1 em{color:var(--luz);font-style:italic}
+.kicker{font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:var(--luz)}
+.shade-top{position:absolute;inset:0 0 auto 0;height:420px;background:linear-gradient(180deg,rgba(20,19,18,.88),rgba(20,19,18,0));z-index:2}
+.shade-bot{position:absolute;inset:auto 0 0 0;height:640px;background:linear-gradient(0deg,rgba(20,19,18,.96) 30%,rgba(20,19,18,0));z-index:2}
+/* pin do Reis */
+.pin{position:absolute;z-index:4;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin .drop{width:92px;height:118px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+.pin .tag{margin-bottom:14px;background:var(--luz);color:var(--basalto);font-weight:600;font-size:18px;letter-spacing:.28em;padding:12px 20px 12px 24px;white-space:nowrap}
+.pulse{position:absolute;z-index:3;border:2px solid var(--luz);border-radius:50%;transform:translate(-50%,-50%)}
+/* pontos de interesse */
+.poi{position:absolute;z-index:4;width:22px;height:22px;border-radius:50%;background:var(--cal);border:5px solid var(--basalto);box-shadow:0 0 0 2px var(--cal);transform:translate(-50%,-50%)}
+.chip{position:absolute;z-index:4;background:rgba(24,23,21,.9);border-left:3px solid var(--luz);padding:12px 18px 13px;white-space:nowrap;transform:translateY(-50%)}
+.chip b{display:block;font-weight:500;font-size:21px;letter-spacing:.01em}
+.chip span{display:block;font-size:17px;color:var(--luz2);margin-top:4px;letter-spacing:.06em}
+.chip.l{transform:translate(-100%,-50%);border-left:0;border-right:3px solid var(--luz);text-align:right}
+svg.lines{position:absolute;inset:0;z-index:3}
+.list{display:grid;grid-template-columns:1fr auto;column-gap:0}
+.list div{padding:17px 0;border-bottom:1px solid rgba(243,239,232,.18);font-size:24px}
+.list .t{padding-left:40px;color:var(--luz2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list .t small{font-size:16px;letter-spacing:.1em;opacity:.75;margin-left:8px;text-transform:uppercase}
+</style></head><body>
+
+<template id="sym"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 108 128"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/><rect x="70" y="82" width="22" height="4"/></g></svg></template>
+<template id="drop"><svg class="drop" viewBox="0 0 92 118"><path d="M46 116C46 116 4 70 4 44a42 42 0 0 1 84 0c0 26-42 72-42 72z" fill="#C8A46A" stroke="#1F1E1C" stroke-width="3"/><circle cx="46" cy="44" r="30" fill="#1F1E1C"/><g transform="translate(31.5 25) scale(.27)" fill="#F3EFE8" stroke="#F3EFE8" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/><rect x="70" y="82" width="22" height="4"/></g></svg></template>
+
+<!-- L1 · Aqui -->
+<section class="post" id="l1">
+  <img class="bg" src="foto-06-cor.jpg" alt="">
+  <div class="shade-top"></div><div class="shade-bot"></div>
+  <div class="lock" data-lock></div>
+  <div class="sig">Uma assinatura <img src="imoauto-branco.png" alt="ImoAuto"></div>
+  <div class="pin" style="left:553px;top:250px"><div data-drop></div></div>
+  <div style="position:absolute;left:72px;right:72px;bottom:150px;z-index:5">
+    <div class="kicker">Cidadela · Palmarejo · Praia</div>
+    <div class="h1" style="font-size:150px;margin-top:22px">Aqui<em>.</em></div>
+    <p style="font-size:27px;line-height:1.45;margin-top:26px;max-width:860px;opacity:.92">A 100 m da Policlínica Santiago e a 150 m da ENACOL Cidadela. A sua nova casa fica no meio de tudo o que precisa.</p>
+  </div>
+  <div class="nota">Imagem ilustrativa · Distâncias aproximadas em linha reta</div>
+</section>
+
+<!-- L2 · Tudo à mão (satélite) -->
+<section class="post" id="l2">
+  <img class="bg" src="sat-bw.jpg" alt="">
+  <div class="shade-top" style="height:460px"></div>
+  <div class="shade-bot" style="height:330px"></div>
+  <div class="lock" data-lock></div>
+  <div class="sig">Uma assinatura <img src="imoauto-branco.png" alt="ImoAuto"></div>
+  <div style="position:absolute;left:72px;top:170px;z-index:5">
+    <div class="h1" style="font-size:92px">Tudo <em>à mão.</em></div>
+    <div class="kicker" style="margin-top:20px;color:var(--cal);opacity:.85">O essencial a poucos passos</div>
+  </div>
+  <svg class="lines" viewBox="0 0 1080 1350" data-lines="sat"></svg>
+  <div class="pulse" style="left:372px;top:752px;width:150px;height:150px;opacity:.9"></div>
+  <div class="pulse" style="left:372px;top:752px;width:230px;height:230px;opacity:.35"></div>
+  <div class="pin" style="left:372px;top:752px"><div data-drop></div></div>
+  <div class="poi" style="left:286px;top:630px"></div><div class="chip l" style="left:262px;top:630px"><b>Policlínica Santiago</b><span>100 m</span></div>
+  <div class="poi" style="left:314px;top:987px"></div><div class="chip" style="left:340px;top:987px"><b>ENACOL Cidadela</b><span>150 m</span></div>
+  <div class="poi" style="left:692px;top:643px"></div><div class="chip" style="left:718px;top:643px"><b>Farmácia Universal</b><span>200 m</span></div>
+  <div class="poi" style="left:718px;top:348px"></div><div class="chip" style="left:744px;top:348px"><b>Calú &amp; Ângela</b><span>300 m</span></div>
+  <div style="position:absolute;left:72px;bottom:100px;z-index:5;display:flex;align-items:center;gap:16px;font-size:22px"><span style="width:16px;height:16px;border-radius:50%;background:var(--luz);display:inline-block"></span>Edifício Reis · Cidadela, Praia</div>
+  <div class="nota">Imagem de satélite: Esri, Maxar, Earthstar Geographics · Distâncias aproximadas em linha reta</div>
+</section>
+
+<!-- L3 · A cidade a minutos (mapa) -->
+<section class="post" id="l3">
+  <img class="bg" src="cidade-escura.jpg" alt="">
+  <div class="shade-top" style="height:300px"></div>
+  <div class="lock" data-lock></div>
+  <div class="sig">Uma assinatura <img src="imoauto-branco.png" alt="ImoAuto"></div>
+  <svg class="lines" viewBox="0 0 1080 1350" data-lines="city"></svg>
+  <div class="pulse" style="left:377px;top:575px;width:70px;height:70px"></div>
+  <div class="pin" style="left:377px;top:575px;transform:translate(-50%,-100%) scale(.72);transform-origin:50% 100%"><div data-drop></div></div>
+  <div data-city></div>
+  <div style="position:absolute;left:72px;right:72px;top:790px;z-index:5">
+    <div class="h1" style="font-size:84px">A cidade inteira,<br><em>a minutos.</em></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:30px" data-list></div>
+  </div>
+  <div class="nota">Tempos de carro estimados pelo Google Maps, sem trânsito · Mapa: Esri, HERE, Garmin, © OpenStreetMap</div>
+</section>
+
+<!-- L4 · Endereço -->
+<section class="post" id="l4">
+  <img class="bg" src="foto-03-cor.jpg" alt="">
+  <div class="shade-top" style="height:470px;background:linear-gradient(180deg,rgba(20,19,18,.92) 35%,rgba(20,19,18,0))"></div><div class="shade-bot" style="height:720px;background:linear-gradient(0deg,rgba(20,19,18,.97) 55%,rgba(20,19,18,0))"></div>
+  <div class="lock" data-lock></div>
+  <div class="sig">Uma assinatura <img src="imoauto-branco.png" alt="ImoAuto"></div>
+  <div style="position:absolute;left:72px;top:170px;z-index:5">
+    <div class="h1" style="font-size:78px">O seu novo endereço<br><em>na Cidadela.</em></div>
+  </div>
+  <div class="pin" style="left:538px;top:350px;transform:translate(-50%,-100%) scale(.8);transform-origin:50% 100%"><div data-drop></div></div>
+  <div style="position:absolute;left:72px;right:72px;bottom:110px;z-index:5">
+    <div class="kicker">A pé</div>
+    <div class="list" style="margin-top:8px">
+      <div>Policlínica Santiago</div><div class="t">100 m</div>
+      <div>ENACOL Cidadela</div><div class="t">150 m</div>
+      <div>Farmácia e supermercados</div><div class="t">200–300 m</div>
+    </div>
+    <div class="kicker" style="margin-top:34px">De carro</div>
+    <div class="list" style="margin-top:8px">
+      <div>Praia Shopping · Quebra Canela</div><div class="t">4–5 min</div>
+      <div>Plateau · Aeroporto</div><div class="t">8 · 14 min</div>
+    </div>
+  </div>
+  <div class="nota">Imagem ilustrativa · Distâncias em linha reta e tempos do Google Maps, aproximados</div>
+</section>
+
+<script>
+const sym=document.getElementById('sym').innerHTML, drop=document.getElementById('drop').innerHTML;
+document.querySelectorAll('[data-lock]').forEach(e=>e.innerHTML=sym+'<div><div class="e">EDIFÍCIO</div><div class="w">REIS</div></div>');
+document.querySelectorAll('[data-drop]').forEach(e=>e.outerHTML=drop);
+// linhas do satélite: do Reis a cada ponto
+const R=[372,752];
+const satP=[[286,630],[314,987],[692,643],[718,348]];
+document.querySelector('[data-lines=sat]').innerHTML=satP.map(p=>`<line x1="${R[0]}" y1="${R[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#C8A46A" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>`).join('');
+// mapa da cidade
+const C=[377,575];
+const city=[
+ {n:'Escola Portuguesa',t:3,p:[269,554],side:'l',dy:-38},
+ {n:'Praia Shopping',t:4,p:[490,652],side:'l',dy:52},
+ {n:'Quebra Canela',t:5,p:[527,650],side:'r',dy:40},
+ {n:'Uni-CV',t:7,p:[159,422],side:'r',dy:-44},
+ {n:'Plateau',t:8,p:[625,516],side:'r',dy:-40},
+ {n:'Aeroporto',t:14,p:[887,158],side:'l',dy:58},
+];
+let svg='',html='';
+city.forEach(c=>{
+  const [x,y]=c.p, mx=(C[0]+x)/2, my=(C[1]+y)/2-Math.hypot(x-C[0],y-C[1])*.18;
+  svg+=`<path d="M${C[0]} ${C[1]} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#C8A46A" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round" opacity=".9"/>`;
+  html+=`<div class="poi" style="left:${x}px;top:${y}px;width:18px;height:18px;border-width:4px"></div>`;
+  const lx=c.side==='l'?x-18:x+18;
+  html+=`<div class="chip${c.side==='l'?' l':''}" style="left:${lx}px;top:${y+c.dy}px;padding:9px 14px 10px"><b style="font-size:19px">${c.n}</b><span style="font-size:16px">${c.t} min</span></div>`;
+});
+document.querySelector('[data-lines=city]').innerHTML=svg;
+document.querySelector('[data-city]').outerHTML=html;
+document.querySelector('[data-list]').innerHTML=[...city].sort((a,b)=>a.t-b.t).map(c=>`<div class="list"><div>${c.n}</div><div class="t">${c.t} min</div></div>`).join('');
+</script>
+</body></html>

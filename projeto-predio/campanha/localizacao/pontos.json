@@ -1,0 +1,58 @@
+{
+ "sat": {
+  "reis": [
+   372.2,
+   752.2
+  ],
+  "Policlínica Santiago": [
+   286.2,
+   629.9
+  ],
+  "ENACOL Palmarejo-Cidadela": [
+   313.8,
+   987.3
+  ],
+  "Farmácia Universal": [
+   692.4,
+   642.6
+  ],
+  "Supermercado Calú & Ângela": [
+   718.3,
+   348.1
+  ],
+  "Meu Super Palmarejo": [
+   747.3,
+   535.0
+  ]
+ },
+ "city": {
+  "reis": [
+   376.9,
+   574.9
+  ],
+  "Escola Portuguesa": [
+   268.8,
+   554.1
+  ],
+  "Praia Shopping": [
+   490.4,
+   651.5
+  ],
+  "Quebra Canela": [
+   526.7,
+   650.3
+  ],
+  "Uni-CV": [
+   159.2,
+   422.1
+  ],
+  "Plateau": [
+   625.1,
+   515.9
+  ],
+  "Aeroporto": [
+   887.3,
+   157.5
+  ]
+ }
+}

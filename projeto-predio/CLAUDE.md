@@ -44,3 +44,10 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 
 ## Agentes disponíveis (`.claude/agents/`)
 `brava-diretor-arte` (imagens e peças) · `brava-copywriter` (textos) · `brava-comercial` (preços, funil, guiões, objeções).
+
+## Posts de localização (18 dez. 2026)
+- Fonte: `campanha/localizacao/posts-localizacao.html` → `post-loc-1..4.jpg` com `node ferramentas/render_posts_loc.js`.
+- Coordenada usada para o prédio: 14.9103, -23.5300 (lote a sudeste da Policlínica Santiago, marcado pelo cliente no Google Maps).
+- Pontos e tempos vêm do Google Maps (via Firecrawl Maps, 18/12/2026): Policlínica Santiago ≈86 m, ENACOL Palmarejo-Cidadela ≈140 m, Farmácia Universal ≈195 m, Calú & Ângela ≈307 m (linha reta); de carro sem trânsito: Escola Portuguesa 3 min, Praia Shopping 4, Quebra Canela 5, Uni-CV 7, Plateau 8, Aeroporto 14.
+- Mapas: satélite Esri World Imagery e Esri Dark Gray (`ferramentas/mapa_tiles.py`); manter sempre o crédito no post.
+- Efeito "só o prédio a cores": pedir ao Gemini o efeito seletivo sobre a foto final e confirmar com sobreposição que nada mexeu.

@@ -2,3 +2,6 @@
 assets/fotos-reais/
 prompts-gemini/testes/*.jpg
 prompts-gemini/recortes/*.jpg
+# mosaicos de mapa brutos (refazer com ferramentas/mapa_tiles.py)
+campanha/localizacao/*.png
+!campanha/localizacao/imoauto-branco.png
