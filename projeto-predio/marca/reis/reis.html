@@ -50,4 +50,15 @@ document.querySelectorAll('[data-only]').forEach(e=>e.innerHTML=s);</script>
 <div id="outdoor2"><div class="img"></div><div class="txt"><div class="lk" data-s style="--s:120px"><div class="t"><div class="e" style="font-size:22px">EDIFÍCIO</div><div class="w" style="font-size:92px">REIS</div></div></div>
 <h1>A sua casa<br><em>está a nascer aqui.</em></h1><div class="sub">T3 · Lojas · Garagem</div><div class="pv">Pré-venda aberta</div></div></div>
 <script>document.querySelectorAll('#outdoor2 [data-s]').forEach(e=>e.insertAdjacentHTML('afterbegin',document.getElementById('s').innerHTML));</script>
+<style>#outdoor3{width:2100px;height:1200px;display:grid;grid-template-columns:1fr 1.1fr;background:#1F1E1C;color:#F3EFE8}
+#outdoor3 .img{background:url(../../prompts-gemini/finais/REIS-02-fachada-frente.jpg) 52% 48%/auto 150%;position:relative}
+#outdoor3 .img::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(31,30,28,0) 65%,#1F1E1C)}
+#outdoor3 .txt{padding:110px 30px 100px 100px;display:flex;flex-direction:column}
+#outdoor3 h1{font-family:'Cormorant Garamond';font-weight:300;font-size:128px;line-height:.95;margin-top:80px}#outdoor3 h1 em{color:#C8A46A}
+#outdoor3 .sub{font-size:32px;letter-spacing:.14em;text-transform:uppercase;margin-top:44px;opacity:.85}
+#outdoor3 .pv{background:#C8A46A;color:#1F1E1C;font-weight:600;font-size:38px;letter-spacing:.18em;padding:26px 40px;text-transform:uppercase;white-space:nowrap;align-self:flex-start;margin-top:auto}</style>
+<!-- outdoor3: texto à esquerda, para outdoors cortados pela margem direita da foto -->
+<div id="outdoor3"><div class="txt"><div class="lk" data-s style="--s:120px"><div class="t"><div class="e" style="font-size:22px">EDIFÍCIO</div><div class="w" style="font-size:92px">REIS</div></div></div>
+<h1>A sua casa<br><em>está a nascer aqui.</em></h1><div class="sub">T3 · Lojas · Garagem</div><div class="pv">Pré-venda aberta</div></div><div class="img"></div></div>
+<script>document.querySelectorAll('#outdoor3 [data-s]').forEach(e=>e.insertAdjacentHTML('afterbegin',document.getElementById('s').innerHTML));</script>
 </body></html>
