@@ -18,6 +18,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--ratio", default=None)
     ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--size", default=None, help="1K, 2K ou 4K")
     a = ap.parse_args()
 
     parts = []
@@ -26,8 +27,13 @@ def main():
         parts.append({"inline_data": {"mime_type": mime, "data": base64.b64encode(open(p, "rb").read()).decode()}})
     parts.append({"text": a.prompt})
     cfg = {"responseModalities": ["IMAGE"]}
+    ic = {}
     if a.ratio:
-        cfg["imageConfig"] = {"aspectRatio": a.ratio}
+        ic["aspectRatio"] = a.ratio
+    if a.size:
+        ic["imageSize"] = a.size
+    if ic:
+        cfg["imageConfig"] = ic
     body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": cfg}
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{a.model}:generateContent",

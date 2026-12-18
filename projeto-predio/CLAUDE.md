@@ -10,6 +10,8 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 - As fotos reais estão no Drive (pasta "ap miki editado"); os prompts para o Gemini estão em `prompts-gemini/` (página com botões de copiar) e os resultados aprovados em `prompts-gemini/finais/`.
 - **Fotos reais → prédio acabado:** o prédio mantém EXATAMENTE o tamanho, a posição e a perspetiva da foto; só recebe acabamentos, e a área envolvente é melhorada. O render serve só de referência de materiais. Validar sempre com sobreposição a 50% (original vs resultado). Se o prédio estiver longe ou pequeno na foto, recortar, editar o recorte e voltar a colar (`prompts-gemini/recortes/`). Outdoors fazem-se com projeção em perspetiva da arte, não com IA.
 - **Mar:** do terraço vê-se mar real, como uma linha fina no horizonte. Pode ser mostrado assim; nunca aumentado.
+- **Área envolvente (pedido do cliente):** nada de palha, capim seco, terra ou manchas amarelas no chão: tudo remodelado com jardim verde, gravilha e calçada. Não inventar estradas novas (na avenida só existe a estrada da frente). Para limpar sem mexer no prédio, editar o resultado já aprovado (não a foto original) e confirmar com sobreposição.
+- **Terraços:** limpos e vazios (chão em pedra clara + guarda de vidro). Não mostrar nada que não esteja aprovado no projeto (móveis, vasos, piscina, luzes), até o cliente confirmar.
 
 ## Regras não negociáveis
 1. **Verdade primeiro.**
@@ -19,7 +21,7 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 2. **Imagens geradas:**
    - Manter a arquitetura igual ao render original.
    - Contexto de Praia (acácias, palmeiras, casas coloridas, montes secos); pessoas cabo-verdianas.
-   - Sem matrículas nem logótipos de carros, sem torres, sem relva europeia.
+   - Sem matrículas nem logótipos de carros, sem torres. Plantas verdes de clima seco (arbustos podados, agaves, acácias, palmeiras); nada seco ou amarelo.
    - Usar sempre "Imagem ilustrativa".
 3. **Validar antes de entregar:**
    - Cada imagem gerada é vista e comparada com o original antes de ser usada; rejeitar e gerar de novo se a arquitetura mudar ou aparecer mar.
