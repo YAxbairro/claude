@@ -100,19 +100,27 @@ SP(28.25, 'paper2', `
   ${ICON(IC.scales, 1500, 590, 170, 29.9, 'b', .05, .35)}
 `);
 
-// ---------- 08 Cabo Verde map (v2 paper, blue islands, red markers) ----------
+// ---------- 08 Cabo Verde map (the original v2 islands) ----------
 SP(31.15, 'paper2', `
-  ${(window.CVMAP || []).map((p, i) => `<svg class="sv" viewBox="250 80 920 860" style="left:760px;top:60px;width:1000px;height:940px;overflow:visible"><circle cx="${p.c[0]}" cy="${p.c[1]}" r="14" fill="none" stroke="#e32636" stroke-width="4" ${A('pop', (31.0 + i * .05).toFixed(2), .3)}/><circle cx="${p.c[0]}" cy="${p.c[1]}" r="5" fill="#e32636" ${A('pop', (31.0 + i * .05).toFixed(2), .3)}/></svg>`).join('')}
-  <svg class="sv" viewBox="250 80 920 860" style="left:760px;top:60px;width:1000px;height:940px">${(window.CVMAP || []).map((p, i) => `<path d="${p.d}" fill="#2d5fab" style="transform-box:fill-box;transform-origin:center" ${A('pop', (31.45 + i * .07).toFixed(2), .4)}/>`).join('')}</svg>
-  ${TT('CABO<br>VERDE', 'left:110px;top:250px;font-size:170px;line-height:.95;font-weight:900;color:' + BLUE, A('up', 31.5, .45))}
-  ${TT('abertura política', 'left:116px;top:640px;font-size:56px;font-weight:700;color:#1b2a40', A('up', 32.4, .4))}
-  <div class="bar" style="left:118px;top:715px;width:260px" ${A('grow', 32.6, .35)}></div>
+  <img src="img/isl/i0.png" style="position:absolute;left:760px;top:104px;width:169px;height:131px;transform-origin:50% 50%" ${A('pop', 31.20, .4)}>
+  <img src="img/isl/i1.png" style="position:absolute;left:857px;top:202px;width:107px;height:84px;transform-origin:50% 50%" ${A('pop', 31.29, .4)}>
+  <img src="img/isl/i2.png" style="position:absolute;left:1608px;top:226px;width:84px;height:124px;transform-origin:50% 50%" ${A('pop', 31.38, .4)}>
+  <img src="img/isl/i3.png" style="position:absolute;left:964px;top:245px;width:63px;height:55px;transform-origin:50% 50%" ${A('pop', 31.47, .4)}>
+  <img src="img/isl/i4.png" style="position:absolute;left:1095px;top:288px;width:177px;height:102px;transform-origin:50% 50%" ${A('pop', 31.56, .4)}>
+  <img src="img/isl/i5.png" style="position:absolute;left:1626px;top:448px;width:136px;height:122px;transform-origin:50% 50%" ${A('pop', 31.65, .4)}>
+  <img src="img/isl/i6.png" style="position:absolute;left:1520px;top:776px;width:84px;height:106px;transform-origin:50% 50%" ${A('pop', 31.74, .4)}>
+  <img src="img/isl/i7.png" style="position:absolute;left:1326px;top:778px;width:155px;height:184px;transform-origin:50% 50%" ${A('pop', 31.83, .4)}>
+  <img src="img/isl/i8.png" style="position:absolute;left:1062px;top:878px;width:113px;height:115px;transform-origin:50% 50%" ${A('pop', 31.92, .4)}>
+  <img src="img/isl/i9.png" style="position:absolute;left:964px;top:922px;width:86px;height:84px;transform-origin:50% 50%" ${A('pop', 32.01, .4)}>
+  ${TT('CABO<br>VERDE', 'left:40px;top:330px;font-size:150px;line-height:.95;font-weight:900;color:' + BLUE, A('up', 31.5, .45))}
+  ${TT('abertura política', 'left:46px;top:650px;font-size:50px;font-weight:700;color:#1b2a40', A('up', 32.4, .4))}
+  <div class="bar" style="left:48px;top:720px;width:240px" ${A('grow', 32.6, .35)}></div>
 `, { k: .75, pre: 1.0, post: .35 });
 
 // ---------- 09 1990 (sepia archive, outlined year — v2 exact) ----------
 const SEPIA = 'filter:grayscale(1) sepia(.35) contrast(1.08) brightness(.92)';
 SP(33.44, 'dark', `
-  <div class="ph" style="${SEPIA}">${P('arq1990', '33.2 35.4 1.04 1.14 0 -10')}</div>
+  <div class="ph" style="${SEPIA}">${P('arq1990w', '33.2 35.4 1.0 1.05 0 -6')}</div>
   <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 40%)"></div>
   ${TT('1990', 'right:60px;top:250px;font-size:230px;font-weight:900;color:transparent;-webkit-text-stroke:4px #fff', A('slam', 33.6, .35))}
   ${TT('Abertura política.', 'left:60px;bottom:70px;font-size:44px;font-weight:700;color:#fff', A('up', 33.8, .4))}
