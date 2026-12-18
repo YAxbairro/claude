@@ -13,7 +13,7 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 
 ## Regras não negociáveis
 1. **Verdade primeiro.**
-   - Nunca mostrar ou dizer "vista mar" nem usar "luxo", "garantido" ou "rentabilidade garantida".
+   - Nunca exagerar a vista mar (só como na foto real do terraço: linha fina no horizonte) nem usar "luxo", "garantido" ou "rentabilidade garantida".
    - Nunca inventar reservas, áreas, preços ou prazos.
    - Tudo o que dependa de `06-pendentes.md` leva ⚠️ ou "a confirmar".
 2. **Imagens geradas:**
