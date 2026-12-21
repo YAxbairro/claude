@@ -51,3 +51,8 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 - Pontos e tempos vêm do Google Maps (via Firecrawl Maps, 18/12/2026): Policlínica Santiago ≈86 m, ENACOL Palmarejo-Cidadela ≈140 m, Farmácia Universal ≈195 m, Calú & Ângela ≈307 m (linha reta); de carro sem trânsito: Escola Portuguesa 3 min, Praia Shopping 4, Quebra Canela 5, Uni-CV 7, Plateau 8, Aeroporto 14.
 - Mapas: satélite Esri World Imagery e Esri Dark Gray (`ferramentas/mapa_tiles.py`); manter sempre o crédito no post.
 - Efeito "só o prédio a cores": pedir ao Gemini o efeito seletivo sobre a foto final e confirmar com sobreposição que nada mexeu.
+
+## Flyers (21 dez. 2026)
+- As referências do cliente (`assets/referencias-estilo/`) são **guia de estilo** (luz, composição, tipografia, tom), nunca para recriar as cenas. As ideias têm de ser próprias do Edifício Reis, com as nossas fotos e renders.
+- O cliente quer flyers desenhados (título + logótipo + composição), não só fotografias. Evitar o ar de "feito por IA" (sem Cormorant com itálico dourado, sem contrastes pesados).
+- Fonte: `campanha/flyers/flyers.html` → `node ferramentas/render_flyers.js`. Tipografia: DM Serif Display + Urbanist. O texto é sempre composto em HTML, nunca gerado por IA.
