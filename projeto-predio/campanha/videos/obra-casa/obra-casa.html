@@ -1,0 +1,120 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&display=swap" rel="stylesheet">
+<!-- "Da obra à casa": vídeo 1080×1920 só com código (sem IA paga). seek(t) desenha o instante t; ferramentas/render_video.js grava. -->
+<style>
+:root{--areia:#F1E9DD;--carvao:#1E1A17;--terra:#A9522E;--luz:#C8A46A}
+*{margin:0;box-sizing:border-box}body{background:#000;font-family:Montserrat,sans-serif}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--carvao)}
+.a{position:absolute;left:0;top:0}.c{width:1080px;height:1920px}
+#cam,#ang{transform-origin:50% 60%;will-change:transform}
+.i{background-size:1080px 1920px}
+.ant{background-image:url(img/02-antes.jpg)}.dep{background-image:url(img/02-depois.jpg)}.esc{background-image:url(img/02-lojas-apagadas.jpg)}
+#tit{color:var(--carvao)}
+.l1{position:absolute;font-weight:300;font-size:104px;white-space:nowrap;letter-spacing:-.01em;line-height:1;overflow:hidden}
+.L{position:absolute;overflow:hidden;font-weight:800;line-height:1}
+.L span{position:absolute;left:50%;top:0;white-space:nowrap}
+.nota{position:absolute;left:60px;font-weight:600;font-size:27px;letter-spacing:.14em;text-transform:uppercase;color:var(--areia);background:var(--carvao);padding:14px 22px;border-radius:50px}
+#bloco{background:var(--areia);color:var(--carvao);top:1920px;height:760px;width:1080px}
+.vt{position:absolute;left:0;width:1080px;text-align:center;top:285px;color:var(--carvao);font-size:112px;line-height:1.02;text-transform:uppercase;white-space:nowrap}
+.vt b{font-weight:800;display:block}.vt i{font-style:normal;font-weight:300;display:block}
+</style></head><body><div id="v">
+<div class="a c" id="cam">
+  <div class="a c i ant"></div>
+  <div class="a c" id="tit"></div>
+  <div class="a c i ant" id="predioA"></div>
+  <svg class="a" width="1080" height="1920" id="linhas" fill="none" stroke="#F1E9DD" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></svg>
+  <div id="pisos"></div>
+  <div class="a c i ant" id="vedacao"></div>
+  <div class="a c i esc" id="chao"></div>
+  <div id="luzes"></div>
+</div>
+<div class="a c" id="ang" style="display:none"><div class="a c i" id="angA"></div><div class="a c i" id="angB"></div></div>
+<div class="a" id="corte" style="height:1920px;width:10px;background:var(--areia);display:none"></div>
+<div class="vt" id="vt"></div>
+<div class="nota" id="nota" style="top:1500px"></div>
+<div class="a" id="bloco">
+  <div style="position:absolute;left:70px;top:42px;display:flex;align-items:center;gap:30px">
+    <svg width="104" height="124" viewBox="-4 -4 108 128"><g fill="#1E1A17" stroke="#1E1A17" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/><rect x="70" y="82" width="22" height="4"/></g></svg>
+    <div><div style="font-weight:300;font-size:46px;letter-spacing:.02em;line-height:1">EDIFÍCIO</div><div style="font-weight:800;font-size:92px;line-height:.98;letter-spacing:.01em">REIS</div></div>
+  </div>
+  <img src="../../../marca/reis/imoauto-escuro.png" style="position:absolute;right:70px;top:46px;width:138px">
+  <div style="position:absolute;left:70px;top:192px;width:940px;height:3px;background:var(--carvao)"></div>
+  <div style="position:absolute;left:70px;top:214px;font-size:43px;line-height:1.24;text-transform:uppercase;white-space:nowrap"><span style="font-weight:300">Casas T3 em Cidadela, Praia</span><br><span style="font-weight:800;color:var(--terra);font-size:37px">Pré-venda aberta · Envie-nos mensagem</span></div>
+  <div style="position:absolute;left:70px;top:336px;font-size:24px;font-weight:500;opacity:.75">Imagem ilustrativa</div>
+</div>
+</div><script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
+ p=(t,a,d)=>cl((t-a)/d),out=x=>1-Math.pow(1-x,3),out5=x=>1-Math.pow(1-x,5),inn=x=>x*x*x,io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,mix=(a,b,k)=>a+(b-a)*k;
+const poly=a=>'polygon('+a.map(q=>q[0]+'px '+q[1]+'px').join(',')+')';
+// lajes medidas na imagem final: esquerda, canto da frente, direita
+const S=[[[88,1100],[830,1086],[988,1130]],[[93,993],[832,953],[978,1033]],[[93,874],[832,824],[977,939]],[[101,783],[832,697],[975,842]]];
+const topo=[[104,664],[125,661],[125,632],[797,527],[830,562],[975,738]];
+const mg=(l,dx)=>[[l[0][0]-dx,l[0][1]],l[1],[l[2][0]+dx,l[2][1]]];
+const P=[ // R/C, 1, 2, 3, 4
+ [...mg(S[0],0),[988,1300],[88,1300]],
+ [...mg(S[1],4),...mg(S[0],4).reverse()],[...mg(S[2],4),...mg(S[1],4).reverse()],[...mg(S[3],4),...mg(S[2],4).reverse()],
+ [...topo,...mg(S[3],4).reverse()]];
+const T0=3.0,BT=.6,TP=[0,1,2,3,4].map(i=>T0+i*BT); // instante em que cada piso assenta
+P.forEach((q,i)=>{const d=document.createElement('div');d.className='a c i '+(i?'dep':'esc');d.style.clipPath=poly(q);d.id='p'+i;$('pisos').append(d);});
+// prédio em obra recortado, para o título ficar atrás dele
+$('predioA').style.clipPath=poly([[88,1300],[88,1040],[92,850],[88,836],[103,828],[103,782],[107,672],[776,574],[790,575],[824,557],[828,561],[803,583],[833,584],[978,752],[968,760],[975,840],[978,930],[985,1130],[985,1300]]);
+$('vedacao').style.clipPath=poly([[0,1175],[96,1171],[196,1198],[278,1184],[400,1190],[496,1201],[521,1200],[521,1141],[586,1141],[586,1196],[600,1198],[707,1187],[707,1180],[1000,1175],[1080,1177],[1080,1920],[0,1920]]);
+const V=[[212,1114,94,136],[339,1112,155,138],[534,1108,118,146],[706,1104,82,152],[806,1104,132,152]];
+$('chao').style.clipPath=poly([[0,925],[91,925],[94,874],[101,783],[104,664],[125,661],[125,632],[797,527],[830,562],[975,738],[979,925],[1080,925],[1080,1920],[0,1920]]);
+V.forEach((r,i)=>{const d=document.createElement('div');d.className='a c i dep';d.style.clipPath=`inset(${r[1]}px ${1080-r[0]-r[2]}px ${1920-r[1]-r[3]}px ${r[0]}px)`;d.id='w'+i;$('luzes').append(d);});
+// linhas de projeto
+const seg=[...S.map(l=>l),topo.slice(2).concat([[988,1130]]),[[125,632],[104,664],[88,1100],[107,1106],[107,1185]],[[830,562],[832,1088],[832,1185]]];
+$('linhas').innerHTML=seg.map(l=>`<path d="M${l.map(q=>q.join(' ')).join('L')}"/>`).join('');
+const PA=[...$('linhas').children];PA.forEach(e=>{e.L=e.getTotalLength();e.style.strokeDasharray=e.L+' '+e.L;});
+// título OBRA -> CASA. A ordem das trocas (R,B,O) evita palavras a meio.
+const FS=322,BASE=606,X0=36,W0=1008;const cx=document.createElement('canvas').getContext('2d');let W={},H1,H2;
+const DE='OBRA',PARA='CASA',TT=[TP[3],TP[2],TP[1],TP[4]];
+function build(){cx.font='800 '+FS+'px Montserrat';[...DE+PARA].forEach(c=>W[c]=cx.measureText(c).width);
+ [...DE].forEach((c,i)=>{const d=document.createElement('div');d.className='L';d.id='L'+i;d.style.cssText=`font-size:${FS}px;height:${FS*.86}px;top:${BASE-FS*.86}px`;
+  d.innerHTML=`<span>${c}</span><span style="color:var(--terra)">${PARA[i]}</span>`;$('tit').append(d);});
+ for(const [id,x] of [['h1','HOJE É'],['h2','AMANHÃ É']]){const d=document.createElement('div');d.className='l1';d.style.cssText=`left:50px;top:196px;height:134px;padding-top:24px`;d.innerHTML=`<div id="${id}">${x}</div>`;$('tit').append(d);}
+ $('h2').style.color='var(--terra)';}
+const G={'03':['Da','avenida',1.0],'08':['Do outro','lado',1.0],'06':['De','perto',1.0]},AN=[['03',9.0],['08',10.8],['06',12.6]],FIM=14.4;
+window.DUR=18.6;
+window.seek=t=>{
+ // câmara: aproximação lenta e um toque a cada piso
+ let sh=0;TP.forEach((a,i)=>{const d=t-a;if(d>=0&&d<.3)sh+=Math.cos(d*42)*Math.exp(-d*15)*7});
+ const fim=t>=FIM,z=fim?1.0:1+.045*io(cl(t/9));
+ const sobe=out5(p(t,FIM+.35,.8));
+ $('cam').style.transform=`translateY(${sh-(fim?sobe*60:0)}px) scale(${z})`;
+ // título: entrada
+ const w=[...DE].map((c,i)=>mix(W[c],W[PARA[i]],io(p(t,TT[i]-.12,.42)))),soma=w.reduce((a,b)=>a+b),k=W0/soma>1.06?1.06:W0/soma;
+ let x=X0+(W0-soma)/2;
+ [...DE].forEach((c,i)=>{const e=$('L'+i),en=out5(p(t,.25+i*.09,.6)),f=io(p(t,TT[i]-.12,.42));e.style.left=(x-6)+'px';e.style.width=(w[i]+12)+'px';x+=w[i];
+  const h=FS*.86,b=-FS*.095;e.children[0].style.transform=`translate(-50%,${b+(1-en)*h-f*h}px)`;e.children[1].style.transform=`translate(-50%,${b+(1-f)*h}px)`;});
+ const e1=out5(p(t,.1,.6)),f1=io(p(t,TP[4]-.12,.42));
+ $('h1').style.transform=`translateY(${(1-e1)*130-f1*130}px)`;$('h2').style.transform=`translateY(${(1-f1)*130}px)`;
+ $('h1').parentNode.style.left=$('h2').parentNode.style.left=(X0+(W0-soma)/2+10)+'px';
+ // linhas
+ PA.forEach((e,i)=>{const s=1.75+i*.09;e.style.strokeDashoffset=e.L*(1-io(p(t,s,.8)));e.style.visibility=t>s?'visible':'hidden';});
+ $('linhas').style.opacity=.95*(1-p(t,TP[4],.35));
+ // pisos: descem e assentam
+ P.forEach((_,i)=>{const e=$('p'+i),k=p(t,TP[i]-.3,.3);e.style.visibility=k>0?'visible':'hidden';e.style.opacity=cl(k*2.2);e.style.transform=`translateY(${-(1-inn(k))*(i?150:0)}px)`;
+  if(!i)e.style.clipPath=k<1?`polygon(88px 1100px,${mix(88,990,io(k))}px 1086px,${mix(88,990,io(k))}px 1300px,88px 1300px)`:poly(P[0]);
+  const d=t-TP[i];e.style.filter=d>=0&&d<.35?`brightness(${1+.35*Math.exp(-d*11)})`:'none';});
+ // chão: o jardim cresce a partir da entrada
+ const r=io(p(t,TP[4]+.45,1.25))*1250,m=r>0?`radial-gradient(ellipse ${r*1.05}px ${r*.72}px at 420px 1235px,#000 82%,transparent 100%)`:'linear-gradient(transparent,transparent)';
+ $('chao').style.webkitMaskImage=$('chao').style.maskImage=r>1240?'none':m;$('chao').style.visibility=r>2?'visible':'hidden';
+ V.forEach((_,i)=>{const s=7.15+i*.13,d=t-s;$('w'+i).style.opacity=d<0?0:d<.05?.8:d<.1?.25:cl(.25+(d-.1)*6);});
+ // notas
+ const n=$('nota');if(t<TP[4]-.1){n.textContent='Foto real da obra';n.style.opacity=p(t,.7,.3)*(1-p(t,TP[4]-.4,.25));}else{n.textContent='Como vai ficar';n.style.opacity=p(t,7.0,.3)*(1-p(t,FIM+.3,.2));}
+ // outros ângulos
+ const g=AN.filter(q=>t>=q[1]&&t<q[1]+1.8)[0];
+ $('ang').style.display=g?'block':'none';$('cam').style.visibility=g?'hidden':'visible';$('corte').style.display='none';$('vt').innerHTML='';
+ if(g){const u=t-g[1],c=io(p(u,.4,.4)),X=-20+c*1120,A=$('angA'),B=$('angB');
+  A.style.backgroundImage=`url(img/${g[0]}-antes.jpg)`;B.style.backgroundImage=`url(img/${g[0]}-depois.jpg)`;
+  const zz=1+.03*u;$('ang').style.transform=`scale(${zz})`;const Xi=540+(X-540)/zz;B.style.clipPath=`inset(0 ${cl(1080-Xi,0,1080)}px 0 0)`;
+  if(c>0&&c<1){$('corte').style.display='block';$('corte').style.left=X-5+'px';}
+  $('vt').innerHTML=g[0]=='06'?'<div style="margin-top:-95px;padding-left:210px"><span style="font-weight:300">De</span> <span style="font-weight:800">perto</span></div>':`<i>${G[g[0]][0]}</i><b>${G[g[0]][1]}</b>`;
+  n.textContent=X<540?'Hoje':'Como vai ficar';n.style.opacity=1;}
+ // bloco final: o prédio assenta sobre ele
+ $('bloco').style.transform=`translateY(${-sobe*624}px)`;
+};
+window.ready=Promise.all(['300','500','600','800'].map(w=>document.fonts.load(w+' 100px Montserrat','AÃÉÍ'))).then(async()=>{build();
+ await Promise.all(['02-antes','02-depois','02-lojas-apagadas','03-antes','03-depois','08-antes','08-depois','06-antes','06-depois'].map(n=>{const i=new Image();i.src='img/'+n+'.jpg';window['_'+n]=i;return i.decode();}));seek(0);return [...document.fonts].filter(f=>f.status=='loaded').map(f=>f.weight).join();});
+</script></body></html>

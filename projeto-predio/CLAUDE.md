@@ -60,3 +60,8 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 - Cada flyer leva a chamada "Pré-venda aberta · Envie-nos mensagem" (ou equivalente); informação útil nunca abaixo de 15 px (lê-se no telemóvel).
 - Retoques de fundo sem IA (cabo no céu, nomes de ruas no mapa): `ferramentas/limpar_fundos.py`.
 - 2.ª série (11 a 21): uma só ideia por flyer, com o texto dentro da cena (asfalto, talão, parede, luz, botões). Calendário e descrições em `campanha/flyers/legendas-serie-2.md`; cenas em `fundos/n*.jpg` (prompts em `prompts/p11..p21.txt`). `node ferramentas/render_flyers.js 12 16` faz só esses números.
+
+## Vídeos (21 dez. 2026)
+- O cliente não quer gastar créditos: **primeiro em 2D com código (custo zero)**. Vídeo por IA (Gemini Omni, ~0,10 $/s em 1080p, 0,023 $/s em 360p) só com autorização, e a começar em 360p.
+- Fonte: `campanha/videos/*/` com `seek(t)`; gravar com `ferramentas/render_video.js` (`--frames 1,3,8` para rever). Descrições e comandos em `campanha/videos/legendas-videos.md`.
+- Texto essencial entre y=200 e y=1650 (em 1920), por causa dos botões do Reels e do TikTok. Desfocar matrículas das fotos reais.
