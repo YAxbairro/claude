@@ -1,158 +1,171 @@
 <!doctype html>
 <html lang="pt"><head><meta charset="utf-8"><title>Flyers · Edifício Reis</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<!-- 10 flyers 1080×1350. Render: node ferramentas/render_flyers.js -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- 10 flyers 1080×1350. Montserrat (informação) + Instrument Serif (emoção). Cada título faz parte da imagem.
+     Render: node ferramentas/render_flyers.js -->
 <style>
-:root{--areia:#EFE6DA;--carvao:#1E1A17;--terra:#A9522E;--ambar:#D9A45B}
+:root{--areia:#F1E9DD;--carvao:#1E1A17;--terra:#A9522E;--oliva:#666B45;--grafite:#383634}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#111;font-family:Urbanist,sans-serif;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px}
+body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px}
 .f{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--carvao);color:var(--areia)}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.abs{position:absolute;z-index:3}
-.serif{font-family:'DM Serif Display',serif;font-weight:400;letter-spacing:-.005em;line-height:1}
-.light{font-weight:300;letter-spacing:-.02em;line-height:1}
-.lock{display:flex;align-items:center;gap:16px}
-.lock svg{width:40px;height:auto}
-.lock .e{font-size:13px;letter-spacing:.5em;font-weight:600}
-.lock .w{font-size:34px;letter-spacing:.34em;font-weight:600;line-height:1.05}
-.foot{position:absolute;z-index:4;left:64px;right:64px;bottom:48px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;font-size:19px;line-height:1.4}
-.foot b{font-weight:700}
-.foot small{display:block;font-size:13px;opacity:.6;margin-top:4px}
-.imo{height:54px}
-.pill{display:inline-block;border-radius:40px;padding:15px 30px;font-size:21px;font-weight:600;background:var(--areia);color:var(--carvao)}
-.shade{position:absolute;left:0;right:0;z-index:2}
-.top{top:0;background:linear-gradient(180deg,rgba(24,18,14,.72),rgba(24,18,14,0))}
-.bot{bottom:0;background:linear-gradient(0deg,rgba(24,18,14,.85),rgba(24,18,14,0))}
-.tag{position:absolute;z-index:3;display:flex;align-items:center;gap:0;transform:translateY(-50%);white-space:nowrap}
-.tag i{display:block;width:12px;height:12px;border-radius:50%;background:var(--areia);box-shadow:0 0 0 5px rgba(239,230,218,.3)}
-.tag u{display:block;height:2px;background:var(--areia);text-decoration:none}
-.tag span{background:rgba(30,26,23,.86);border-radius:40px;padding:11px 22px;font-size:21px;font-weight:500}
-.tag.r{flex-direction:row}
+.full{position:absolute;left:0;top:0;width:1080px;height:1350px;object-fit:cover;display:block}
+.a{position:absolute;white-space:nowrap}
+.s{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95}
+.i{font-style:italic}
+.up{text-transform:uppercase;letter-spacing:.22em;font-weight:600}
+.lock{display:flex;align-items:center;gap:14px}
+.lock svg{width:32px}
+.lock .e{font-size:10px;letter-spacing:.56em;font-weight:600;margin-bottom:4px}
+.lock .w{font-size:27px;letter-spacing:.4em;font-weight:500;line-height:1}
+.imo{height:48px;position:absolute}
+.leg{font-size:13px;opacity:.65;font-weight:500}
+.fade{position:absolute;left:0;right:0}
+.chip{position:absolute;background:var(--areia);color:var(--carvao);border-radius:40px;padding:11px 20px;font-size:17px;font-weight:600;white-space:nowrap}
+.num{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--areia);color:var(--carvao);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 </style></head><body>
 
 <template id="sym"><svg viewBox="-4 -4 108 128" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/><rect x="70" y="82" width="22" height="4"/></g></svg></template>
 
-<!-- 01 antes / depois -->
-<section class="f" id="f01">
-  <img class="bg" src="../../prompts-gemini/finais/REIS-06-predio-perto.jpg">
-  <img class="bg" src="../../prompts-gemini/img/DSC05294-antes.jpg" style="clip-path:inset(0 50% 0 0)">
-  <div class="abs" style="left:539px;top:400px;width:3px;height:950px;background:var(--areia)"></div>
-  <div class="abs" style="left:540px;top:800px;width:76px;height:76px;margin:-38px;border-radius:50%;background:var(--areia);color:var(--carvao);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700">‹ ›</div>
-  <div class="shade top" style="height:520px"></div><div class="shade bot" style="height:420px"></div>
-  <div class="abs" style="left:64px;top:64px" data-lock></div>
-  <div class="abs serif" style="left:64px;right:64px;top:170px;font-size:94px;text-align:center">Hoje, obra.<br><em>Amanhã, casa.</em></div>
-  <div class="abs pill" style="left:64px;top:1130px;background:rgba(30,26,23,.85);color:var(--areia)">Hoje</div>
-  <div class="abs pill" style="right:64px;top:1130px">Como vai ficar</div>
-  <div class="foot"><div><b>Pré-venda aberta</b> · Envie-nos mensagem<small>Rotunda da Av. da Independência, Cidadela · Imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+<!-- 01 · o título é a fronteira entre as duas fotografias -->
+<section class="f" id="f01" style="background:var(--areia)">
+  <div class="a" style="left:0;top:0;width:1080px;height:590px;background:url(../../prompts-gemini/img/DSC05294-antes.jpg) 50% 30%/cover"></div>
+  <div class="a" style="left:0;top:760px;width:1080px;height:590px;background:url(../../prompts-gemini/finais/REIS-06-predio-perto.jpg) 50% 30%/cover"></div>
+  <div class="a s" style="left:0;right:0;top:602px;text-align:center;color:var(--carvao);font-size:74px">Hoje é obra.</div>
+  <div class="a s i" style="left:0;right:0;top:672px;text-align:center;color:var(--terra);font-size:74px">Amanhã é casa.</div>
+  <div class="chip up" style="left:40px;top:520px;font-size:14px;background:rgba(30,26,23,.88);color:var(--areia)">Hoje</div>
+  <div class="chip up" style="left:40px;top:790px;font-size:14px">Como vai ficar</div>
+  <div class="fade" style="top:0;height:220px;background:linear-gradient(rgba(20,16,12,.7),transparent)"></div>
+  <div class="fade" style="bottom:0;height:230px;background:linear-gradient(transparent,rgba(20,16,12,.85))"></div>
+  <div class="a" style="left:40px;top:40px" data-lock></div>
+  <div class="a" style="left:40px;bottom:40px;font-size:19px;font-weight:600">Pré-venda aberta · Cidadela, Praia<div class="leg" style="margin-top:6px">Imagem ilustrativa</div></div>
+  <img class="imo" style="right:40px;bottom:40px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
-<!-- 02 doze casas -->
+<!-- 02 · número gigante atrás do prédio -->
 <section class="f" id="f02">
-  <img class="bg" src="../../campanha/flyers/fundos/dourado.jpg" style="object-position:48% 50%">
-  <div class="shade top" style="height:420px"></div><div class="shade bot" style="height:380px"></div>
-  <div class="abs serif" style="left:64px;top:62px;font-size:88px">Doze casas.<br><em>Uma é a sua.</em></div>
-  <div class="tag" style="right:54px;top:338px"><i></i><u style="width:46px"></u><span>4<sup style="font-size:13px">o</sup> piso · 3 T3</span></div>
-  <div class="tag" style="right:54px;top:450px"><i></i><u style="width:46px"></u><span>3<sup style="font-size:13px">o</sup> piso · 3 T3</span></div>
-  <div class="tag" style="right:54px;top:575px"><i></i><u style="width:46px"></u><span>2<sup style="font-size:13px">o</sup> piso · 3 T3</span></div>
-  <div class="tag" style="right:54px;top:700px"><i></i><u style="width:46px"></u><span>1<sup style="font-size:13px">o</sup> piso · 3 T3</span></div>
-  <div class="tag" style="right:54px;top:842px"><i></i><u style="width:46px"></u><span>Rés-do-chão · Lojas</span></div>
-  <div class="abs" style="left:64px;bottom:150px" data-lock></div>
-  <div class="foot"><div><b>Pré-venda aberta</b> · Envie-nos mensagem<small>Cidadela, Praia · Imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+  <img class="full" src="fundos/b02.jpg">
+  <div class="a" style="left:0;right:0;top:112px;text-align:center;font-size:540px;font-weight:800;letter-spacing:-.06em;line-height:.9;color:#FFF6E9;padding-right:92px">12</div>
+  <img class="full" src="fundos/r02.png">
+  <div class="a" style="left:0;right:0;top:44px;display:flex;justify-content:center;color:var(--carvao)" data-lock></div>
+  <div class="fade" style="bottom:0;height:520px;background:linear-gradient(transparent,rgba(24,17,12,.9) 62%)"></div>
+  <div class="a up" style="left:64px;bottom:262px;font-size:24px">casas T3 na Cidadela</div>
+  <div class="a s i" style="left:60px;bottom:128px;font-size:136px">Uma é a sua.</div>
+  <div class="a" style="left:64px;bottom:56px;font-size:18px;font-weight:600">Pré-venda aberta<span class="leg" style="margin-left:14px">Imagem ilustrativa</span></div>
+  <img class="imo" style="right:64px;bottom:52px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
-<!-- 03 domingo -->
+<!-- 03 · a frase são os quadros da sala -->
 <section class="f" id="f03">
-  <img class="bg" src="fundos/domingo.jpg">
-  <div class="shade bot" style="height:330px"></div>
-  <div class="abs" style="left:0;right:0;top:56px;display:flex;justify-content:center;color:var(--carvao)" data-lock></div>
-  <div class="abs serif" style="left:60px;right:60px;top:172px;font-size:92px;text-align:center;color:var(--carvao)">O domingo<br>já tem <em style="color:var(--terra)">lugar.</em></div>
-  <div class="foot"><div style="font-size:26px"><b>T3 no Edifício Reis</b>, Cidadela<small>Imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+  <img class="full" src="fundos/p03.jpg">
+  <div class="a s" style="left:518px;width:172px;top:418px;text-align:center;color:#3A2418;font-size:54px;transform:rotate(-4deg);mix-blend-mode:multiply">O<br>domingo</div>
+  <div class="a s i" style="left:713px;width:208px;top:398px;text-align:center;color:var(--terra);font-size:74px;transform:rotate(-4.5deg);mix-blend-mode:multiply">já tem<br>lugar.</div>
+  <div class="a" style="left:56px;top:56px;color:var(--carvao)" data-lock></div>
+  <div class="fade" style="bottom:0;height:260px;background:linear-gradient(transparent,rgba(20,14,10,.88))"></div>
+  <div class="a" style="left:56px;bottom:52px;font-size:22px;font-weight:600">T3 no Edifício Reis, Cidadela<div class="leg" style="margin-top:6px">Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:52px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
-<!-- 04 mapa -->
+<!-- 04 · o título segue o raio de distância no mapa -->
 <section class="f" id="f04">
-  <img class="bg" src="fundos/mapa-terracota.jpg">
-  <div class="shade top" style="height:430px;background:linear-gradient(180deg,#A9522E 55%,rgba(169,82,46,0))"></div>
-  <div class="shade bot" style="height:300px;background:linear-gradient(0deg,#A9522E 45%,rgba(169,82,46,0))"></div>
-  <div class="abs" style="left:64px;top:64px" data-lock></div>
-  <div class="abs light" style="left:64px;top:168px;font-size:104px">Tudo a<br><b style="font-weight:700">dois passos.</b></div>
-  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><g stroke="#1E1A17" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"><path d="M470 711L416 635M470 711L434 858M470 711L670 643M470 711L705 575"/></g>
-    <g fill="#1E1A17" stroke="#F4E2CC" stroke-width="5"><circle cx="416" cy="635" r="12"/><circle cx="434" cy="858" r="12"/><circle cx="670" cy="643" r="12"/><circle cx="705" cy="575" r="12"/></g>
-    <circle cx="470" cy="711" r="74" fill="#F4E2CC" opacity=".22"/>
-    <path d="M470 715C470 715 432 672 432 648a38 38 0 0 1 76 0c0 24-38 67-38 67z" fill="#1E1A17"/><g transform="translate(456 632) scale(.26)" fill="#F4E2CC" stroke="#F4E2CC" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4"/><rect x="70" y="82" width="22" height="4"/></g></svg>
-  <div class="abs pill" style="right:706px;top:598px">Policlínica · 100 m</div>
-  <div class="abs pill" style="left:294px;top:884px">ENACOL · 150 m</div>
-  <div class="abs pill" style="left:694px;top:628px">Farmácia · 200 m</div>
-  <div class="abs pill" style="left:729px;top:524px">Mercado · 250 m</div>
-  <div class="foot"><div><b>Edifício Reis</b> · Cidadela, Praia<small>Distâncias em linha reta · Mapa: Esri, HERE, © OpenStreetMap</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+  <img class="full" src="fundos/mapa-terracota.jpg">
+  <div class="fade" style="bottom:0;height:420px;background:linear-gradient(transparent,#A9522E 55%)"></div>
+  <svg class="a" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Montserrat">
+    <circle cx="470" cy="711" r="325" fill="#A9522E" fill-opacity=".0" stroke="#F1E9DD" stroke-opacity=".55" stroke-width="1.5"/>
+    <circle cx="470" cy="711" r="217" fill="none" stroke="#F1E9DD" stroke-opacity=".7" stroke-width="1.5"/>
+    <circle cx="470" cy="711" r="108" fill="#F1E9DD" fill-opacity=".16" stroke="#F1E9DD" stroke-width="1.5"/>
+    <circle cx="470" cy="711" r="425" fill="none" stroke="#A9522E" stroke-width="112" stroke-opacity=".93"/>
+    <path id="arco" d="M 72.5 560.5 A 425 425 0 0 1 867.5 560.5" fill="none"/>
+    <text fill="#F1E9DD" font-size="76" font-family="Instrument Serif" text-anchor="middle"><textPath href="#arco" startOffset="50%">Tudo isto, a dois passos de casa.</textPath></text>
+    <g font-size="15" font-weight="700" fill="#F1E9DD" text-anchor="middle" letter-spacing="1.5">
+      <rect x="440" y="808" width="60" height="22" rx="11" fill="#1E1A17"/><text x="470" y="824">100 m</text>
+      <rect x="440" y="917" width="60" height="22" rx="11" fill="#1E1A17"/><text x="470" y="933">200 m</text>
+      <rect x="440" y="1025" width="60" height="22" rx="11" fill="#1E1A17"/><text x="470" y="1041">300 m</text></g>
+    <g fill="#1E1A17" stroke="#F1E9DD" stroke-width="5"><circle cx="416" cy="635" r="11"/><circle cx="434" cy="858" r="11"/><circle cx="670" cy="643" r="11"/><circle cx="705" cy="575" r="11"/></g>
+    <path d="M470 715C470 715 432 672 432 648a38 38 0 0 1 76 0c0 24-38 67-38 67z" fill="#1E1A17"/><g transform="translate(456 632) scale(.26)" fill="#F1E9DD" stroke="#F1E9DD" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4"/><rect x="70" y="82" width="22" height="4"/></g>
+  </svg>
+  <div class="chip" style="right:684px;top:612px">Policlínica Santiago</div>
+  <div class="chip" style="right:666px;top:836px">ENACOL</div>
+  <div class="chip" style="left:690px;top:645px">Farmácia</div>
+  <div class="chip" style="left:722px;top:545px">Mercado</div>
+  <div class="a" style="left:64px;bottom:52px" data-lock></div>
+  <div class="a" style="left:330px;bottom:58px;font-size:17px;font-weight:600">Cidadela, Praia<div class="leg" style="margin-top:4px;font-size:11px">Distâncias em linha reta · © Esri, HERE, OpenStreetMap</div></div>
+  <img class="imo" style="right:64px;bottom:56px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
-<!-- 05 três ambientes -->
+<!-- 05 · cartela de cores -->
 <section class="f" id="f05" style="background:var(--areia);color:var(--carvao)">
-  <div class="abs" style="left:64px;top:60px" data-lock></div>
-  <img class="abs imo" style="right:64px;top:60px" src="../../marca/reis/imoauto-escuro.png">
-  <div class="abs serif" style="left:64px;top:170px;font-size:86px">Três maneiras<br>de dizer <em style="color:var(--terra)">“cheguei”.</em></div>
-  <div class="abs" style="left:0;top:420px;width:1080px;height:760px;display:grid;grid-template-rows:repeat(3,1fr);gap:8px">
-    <div style="background:url(../../assets/renders-originais/A-oliva-sala-02-cozinha.jpg) 50% 72%/cover;position:relative"><span class="pill" style="position:absolute;left:64px;bottom:20px">Oliva</span></div>
-    <div style="background:url(../../assets/renders-originais/B-grafite-sala-02.jpg) 50% 72%/cover;position:relative"><span class="pill" style="position:absolute;left:64px;bottom:20px">Grafite</span></div>
-    <div style="background:url(../../assets/renders-originais/C-terra-jantar-02.jpg) 50% 62%/cover;position:relative"><span class="pill" style="position:absolute;left:64px;bottom:20px">Terra</span></div>
-  </div>
-  <div class="foot"><div><b>Que ambiente é o seu?</b> Responda nos comentários.<small>Propostas de interiores · Imagem ilustrativa · Disponibilidade a confirmar</small></div></div>
+  <div class="a" style="left:48px;top:44px" data-lock></div>
+  <img class="imo" style="right:48px;top:42px" src="../../marca/reis/imoauto-escuro.png">
+  <div class="a s" style="left:48px;top:126px;font-size:108px">Qual é o seu <span class="i" style="color:var(--terra)">tom?</span></div>
+  <div class="a" style="left:48px;top:280px;width:316px;height:760px;background:url(../../assets/renders-originais/A-oliva-sala-02-cozinha.jpg) 24% 50%/cover"></div>
+  <div class="a" style="left:382px;top:280px;width:316px;height:760px;background:url(../../assets/renders-originais/B-grafite-sala-02.jpg) 62% 50%/cover"></div>
+  <div class="a" style="left:716px;top:280px;width:316px;height:760px;background:url(../../assets/renders-originais/C-terra-jantar-01.jpg) 24% 50%/cover"></div>
+  <div class="a" style="left:48px;top:1040px;width:316px;height:180px;background:var(--oliva);color:var(--areia);padding:28px"><div class="s" style="font-size:62px">Oliva</div><div class="up" style="font-size:12px;margin-top:22px">Ambiente A</div></div>
+  <div class="a" style="left:382px;top:1040px;width:316px;height:180px;background:var(--grafite);color:var(--areia);padding:28px"><div class="s" style="font-size:62px">Grafite</div><div class="up" style="font-size:12px;margin-top:22px">Ambiente B</div></div>
+  <div class="a" style="left:716px;top:1040px;width:316px;height:180px;background:var(--terra);color:var(--areia);padding:28px"><div class="s" style="font-size:62px">Terra</div><div class="up" style="font-size:12px;margin-top:22px">Ambiente C</div></div>
+  <div class="a" style="left:48px;top:1256px;font-size:20px;font-weight:600">Responda nos comentários.<div class="leg" style="margin-top:6px">Propostas de interiores · Imagem ilustrativa · Disponibilidade a confirmar</div></div>
 </section>
 
-<!-- 06 materiais -->
-<section class="f" id="f06">
-  <img class="bg" src="../posts-v2/finais/REIS-post-04-materiais.jpg">
-  <div class="shade top" style="height:380px"></div><div class="shade bot" style="height:380px"></div>
-  <div class="abs light" style="left:64px;top:64px;font-size:84px">Feito para<br><b style="font-weight:700">se tocar.</b></div>
-  <div class="tag" style="left:470px;top:476px"><i></i><u style="width:40px"></u><span>Madeira quente</span></div>
-  <div class="tag" style="left:338px;top:730px"><i></i><u style="width:30px"></u><span>Reboco branco</span></div>
-  <div class="tag" style="left:238px;top:935px"><i></i><u style="width:30px"></u><span>Pedra escura</span></div>
-  <div class="tag" style="left:560px;top:886px"><i></i><u style="width:30px"></u><span>Vidro</span></div>
-  <div class="tag" style="left:800px;top:790px"><i></i><u style="width:20px"></u><span>Alumínio</span></div>
-  <div class="abs" style="left:64px;bottom:150px" data-lock></div>
-  <div class="foot"><div><b>Pergunte-nos pelos acabamentos</b><small>Cidadela, Praia · Imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+<!-- 06 · ficha de materiais -->
+<section class="f" id="f06" style="background:var(--areia);color:var(--carvao)">
+  <div class="a" style="left:0;top:0;width:1080px;height:980px;background:url(../posts-v2/finais/REIS-post-04-materiais.jpg) 50% 60%/cover"></div>
+  <div class="num" style="left:480px;top:295px">1</div><div class="num" style="left:340px;top:510px">2</div><div class="num" style="left:236px;top:715px">3</div><div class="num" style="left:572px;top:668px">4</div><div class="num" style="left:792px;top:696px">5</div>
+  <div class="a s" style="left:56px;top:1012px;font-size:88px">Do que é <span class="i" style="color:var(--terra)">feito.</span></div>
+  <div class="a" style="left:56px;right:56px;top:1128px;border-top:1px solid rgba(30,26,23,.3);padding-top:18px;display:grid;grid-template-columns:repeat(5,1fr);font-size:16px;font-weight:600;white-space:normal">
+    <div><span style="color:var(--terra)">1</span><br>Madeira quente</div><div><span style="color:var(--terra)">2</span><br>Reboco branco</div><div><span style="color:var(--terra)">3</span><br>Pedra escura</div><div><span style="color:var(--terra)">4</span><br>Vidro</div><div><span style="color:var(--terra)">5</span><br>Alumínio</div></div>
+  <div class="a" style="left:56px;bottom:44px" data-lock></div>
+  <div class="a leg" style="left:330px;bottom:50px">Imagem ilustrativa</div>
+  <img class="imo" style="right:56px;bottom:40px" src="../../marca/reis/imoauto-escuro.png">
 </section>
 
-<!-- 07 vista -->
+<!-- 07 · postal: a palavra atrás dos montes -->
 <section class="f" id="f07">
-  <img class="bg" src="../../prompts-gemini/finais/REIS-05-terraco-montes.jpg" style="height:900px;top:450px;filter:sepia(.18) saturate(1.15) brightness(1.02)">
-  <div class="abs" style="left:0;top:0;width:1080px;height:450px;background:var(--carvao)"></div>
-  <div class="shade" style="top:448px;height:170px;background:linear-gradient(180deg,#1E1A17,rgba(30,26,23,0))"></div>
-  <div class="shade bot" style="height:300px"></div>
-  <div class="abs" style="left:64px;top:64px" data-lock></div>
-  <div class="abs serif" style="left:64px;top:170px;font-size:96px">O fim de tarde,<br><em style="color:var(--ambar)">visto de cima.</em></div>
-  <div class="abs" style="left:64px;top:390px;font-size:24px;opacity:.75">A vista do cimo do Edifício Reis: os montes de Praia.</div>
-  <div class="foot"><div><b>Pré-venda aberta</b> · Envie-nos mensagem<small>Cidadela, Praia · Terraço: imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+  <img class="full" src="fundos/b07.jpg">
+  <div class="a s i" style="left:80px;top:250px;font-size:92px;color:#4A2413">Boa tarde,</div>
+  <div class="a s" style="left:0;right:0;top:318px;text-align:center;font-size:500px;letter-spacing:-.02em;color:#FFF8EC">Praia.</div>
+  <img class="full" src="fundos/r07.png">
+  <div class="a" style="left:0;right:0;top:56px;display:flex;justify-content:center;color:var(--carvao)" data-lock></div>
+  <div class="fade" style="bottom:0;height:240px;background:linear-gradient(transparent,rgba(26,18,12,.86))"></div>
+  <div class="a" style="left:56px;bottom:48px;font-size:21px;font-weight:600">A vista do topo do Edifício Reis<div class="leg" style="margin-top:6px">Cidadela · Terraço: imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:48px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
-<!-- 08 maquete -->
+<!-- 08 · os nomes das ruas escritos na maquete -->
 <section class="f" id="f08" style="color:var(--carvao)">
-  <img class="bg" src="../posts-v2/finais/REIS-post-02-maquete.jpg">
-  <div class="shade top" style="height:420px;background:linear-gradient(180deg,rgba(239,230,218,.96) 40%,rgba(239,230,218,0))"></div>
-  <div class="shade bot" style="height:300px;background:linear-gradient(0deg,rgba(239,230,218,.97) 40%,rgba(239,230,218,0))"></div>
-  <div class="abs" style="left:64px;top:60px" data-lock></div>
-  <div class="abs light" style="left:64px;top:160px;font-size:78px">No mapa de Praia,<br><b style="font-weight:700">há um lugar para si.</b></div>
-  <div class="foot"><div><b>Cidadela</b>, rotunda da Av. da Independência<small>Imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-escuro.png"></div>
+  <img class="full" src="../posts-v2/finais/REIS-post-02-maquete.jpg">
+  <div class="a s" style="left:56px;top:150px;font-size:104px;color:#3A2418">Há um lugar<br><span class="i">para si.</span></div>
+  <div class="a up" style="left:152px;top:752px;font-size:27px;color:#6A4A36;transform-origin:left top;transform:rotate(37deg) skewX(12deg);mix-blend-mode:multiply;letter-spacing:.5em">Cidadela</div>
+  <div class="a up" style="left:668px;top:1056px;font-size:15px;color:#6A4A36;transform-origin:left top;transform:rotate(27.5deg) skewX(10deg);mix-blend-mode:multiply">Av. da Independência</div>
+  <div class="a" style="left:56px;top:56px;color:#2A1B12" data-lock></div>
+  <div class="fade" style="bottom:0;height:200px;background:linear-gradient(transparent,rgba(40,28,18,.82))"></div>
+  <div class="a" style="left:56px;bottom:48px;font-size:20px;font-weight:600;color:var(--areia)">Edifício Reis, na rotunda<div class="leg" style="margin-top:6px">Maquete ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:48px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
-<!-- 09 noite -->
+<!-- 09 · uma janela acesa -->
 <section class="f" id="f09">
-  <img class="bg" src="../posts-v2/finais/REIS-post-08-fim-de-tarde.jpg">
-  <div class="shade top" style="height:380px"></div><div class="shade bot" style="height:330px"></div>
-  <div class="abs" style="left:0;right:0;top:60px;display:flex;justify-content:center" data-lock></div>
-  <div class="abs serif" style="left:60px;right:60px;top:170px;font-size:80px;text-align:center">Acender a luz<br>e saber que <em style="color:var(--ambar)">é sua.</em></div>
-  <div class="foot"><div><b>T3 · Lojas · Garagem</b><br>Envie-nos mensagem<small>Cidadela, Praia · Imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+  <img class="full" src="../posts-v2/finais/REIS-post-08-fim-de-tarde.jpg">
+  <svg class="a" style="left:0;top:0" width="1080" height="1350"><defs><radialGradient id="g"><stop offset="0" stop-color="#FFC56B" stop-opacity=".9"/><stop offset="1" stop-color="#FFC56B" stop-opacity="0"/></radialGradient></defs>
+    <path fill="#0B1020" fill-opacity=".5" fill-rule="evenodd" d="M0 0H1080V1350H0Z M645 558H723V637H645Z"/>
+    <ellipse cx="684" cy="598" rx="105" ry="100" fill="url(#g)" style="mix-blend-mode:screen"/>
+    <rect x="645" y="558" width="78" height="79" fill="none" stroke="#FFE3B0" stroke-width="2.5"/>
+    <path d="M684 558V330" stroke="#FFE3B0" stroke-width="2"/></svg>
+  <div class="a s" style="right:70px;top:172px;font-size:66px;text-align:right">Esta luz pode<br><span class="i" style="color:#FFD18A">ser a sua.</span></div>
+  <div class="a" style="left:56px;top:56px" data-lock></div>
+  <div class="fade" style="bottom:0;height:230px;background:linear-gradient(transparent,rgba(12,12,18,.85))"></div>
+  <div class="a" style="left:56px;bottom:48px;font-size:21px;font-weight:600">T3 · Lojas · Garagem<div class="leg" style="margin-top:6px">Pré-venda aberta · Cidadela · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:48px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
-<!-- 10 natal -->
+<!-- 10 · a mensagem vai na etiqueta do presente -->
 <section class="f" id="f10">
-  <img class="bg" src="../posts-v2/finais/REIS-post-09-natal.jpg">
-  <div class="shade top" style="height:470px;background:linear-gradient(180deg,rgba(24,14,10,.92) 30%,rgba(24,14,10,0))"></div>
-  <div class="shade bot" style="height:330px"></div>
-  <div class="abs" style="left:0;right:0;top:56px;display:flex;justify-content:center" data-lock></div>
-  <div class="abs serif" style="left:60px;right:60px;top:160px;font-size:84px;text-align:center">Este Natal,<br>o presente tem <em style="color:var(--ambar)">morada.</em></div>
-  <div class="foot"><div><b>Boas Festas</b> da equipa ImoAuto<br>Pré-venda aberta<small>Imagem ilustrativa</small></div><img class="imo" src="../../marca/reis/imoauto-branco.png"></div>
+  <img class="full" src="fundos/p10.jpg">
+  <div class="a s i" style="left:242px;top:1184px;width:0;height:0"><div class="a" style="transform:translate(-50%,-50%) rotate(45deg);text-align:center;color:#3B2214;font-size:38px;line-height:1.05;mix-blend-mode:multiply"><span class="up" style="font-family:Montserrat;font-style:normal;font-size:11px">Para</span><br>a sua família<br><span class="up" style="font-family:Montserrat;font-style:normal;font-size:11px">De</span><br>Edifício Reis</div></div>
+  <div class="fade" style="top:0;height:400px;background:linear-gradient(rgba(18,10,6,.82) 25%,transparent)"></div>
+  <div class="a s" style="left:56px;top:56px;font-size:96px">Este Natal,<br><span class="i" style="color:#EBC17C">uma morada.</span></div>
+  <div class="a" style="right:56px;top:66px" data-lock></div>
+  <img class="imo" style="right:56px;bottom:44px" src="../../marca/reis/imoauto-branco.png">
+  <div class="a leg" style="right:56px;bottom:20px;font-size:11px">Imagem ilustrativa</div>
 </section>
 
 <script>

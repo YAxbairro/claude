@@ -55,4 +55,5 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 ## Flyers (21 dez. 2026)
 - As referências do cliente (`assets/referencias-estilo/`) são **guia de estilo** (luz, composição, tipografia, tom), nunca para recriar as cenas. As ideias têm de ser próprias do Edifício Reis, com as nossas fotos e renders.
 - O cliente quer flyers desenhados (título + logótipo + composição), não só fotografias. Evitar o ar de "feito por IA" (sem Cormorant com itálico dourado, sem contrastes pesados).
-- Fonte: `campanha/flyers/flyers.html` → `node ferramentas/render_flyers.js`. Tipografia: DM Serif Display + Urbanist. O texto é sempre composto em HTML, nunca gerado por IA.
+- Fonte: `campanha/flyers/flyers.html` → `node ferramentas/render_flyers.js`. Tipografia pedida pelo cliente: **Montserrat** (informação) + **Instrument Serif** (frases de emoção). O texto é sempre composto em HTML, nunca gerado por IA.
+- O cliente não quer texto "colado por cima": cada título tem de fazer parte da imagem (atrás do prédio ou dos montes, nos quadros da sala, na etiqueta do presente, escrito na maquete, num bloco próprio entre fotos).
