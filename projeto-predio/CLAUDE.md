@@ -59,3 +59,4 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 - O cliente não quer texto "colado por cima": cada título tem de fazer parte da imagem (atrás do prédio ou dos montes, nos quadros da sala, na etiqueta do presente, escrito na maquete, num bloco próprio entre fotos).
 - Cada flyer leva a chamada "Pré-venda aberta · Envie-nos mensagem" (ou equivalente); informação útil nunca abaixo de 15 px (lê-se no telemóvel).
 - Retoques de fundo sem IA (cabo no céu, nomes de ruas no mapa): `ferramentas/limpar_fundos.py`.
+- 2.ª série (11 a 21): uma só ideia por flyer, com o texto dentro da cena (asfalto, talão, parede, luz, botões). Calendário e descrições em `campanha/flyers/legendas-serie-2.md`; cenas em `fundos/n*.jpg` (prompts em `prompts/p11..p21.txt`). `node ferramentas/render_flyers.js 12 16` faz só esses números.

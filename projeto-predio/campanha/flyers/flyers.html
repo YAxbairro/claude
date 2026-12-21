@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt"><head><meta charset="utf-8"><title>Flyers · Edifício Reis</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- 11 flyers 1080×1350 (o 01b é a alternativa do 01). Só Montserrat: maiúsculas, contraste por espessura (300 / 800), sem itálico. Cada título faz parte da imagem.
+<!-- 22 flyers 1080×1350 (o 01b é a alternativa do 01; 11 a 21 são a 2.ª série). Só Montserrat: maiúsculas, contraste por espessura (300 / 800), sem itálico. Cada título faz parte da imagem.
      Render: node ferramentas/render_flyers.js -->
 <style>
 :root{--areia:#F1E9DD;--carvao:#1E1A17;--terra:#A9522E;--oliva:#666B45;--grafite:#383634}
@@ -188,12 +188,178 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
   <img class="imo" style="right:56px;bottom:52px" src="../../marca/reis/imoauto-branco.png">
 </section>
 
+<!-- ===== 2.ª série (11–21): cada peça tem uma só ideia ===== -->
+<!-- 11 · o T é a sala, o 3 são três quartos -->
+<section class="f" id="f11">
+  <img class="full" src="fundos/n11.jpg">
+  <div class="a" style="left:0;right:0;top:52px;display:flex;justify-content:center" data-lock></div>
+  <div class="t" style="left:90px;top:338px;font-size:47px"><span class="l">No T <b style="font-weight:800">vive-se</b></span></div>
+  <div class="t" style="left:578px;top:338px;font-size:47px"><span class="l">No 3 <b style="font-weight:800">dorme-se</b></span></div>
+  <div class="fade" style="bottom:0;height:420px;background:linear-gradient(transparent,rgba(58,22,9,.6))"></div>
+  <div class="t" data-w="640" style="left:88px;width:640px;top:1002px"><span class="l">Três quartos</span><span class="b">todos seus</span></div>
+  <div class="foot" style="left:88px">Casas T3 na Cidadela · Pré-venda aberta · Envie-nos mensagem<div class="leg">Imagem ilustrativa, não é a planta da casa</div></div>
+  <img class="imo" style="right:88px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 12 · o prédio é a peça que ganha o jogo -->
+<section class="f" id="f12">
+  <img class="full" src="fundos/n12.jpg">
+  <div class="t c" data-w="920" style="left:80px;width:920px;top:144px;color:#F6E7D4;line-height:.98"><span class="l">Xeque-mate</span><span class="b">à renda</span></div>
+  <img class="full" src="fundos/n12r.png">
+  <div class="a" style="left:0;right:0;top:48px;display:flex;justify-content:center" data-lock></div>
+  <div class="fade" style="bottom:0;height:240px;background:linear-gradient(transparent,rgba(24,12,6,.92))"></div>
+  <div class="foot">A próxima jogada é sua · Envie-nos mensagem<div class="leg">Casas T3 na Cidadela · Pré-venda aberta · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 13 · numa casa arrendada não se risca a parede -->
+<section class="f" id="f13">
+  <img class="full" src="fundos/n13.jpg">
+  <div class="t" data-w="820" style="left:72px;width:820px;top:150px;color:#4B4139;mix-blend-mode:multiply"><span class="l">Nesta parede</span><span class="b">pode riscar</span></div>
+  <svg class="a" style="left:0;top:0;mix-blend-mode:multiply;filter:url(#lapis)" width="1080" height="1350" font-family="Montserrat" fill="#4B4139" stroke-linecap="round">
+    <defs><filter id="lapis" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+    <g stroke="#4B4139" stroke-width="4"><path d="M440 621l216-3"/><path d="M500 694l150 2"/><path d="M500 771l140-2"/><path d="M500 853l132 1"/><path d="M500 943l120-2"/><path d="M500 1042l108 2"/></g>
+    <g font-size="30" font-weight="500" text-anchor="end"><text x="480" y="705">5 ANOS</text><text x="480" y="781">4 ANOS</text><text x="480" y="864">3 ANOS</text><text x="480" y="953">2 ANOS</text><text x="480" y="1053">1 ANO</text></g>
+    <text x="420" y="640" font-size="54" font-weight="800" text-anchor="end">6 ANOS</text>
+  </svg>
+  <div class="a" style="left:72px;top:60px;color:var(--carvao)" data-lock></div>
+  <div class="fade" style="bottom:0;height:270px;background:linear-gradient(transparent,rgba(30,20,12,.88))"></div>
+  <div class="foot" style="left:72px">Porque é sua · Pré-venda aberta · Envie-nos mensagem<div class="leg">Casas T3 na Cidadela · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 14 · o recibo de um ano de renda -->
+<section class="f" id="f14">
+  <img class="full" src="fundos/n14.jpg" style="transform:scaleX(1.36)">
+  <div class="a rec" style="left:276px;width:528px;top:60px;mix-blend-mode:multiply;color:#2A2522;text-transform:uppercase">
+    <div style="font-size:47px;font-weight:300;text-align:center;line-height:1">Recibo do ano</div>
+    <div style="font-size:112px;font-weight:800;text-align:center;letter-spacing:-.02em;line-height:1.02;margin-bottom:16px">2026</div>
+    <div id="meses"></div>
+    <div class="r" style="border-top:3px dashed #2A2522;margin-top:12px;padding-top:14px;font-size:30px"><span>Rendas pagas</span><b>12</b></div>
+    <div class="r" style="font-size:44px;font-weight:800;align-items:center;margin-top:2px"><span>Casas suas</span><b style="font-size:124px;line-height:1">0</b></div>
+    <svg id="barras" width="528" height="62" style="display:block;margin-top:6px"></svg>
+    <div style="font-size:21px;font-weight:600;text-align:center;letter-spacing:.12em;margin-top:12px">Obrigado, volte sempre</div>
+  </div>
+  <div class="a" style="left:56px;bottom:44px" data-lock></div>
+  <div class="a" style="left:310px;bottom:46px;font-size:22px;font-weight:600">Em 2027, pague a sua<div class="leg" style="margin-top:6px">Casas T3 na Cidadela · Pré-venda aberta · Envie-nos mensagem</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 15 · botões do elevador: escolha o piso -->
+<section class="f" id="f15">
+  <img class="full" src="fundos/n15.jpg">
+  <div class="t" data-w="700" style="left:56px;width:700px;top:92px;color:#F3DCC0;text-shadow:0 2px 0 rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.25)"><span class="l">Em que piso</span><span class="b">quer viver?</span></div>
+  <div id="pisos" style="color:#F3DCC0"></div>
+  <div class="a" style="right:56px;top:60px" data-lock></div>
+  <div class="a" style="right:56px;bottom:46px;text-align:right;font-size:22px;font-weight:600"><img src="../../marca/reis/imoauto-branco.png" style="height:48px;margin-bottom:20px"><br>Comente 1, 2, 3 ou 4<div class="leg" style="margin-top:6px">Pré-venda aberta · Envie-nos mensagem</div><div class="leg" style="margin-top:4px">Cidadela, Praia · Imagem ilustrativa</div></div>
+</section>
+
+<!-- 16 · o bidon da emigração leva uma casa -->
+<section class="f" id="f16">
+  <img class="full" src="fundos/n16.jpg">
+  <div class="t c" data-w="900" style="left:90px;width:900px;top:134px;color:#4A2716;mix-blend-mode:multiply"><span class="l">Desta vez, mande</span><span class="b">uma casa</span></div>
+  <img class="full" src="fundos/n16r.png">
+  <svg class="a" style="left:0;top:0;filter:url(#lapis)" width="1080" height="1350" font-family="Montserrat" fill="#F1E9DD" text-anchor="middle" opacity=".93"><path id="b1" d="M430 926Q590 944 750 926" fill="none"/><path id="b2" d="M420 1004Q590 1024 760 1004" fill="none"/><path id="b3" d="M420 1054Q590 1074 760 1054" fill="none"/>
+    <text font-size="24" font-weight="500" letter-spacing="5"><textPath href="#b1" startOffset="50%">DESTINO</textPath></text><text font-size="76" font-weight="800"><textPath href="#b2" startOffset="50%">PRAIA</textPath></text><text font-size="33" font-weight="500" letter-spacing="2.5"><textPath href="#b3" startOffset="50%">CABO VERDE</textPath></text></svg>
+  <div class="a" style="left:0;right:0;top:52px;display:flex;justify-content:center;color:#3A2418" data-lock></div>
+  <div class="fade" style="bottom:0;height:230px;background:linear-gradient(transparent,rgba(24,14,8,.92))"></div>
+  <div class="foot">Para quem vive fora e quer voltar · Envie-nos mensagem<div class="leg">Casas T3 na Cidadela · Pré-venda aberta · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 17 · a frase é a sombra dentro da luz da janela -->
+<section class="f" id="f17">
+  <img class="full" src="fundos/n17.jpg">
+  <div class="a" style="left:0;top:0;width:1080px;height:1350px;transform-origin:140px 0;transform:skewY(11.3deg);mix-blend-mode:multiply;color:#8A6238;filter:blur(1px)">
+    <div class="t" data-w="596" style="left:184px;width:596px;top:480px"><span class="l">O sol já</span><span class="b">se mudou</span></div>
+    <div class="t" data-w="620" style="left:176px;width:620px;top:888px"><span class="b">Só falta a sua família</span></div>
+  </div>
+  <div class="a" style="left:56px;top:56px;color:#3A2A1C" data-lock></div>
+  <div class="fade" style="bottom:0;height:230px;background:linear-gradient(transparent,rgba(40,24,12,.85))"></div>
+  <div class="foot">Pré-venda aberta · Envie-nos mensagem<div class="leg">Casas T3 no Edifício Reis, Cidadela · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 18 · pintado no asfalto da avenida -->
+<section class="f" id="f18">
+  <img class="full" src="fundos/n18.jpg">
+  <svg width="0" height="0" style="position:absolute"><filter id="tinta" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".22 .3" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.75"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+  <div class="a" data-quad="64,846 1016,724 1056,1010 24,1240" style="left:0;top:0;width:1000px;height:560px;opacity:.9;color:#F4F0E8"><div style="filter:url(#tinta);width:1000px;height:560px"><div class="t" data-w="1000" data-h="270" style="left:0;top:0;width:1000px"><span class="l" style="font-weight:500">Abrande</span></div><div class="t" data-w="1000" data-h="250" style="left:0;top:310px;width:1000px"><span class="b">Chegou a casa</span></div></div></div>
+  <div class="fade" style="top:0;height:170px;background:linear-gradient(rgba(30,26,34,.5),transparent)"></div>
+  <div class="a" style="left:0;right:0;top:44px;display:flex;justify-content:center" data-lock></div>
+  <div class="fade" style="bottom:0;height:190px;background:linear-gradient(transparent,rgba(22,18,22,.85))"></div>
+  <div class="foot">Av. da Independência, Cidadela · Envie-nos mensagem<div class="leg">Casas T3 · Pré-venda aberta · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 19 · corte do prédio: cada piso é um verbo -->
+<section class="f" id="f19" style="background:#E9DFD0;color:var(--carvao)">
+  <div class="t" data-w="560" style="left:56px;width:560px;top:44px"><span class="l">Um prédio</span><span class="b">seis verbos</span></div>
+  <div class="a" style="right:56px;top:64px" data-lock></div>
+  <div class="a" style="left:0;right:0;top:1050px;bottom:0;background:var(--terra)"></div>
+  <div id="corte"></div>
+  <div class="foot" style="color:var(--areia)">Casas T3, lojas e garagem · Envie-nos mensagem<div class="leg">Cidadela, Praia · Pré-venda aberta · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 20 · passagem de ano: doze passas, uma é uma casa (publicar a 31 de dezembro) -->
+<section class="f" id="f20">
+  <img class="full" src="fundos/n20.jpg">
+  <div class="t c" data-w="540" data-cy="700" style="left:268px;width:540px;color:#2B2320;mix-blend-mode:multiply"><span class="l">Doze desejos</span><span class="b" style="color:#8C3F1F">um tem morada</span></div>
+  <div class="a" style="left:0;right:0;top:56px;display:flex;justify-content:center" data-lock></div>
+  <div class="a up" style="left:0;right:0;top:1128px;text-align:center;font-size:24px;color:#F3DCC0">Feliz ano novo</div>
+  <div class="fade" style="bottom:0;height:210px;background:linear-gradient(transparent,rgba(10,14,28,.95) 55%)"></div>
+  <div class="foot">Pré-venda aberta · Envie-nos mensagem<div class="leg">Casas T3 na Cidadela · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-branco.png">
+</section>
+
+<!-- 21 · Dia de Reis: a surpresa do bolo-rei (publicar a 6 de janeiro) -->
+<section class="f" id="f21" style="color:#3A2418">
+  <img class="full" src="fundos/n21.jpg">
+  <div class="t c" data-w="800" style="left:140px;width:800px;top:44px;mix-blend-mode:multiply;line-height:1"><span class="l">Há Reis que</span><span class="b">trazem chaves</span></div>
+  <div class="a" style="left:433px;width:200px;top:606px;text-align:center;text-transform:uppercase;mix-blend-mode:multiply"><div style="font-size:120px;font-weight:800;line-height:1">6</div><div style="font-size:21px;font-weight:600;letter-spacing:.2em;padding-left:.2em">Janeiro</div></div>
+  <div class="a" style="left:56px;bottom:50px" data-lock></div>
+  <div class="a" style="left:330px;bottom:48px;font-size:22px;font-weight:600">Feliz Dia de Reis · Envie-nos mensagem<div class="leg" style="margin-top:6px;opacity:.85">Casas T3 na Cidadela · Pré-venda aberta · Imagem ilustrativa</div></div>
+  <img class="imo" style="right:56px;bottom:46px" src="../../marca/reis/imoauto-escuro.png">
+</section>
+
+<style>
+.rec .r{display:flex;justify-content:space-between;align-items:baseline}
+.rec .m{font-size:27px;font-weight:500;line-height:1.62}
+.num2{position:absolute;text-align:right;font-size:76px;line-height:1;font-weight:300}
+.piso{position:absolute;overflow:hidden}
+</style>
+<script>
+document.getElementById('meses').innerHTML='Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro'.split(',').map(m=>'<div class="r m"><span>'+m+'</span><span style="font-weight:300">Renda</span></div>').join('');
+{let x=0,o='',k=7;while(x<528){k=(k*37+11)%97;const w=2+k%6,g=3+k%5;o+='<rect x="'+x+'" width="'+w+'" height="62" fill="#2A2522"/>';x+=w+g;}document.getElementById('barras').innerHTML=o;}
+{const y=[419,583,749,914,1080,1243],n=['4','3','2','1','0','−1'];let o=n.map((v,i)=>'<div class="num2" style="left:300px;width:140px;top:'+(y[i]-38)+'px;'+(i==1?'font-weight:800;color:#FFC777':'')+'">'+v+'</div>').join('');
+o+='<div class="a" style="left:56px;top:395px;width:3px;height:545px;background:#F3DCC0;opacity:.6"></div>';
+const L=(t,s,yy,x)=>'<div class="a" style="left:'+x+'px;top:'+(yy-28)+'px"><div style="font-size:30px;font-weight:800;text-transform:uppercase">'+t+'</div><div class="leg" style="font-size:17px;opacity:.85">'+s+'</div></div>';
+o+=L('Casas T3','Três por piso',666,82)+L('Lojas','Rés-do-chão',1080,56)+L('Garagem','Com elevador',1243,56);document.getElementById('pisos').innerHTML=o;}
+{const R='../../assets/renders-originais/',G='../../assets/gerado/';
+const P=[['4','Acordar',R+'C-terra-quarto-01.jpg','50% 66%','#8C5230',0],['3','Brincar',G+'lifestyle-sala-familia.jpg','50% 46%','#F7F2EA',1],['2','Cozinhar',R+'C-terra-cozinha-L.jpg','60% 66%','#666B45',0],['1','Jantar',R+'B-grafite-jantar.jpg','70% 62%','#8C5230',1],['0','Vender',G+'loja-ocupada.jpg','50% 55%','#383634',0],['−1','Estacionar',G+'garagem-limpa.jpg','50% 52%','#1E1A17',1]];
+let y=268,o='<div class="a" style="left:118px;top:'+(y-16)+'px;width:860px;height:28px;background:#FFFDF8;box-shadow:0 10px 30px rgba(60,40,20,.25)"></div>';y+=12;
+P.forEach((p,i)=>{const h=i==4?146:i==5?142:142,W=824,w=500,b=W-w,x0=136,dark=p[4]!='#F7F2EA';
+ o+='<div class="a" style="left:118px;top:'+y+'px;width:860px;height:'+(h+12)+'px;background:'+(i>4?'#6E6A66':'#FFFDF8')+'"></div>';
+ if(i<4)o+='<div class="a" style="left:978px;top:'+(y+h)+'px;width:46px;height:12px;background:#FFFDF8"></div><div class="a" style="left:978px;top:'+(y+h-40)+'px;width:44px;height:40px;background:rgba(150,185,180,.4);border-top:4px solid #383634;border-right:3px solid #383634"></div>';
+ const xi=p[5]?x0+b:x0,xb=p[5]?x0:x0+w;
+ o+='<div class="piso" style="left:'+xi+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;background:url('+p[2]+') '+p[3]+'/cover;box-shadow:inset 0 10px 22px rgba(0,0,0,.28)"></div>';
+ o+='<div class="piso" style="left:'+xb+'px;top:'+y+'px;width:'+b+'px;height:'+h+'px;background:'+p[4]+'"></div><div class="t" data-w="'+(b-52)+'" data-cy="'+(y+h/2)+'" style="left:'+(xb+26)+'px;width:'+(b-52)+'px;color:'+(dark?'#F6EEE2':'#1E1A17')+'"><span class="b">'+p[1]+'</span></div>';
+ o+='<div class="num2" style="left:20px;width:78px;top:'+(y+h/2-26)+'px;font-size:52px;color:'+(i>4?'#F1E9DD':'#1E1A17')+'">'+p[0]+'</div>';
+ y+=h+12;});
+document.getElementById('corte').innerHTML=o;}
+</script>
+
 <script>
 const s=document.getElementById('sym').innerHTML;
 // cada linha do título é ajustada à mesma largura: o bloco fica justificado e a hierarquia vem do tamanho e da espessura
 Promise.all(['300','800'].map(w=>document.fonts.load(w+' 100px Montserrat','AÃÉÍ'))).then(()=>{
-  document.querySelectorAll('.t[data-w]').forEach(t=>{const W=+t.dataset.w;t.querySelectorAll('span').forEach(sp=>{sp.style.fontSize='100px';sp.style.fontSize=(100*W/sp.getBoundingClientRect().width*(sp.closest('[style*=rotate]')?.99:1))+'px';});if(t.dataset.cy)t.style.top=(t.dataset.cy-t.offsetHeight/2)+'px';});
+  document.querySelectorAll('.t[data-w]').forEach(t=>{const W=+t.dataset.w;t.querySelectorAll('span').forEach(sp=>{sp.style.fontSize='100px';sp.style.fontSize=(100*W/sp.getBoundingClientRect().width*(sp.closest('[style*=rotate]')?.99:1))+'px';});if(t.dataset.cy)t.style.top=(t.dataset.cy-t.offsetHeight/2)+'px';if(t.dataset.h){const c=t.querySelector('span');t.style.transformOrigin='0 0';const f=parseFloat(c.style.fontSize);t.style.lineHeight=.72;t.style.transform='scaleY('+t.dataset.h/(f*.72)+')';}});
 });
+// projeta um bloco em 4 cantos (TL TR BR BL)
+document.querySelectorAll('[data-quad]').forEach(e=>{const w=parseFloat(e.style.width),h=parseFloat(e.style.height),[a,b,c,d]=e.dataset.quad.split(' ').map(p=>p.split(',').map(Number));
+  const dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],dy2=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],D=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/D,i=(dx1*sy-sx*dy1)/D;
+  e.style.transformOrigin='0 0';e.style.transform='matrix3d('+[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+i*d[0])/h,(d[1]-a[1]+i*d[1])/h,0,i/h,0,0,1,0,a[0],a[1],0,1].join(',')+')';});
 document.querySelectorAll('[data-lock]').forEach(e=>e.insertAdjacentHTML('beforeend','<div class="lock">'+s+'<div><div class="e">EDIFÍCIO</div><div class="w">REIS</div></div></div>'));
 </script>
 </body></html>
