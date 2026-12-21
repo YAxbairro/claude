@@ -57,3 +57,5 @@ Edifício BRAVA: 12 T3 (4 pisos × 3 casas), lojas no rés-do-chão e garagem co
 - O cliente quer flyers desenhados (título + logótipo + composição), não só fotografias. Evitar o ar de "feito por IA" (sem Cormorant com itálico dourado, sem contrastes pesados).
 - Fonte: `campanha/flyers/flyers.html` → `node ferramentas/render_flyers.js`. Tipografia aprovada: **só Montserrat**, títulos em MAIÚSCULAS, contraste por espessura (300 / 800). Nunca misturar itálico com normal nem usar serifas (o cliente vê isso como "ar de IA"). O texto é sempre composto em HTML, nunca gerado por IA.
 - O cliente não quer texto "colado por cima": cada título tem de fazer parte da imagem (atrás do prédio ou dos montes, nos quadros da sala, na etiqueta do presente, escrito na maquete, num bloco próprio entre fotos).
+- Cada flyer leva a chamada "Pré-venda aberta · Envie-nos mensagem" (ou equivalente); informação útil nunca abaixo de 15 px (lê-se no telemóvel).
+- Retoques de fundo sem IA (cabo no céu, nomes de ruas no mapa): `ferramentas/limpar_fundos.py`.
