@@ -1,0 +1,95 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&display=swap" rel="stylesheet">
+<!-- "O recibo": vídeo 1080×1920 só com código (sem IA paga). seek(t) desenha o instante t; ferramentas/render_video.js grava. -->
+<style>
+:root{--areia:#F1E9DD;--carvao:#1E1A17;--terra:#A9522E;--luz:#C8A46A}
+*{margin:0;box-sizing:border-box}body{background:#000;font-family:Montserrat,sans-serif}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#B4502A;color:#2A2522;text-transform:uppercase}
+.a{position:absolute}.c{left:0;top:0;width:1080px;height:1920px}
+#cena{transform-origin:0 0}
+#saida{left:-200px;top:-400px;width:1480px;height:1842px;overflow:hidden} /* o papel nasce na ranhura, y=1442 */
+.papel{left:350px;width:780px;background:url(img/papel.jpg) 0 0/780px 1560px;padding:0 56px}
+.sombra{left:350px;width:780px;background:#3d1206;opacity:.5;filter:blur(5px)}
+.r{position:absolute;left:56px;width:668px;display:flex;justify-content:space-between;font-size:42px;line-height:64px}
+.r b{font-weight:500}.r i{font-style:normal;font-weight:300}
+#maq{left:70px;top:1440px;width:940px;height:900px;border-radius:44px 44px 0 0;background:linear-gradient(#36302b,#1E1A17 120px);box-shadow:30px 26px 0 rgba(61,18,6,.38)}
+#ranhura{left:128px;top:1432px;width:824px;height:26px;border-radius:13px;background:#0c0a09}
+#labio{left:108px;top:1447px;width:864px;height:26px;border-radius:0 0 14px 14px;background:#4a423b}
+#ecra{left:150px;top:1512px;width:780px;height:138px;border-radius:20px;background:#0d0b0a;color:var(--luz);display:flex;justify-content:space-between;align-items:center;padding:0 38px}
+.tit{left:0;width:1080px;text-align:center;color:var(--carvao);white-space:nowrap;line-height:1}
+#p2{left:110px;width:860px;height:900px;background:url(img/papel.jpg) 0 0/860px 1720px}
+</style></head><body><div id="v">
+<div class="a c" id="cena">
+  <div class="a" style="left:-300px;top:-600px;width:1680px;height:3000px;filter:saturate(.95) brightness(.97);background:url(img/fundo.jpg) 0 0/100% 100%"></div>
+  <div class="a" id="perg" style="left:196px;width:760px;top:610px;color:var(--areia);white-space:nowrap;line-height:1.04"><div style="overflow:hidden"><div id="q1" style="font-weight:300;font-size:99px;line-height:1.22">O que ficou</div></div><div style="overflow:hidden"><div id="q2" style="font-weight:800;font-size:77px;line-height:1.2">da sua renda?</div></div></div>
+  <div class="a" id="saida"><div class="a sombra" id="som"></div><div class="a papel" id="pap"></div></div>
+  <div class="a" id="maq"></div><div class="a" id="labio"></div>
+  <div class="a" id="ecra"><span style="font-weight:300;font-size:46px" id="et">Rendas</span><span style="font-weight:800;font-size:92px;line-height:1" id="cont">00</span></div>
+  <div class="a" id="led" style="left:535px;top:1690px;width:12px;height:12px;border-radius:50%;background:var(--luz)"></div>
+</div>
+<div class="a c" id="casa" style="visibility:hidden"><div class="a c" id="foto" style="background:url(../obra-casa/img/03-depois.jpg) 0 0/1080px 1920px;transform-origin:50% 48%"></div>
+  <div class="a tit" style="top:196px;height:112px;overflow:hidden;font-size:96px;font-weight:300;padding-top:8px"><div id="t1">Em 2027</div></div>
+  <div class="a tit" style="top:304px;height:136px;overflow:hidden;font-size:132px;font-weight:800;color:var(--terra)"><div id="t2">Pague a sua</div></div>
+  <div class="a" id="s2" style="left:138px;width:860px;height:900px;background:#140d08;opacity:.42;filter:blur(7px)"></div>
+  <div class="a" id="p2">
+    <div class="a" style="left:56px;top:34px;width:748px;height:150px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800;font-size:66px">Casas suas</span><span class="a" id="cxum" style="right:0;top:0;width:150px;height:150px;overflow:hidden"></span></div>
+    <div class="a" style="left:56px;top:192px;width:748px;border-top:4px dashed #2A2522"></div>
+    <div class="a" style="left:56px;top:214px;display:flex;align-items:center;gap:20px"><svg width="67" height="80" viewBox="-4 -4 108 128"><g fill="#1E1A17" stroke="#1E1A17" stroke-width="4" stroke-linejoin="round"><polygon points="0,60 50,10 92,10 92,50 70,50 70,32 38,32 38,72 0,110"/><rect x="70" y="58" width="22" height="4"/><rect x="70" y="70" width="22" height="4" fill="#C8A46A" stroke="#C8A46A"/><rect x="70" y="82" width="22" height="4"/></g></svg><div style="font-size:30px;font-weight:300;line-height:1">Edifício<div style="font-weight:800;font-size:56px;line-height:.98">Reis</div></div></div>
+    <img class="a" src="../../../marca/reis/imoauto-escuro.png" style="right:56px;top:214px;height:80px;mix-blend-mode:multiply">
+    <div class="a" style="left:56px;top:312px;width:748px;font-size:33px;line-height:1.3;white-space:nowrap"><span style="font-weight:300">Casas T3 na Cidadela, Praia</span><br><span style="font-weight:800;color:var(--terra);font-size:31px">Pré-venda aberta · Envie-nos mensagem</span></div>
+    <div class="a" style="left:56px;top:410px;font-size:22px;font-weight:500;text-transform:none;opacity:.8">Imagem ilustrativa</div>
+  </div>
+</div>
+</div><script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,d)=>cl((t-a)/d),out=x=>1-Math.pow(1-x,3),out5=x=>1-Math.pow(1-x,5),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,mix=(a,b,k)=>a+(b-a)*k;
+const M=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const SAI=1442,ALT=1530,Z0=`M343 -14Q253 -14 183.5 29.0Q114 72 74.0 153.0Q34 234 34 350Q34 466 74.0 547.0Q114 628 183.5 671.0Q253 714 343 714Q432 714 501.5 671.0Q571 628 611.0 547.0Q651 466 651 350Q651 234 611.0 153.0Q571 72 501.5 29.0Q432 -14 343 -14Z`,
+ FURO=[[343,148],[375,148,399.5,168],[424,188,438,232.5],[452,277,452,350],[452,424,438,468],[424,512,399.5,532],[375,552,343,552],[311,552,286.5,532],[262,512,247.5,468],[233,424,233,350],[233,277,247.5,232.5],[262,188,286.5,168],[311,148,343,148]];
+const furo=(f)=>FURO.map((q,i)=>{const o=[];for(let j=0;j<q.length;j+=2){const r=f(q[j],q[j+1]);o.push(r[0].toFixed(2),r[1].toFixed(2));}return (i?'Q':'M')+o.join(' ');}).join('')+'Z';
+// zero grande: 0,24 px por unidade; centro do furo (342.5,350)
+const K0=.24,ZX=56+668-651*K0,ZY=1338; // origem do glifo no papel (linha de base)
+let bar='',bx=0,sd=5;while(bx<668){sd=(sd*7919+13)%9973;const w=3+sd%4*2.6,g=3+(sd>>3)%4*2.4;if(bx+w<=668)bar+=`<rect x="${bx.toFixed(1)}" width="${w.toFixed(1)}" height="66"/>`;bx+=w+g;}
+$('pap').innerHTML=`<div class="a" style="left:0;width:780px;text-align:center;top:52px;font-size:58px;font-weight:300;line-height:1">Recibo do ano</div>
+<div class="a" style="left:0;width:780px;text-align:center;top:112px;font-size:158px;font-weight:800;line-height:1;letter-spacing:-.02em">2026</div>`
++M.map((m,i)=>`<div class="r" style="top:${292+i*64}px"><b>${m}</b><i>Renda</i></div>`).join('')
++`<div class="a" style="left:56px;width:668px;top:1072px;border-top:4px dashed #2A2522"></div>
+<div class="r" style="top:1088px"><i>Rendas pagas</i><b style="font-weight:800">12</b></div>
+<div class="a" style="left:56px;top:1214px;font-size:66px;font-weight:800;line-height:1">Casas suas</div>
+<svg class="a" style="left:0;top:0;overflow:visible" width="1" height="1"><path fill="#2A2522" fill-rule="evenodd" transform="translate(${ZX} ${ZY}) scale(${K0} ${-K0})" d="${Z0+furo((x,y)=>[x,y])}"/></svg>
+<svg class="a" style="left:56px;top:1372px" width="668" height="66" fill="#2A2522">${bar}</svg>
+<div class="a" style="left:0;width:780px;text-align:center;top:1454px;font-size:31px;font-weight:600;letter-spacing:.12em;line-height:1">Obrigado, volte sempre</div>`;
+$('cxum').innerHTML=`<span class="a" id="z2" style="right:0;top:0;font-weight:800;font-size:176px;line-height:150px">0</span><span class="a" id="u2" style="right:0;top:0;font-weight:800;font-size:176px;line-height:150px;color:var(--terra)">1</span>`;
+const serra=(w,h)=>{let s='';const n=Math.round(w/20);for(let i=0;i<=n;i++)s+=`${(i*w/n).toFixed(1)}px ${i%2?0:9}px,`;return `polygon(${s}${w}px ${h}px,0px ${h}px)`;};
+$('pap').style.height=$('som').style.height=ALT+60+'px';$('pap').style.clipPath=serra(780,ALT+60);$('p2').style.clipPath=serra(860,900);
+// quanto papel já saiu: [instante, comprimento, duração do avanço]
+const TM=M.map((_,i)=>i<3?1.2+i*.6:3+(i-3)*.3),AV=[[-1,170,.1],[.45,286,.4],...TM.map((a,i)=>[a,292+(i+1)*64,i<3?.3:.2]),[5.9,1160,.3],[6.8,1362,.9],[8.4,1512,.5]];
+const TZ=7.7,TV=9.6,DV=1.5,TB=TV+DV; // o zero assenta; começa o mergulho; chegada
+window.EV={TM,AV,TZ,TV,DV,TB};window.DUR=16.2;
+const sai=t=>{let l=170;for(let i=1;i<AV.length;i++){const [a,b,d]=AV[i],q=p(t,a,d);if(q>0){const n=i>AV.length-3?Math.round(d/.05):4;l=mix(AV[i-1][1],b,q>=1?1:(Math.floor(q*n)+out(q*n%1))/n);}}return l;};
+window.seek=t=>{
+ const l=sai(t),y=SAI-l;$('pap').style.top=y+400+'px';$('som').style.top=y+400+16+'px';$('som').style.left='376px';
+ const ult=AV.filter(a=>t>=a[0]&&t<a[0]+a[2]).length,trem=ult?Math.sin(t*190)*1.3:0;
+ // câmara
+ const z1=mix(1.2,1,io(p(t,1.6,3.9))),dz=t-TZ,b=dz>=0?Math.exp(-dz*5)*.05:0,sh=dz>=0&&dz<.5?Math.cos(dz*46)*Math.exp(-dz*10)*14:0;
+ let s=z1*(1+b),fx=540,fy=1290,X=540,Y=mix(1290,1290,1); 
+ const cx=150+ZX+342.5*K0,cy=y+ZY-350*K0,v=p(t,TV,DV);
+ let tx=X-fx*s+trem,ty=Y-fy*s+sh;
+ if(v>0){const e=v<1?Math.pow(v,1.7):1,S=Math.exp(Math.log(48)*e),q=io(cl(v*1.5));const px=mix(cx,540,q),py=mix(cy,960,q);s=S;tx=px-cx*S;ty=py-cy*S;}
+ $('cena').style.transform=`matrix(${s},0,0,${s},${tx},${ty})`;$('cena').style.visibility=v>=1?'hidden':'visible';
+ const a1=out5(p(t,-.7,.6)),a2=out5(p(t,-.55,.7));$('q1').style.transform=`translateY(${(1-a1)*125}px)`;$('q2').style.transform=`translateY(${(1-a2)*110}px)`;
+ // visor
+ const n=TM.filter(a=>t>=a+.1).length,fimc=t>=TZ;$('cont').textContent=fimc?'0':String(n).padStart(2,'0');$('et').textContent=fimc?'Casas suas':'Rendas';
+ $('led').style.opacity=ult&&Math.sin(t*60)>0?1:.25;
+ // o prédio aparece dentro do zero
+ const c=$('casa');c.style.visibility=v>0?'visible':'hidden';
+ if(v>0){const ox=150+ZX,oy=y+ZY;c.style.clipPath=v<1?`path('${furo((gx,gy)=>[(ox+gx*K0)*s+tx,(oy-gy*K0)*s+ty])}')`:'none';c.style.opacity=cl(v*9);
+  const zf=mix(1.0,1.045,cl((t-TB)/5)),in0=Math.min(1,Math.max(mix(.16,1,Math.pow(v,1.5)),1.12*Math.max(112*K0*s/540,204*K0*s/920)));
+  const q=io(cl(v*1.5));$('foto').style.transform=v<1?`translate(${(cx-540)*(1-q)}px,${(cy-920)*(1-q)}px) scale(${in0})`:`scale(${zf})`;}
+ const e1=out5(p(t,TB+.1,.7)),e2=out5(p(t,TB+.3,.7));$('t1').style.transform=`translateY(${(1-e1)*130}px)`;$('t2').style.transform=`translateY(${(1-e2)*150}px)`;
+ // o novo recibo
+ const k=p(t,TB+.9,.9),N=15,l2=448*(k>=1?1:(Math.floor(k*N)+out(k*N%1))/N)+160*(k>0?1:0)*cl(k*3);$('p2').style.top=$('s2').style.top=1920-l2+'px';$('s2').style.top=1920-l2+14+'px';$('p2').style.visibility=$('s2').style.visibility=k>0?'visible':'hidden';
+ const g=io(p(t,TB+2.1,.4));$('z2').style.transform=`translateY(${-g*160}px)`;$('u2').style.transform=`translateY(${(1-g)*160}px)`;
+};
+window.ready=Promise.all(['300','500','600','800'].map(w=>document.fonts.load(w+' 100px Montserrat','AÃÉÍ'))).then(async()=>{
+ await Promise.all(['img/papel.jpg','img/fundo.jpg','../obra-casa/img/03-depois.jpg','../../../marca/reis/imoauto-escuro.png'].map(n=>{const i=new Image();i.src=n;window['_'+n]=i;return i.decode();}));seek(0);return [...document.fonts].filter(f=>f.status=='loaded').map(f=>f.weight).join();});
+</script></body></html>
