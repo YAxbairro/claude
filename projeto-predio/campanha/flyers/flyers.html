@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt"><head><meta charset="utf-8"><title>Flyers · Edifício Reis</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- 10 flyers 1080×1350. Montserrat (informação) + Instrument Serif (emoção). Cada título faz parte da imagem.
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- 10 flyers 1080×1350. Só Montserrat: maiúsculas, contraste por espessura (300 / 800), sem itálico. Cada título faz parte da imagem.
      Render: node ferramentas/render_flyers.js -->
 <style>
 :root{--areia:#F1E9DD;--carvao:#1E1A17;--terra:#A9522E;--oliva:#666B45;--grafite:#383634}
@@ -10,8 +10,12 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 .f{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--carvao);color:var(--areia)}
 .full{position:absolute;left:0;top:0;width:1080px;height:1350px;object-fit:cover;display:block}
 .a{position:absolute;white-space:nowrap}
-.s{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95}
-.i{font-style:italic}
+.t{position:absolute;text-transform:uppercase;line-height:1.02}
+.t span{display:block;white-space:nowrap;width:max-content}
+.t .l{font-weight:300;letter-spacing:.01em}
+.t .b{font-weight:800;letter-spacing:-.015em}
+.t.c span{margin:0 auto}
+.t.r span{margin-left:auto}
 .up{text-transform:uppercase;letter-spacing:.22em;font-weight:600}
 .lock{display:flex;align-items:center;gap:14px}
 .lock svg{width:32px}
@@ -30,8 +34,7 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 <section class="f" id="f01" style="background:var(--areia)">
   <div class="a" style="left:0;top:0;width:1080px;height:590px;background:url(../../prompts-gemini/img/DSC05294-antes.jpg) 50% 30%/cover"></div>
   <div class="a" style="left:0;top:760px;width:1080px;height:590px;background:url(../../prompts-gemini/finais/REIS-06-predio-perto.jpg) 50% 30%/cover"></div>
-  <div class="a s" style="left:0;right:0;top:602px;text-align:center;color:var(--carvao);font-size:74px">Hoje é obra.</div>
-  <div class="a s i" style="left:0;right:0;top:672px;text-align:center;color:var(--terra);font-size:74px">Amanhã é casa.</div>
+  <div class="t c" data-w="580" style="left:250px;width:580px;top:607px;color:var(--carvao)"><span class="l">Hoje é obra</span><span class="b">Amanhã é casa</span></div>
   <div class="chip up" style="left:40px;top:520px;font-size:14px;background:rgba(30,26,23,.88);color:var(--areia)">Hoje</div>
   <div class="chip up" style="left:40px;top:790px;font-size:14px">Como vai ficar</div>
   <div class="fade" style="top:0;height:220px;background:linear-gradient(rgba(20,16,12,.7),transparent)"></div>
@@ -48,8 +51,7 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
   <img class="full" src="fundos/r02.png">
   <div class="a" style="left:0;right:0;top:44px;display:flex;justify-content:center;color:var(--carvao)" data-lock></div>
   <div class="fade" style="bottom:0;height:520px;background:linear-gradient(transparent,rgba(24,17,12,.9) 62%)"></div>
-  <div class="a up" style="left:64px;bottom:262px;font-size:24px">casas T3 na Cidadela</div>
-  <div class="a s i" style="left:60px;bottom:128px;font-size:136px">Uma é a sua.</div>
+  <div class="t " data-w="952" style="left:64px;width:952px;bottom:118px"><span class="l">Casas T3 na Cidadela</span><span class="b">Uma é a sua</span></div>
   <div class="a" style="left:64px;bottom:56px;font-size:18px;font-weight:600">Pré-venda aberta<span class="leg" style="margin-left:14px">Imagem ilustrativa</span></div>
   <img class="imo" style="right:64px;bottom:52px" src="../../marca/reis/imoauto-branco.png">
 </section>
@@ -57,8 +59,8 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 <!-- 03 · a frase são os quadros da sala -->
 <section class="f" id="f03">
   <img class="full" src="fundos/p03.jpg">
-  <div class="a s" style="left:518px;width:172px;top:418px;text-align:center;color:#3A2418;font-size:54px;transform:rotate(-4deg);mix-blend-mode:multiply">O<br>domingo</div>
-  <div class="a s i" style="left:713px;width:208px;top:398px;text-align:center;color:var(--terra);font-size:74px;transform:rotate(-4.5deg);mix-blend-mode:multiply">já tem<br>lugar.</div>
+  <div class="a" style="left:518px;width:172px;top:446px;text-align:center;text-transform:uppercase;color:#3A2418;transform:rotate(-4deg);mix-blend-mode:multiply;line-height:1.15;font-size:29px"><div style="font-weight:300">O</div><div style="font-weight:800">Domingo</div></div>
+  <div class="a" style="left:713px;width:208px;top:430px;text-align:center;text-transform:uppercase;color:#8F4222;transform:rotate(-4.5deg);mix-blend-mode:multiply;line-height:1.1;font-size:44px"><div style="font-weight:300">Já tem</div><div style="font-weight:800">Lugar</div></div>
   <div class="a" style="left:56px;top:56px;color:var(--carvao)" data-lock></div>
   <div class="fade" style="bottom:0;height:260px;background:linear-gradient(transparent,rgba(20,14,10,.88))"></div>
   <div class="a" style="left:56px;bottom:52px;font-size:22px;font-weight:600">T3 no Edifício Reis, Cidadela<div class="leg" style="margin-top:6px">Imagem ilustrativa</div></div>
@@ -75,7 +77,7 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
     <circle cx="470" cy="711" r="108" fill="#F1E9DD" fill-opacity=".16" stroke="#F1E9DD" stroke-width="1.5"/>
     <circle cx="470" cy="711" r="425" fill="none" stroke="#A9522E" stroke-width="112" stroke-opacity=".93"/>
     <path id="arco" d="M 72.5 560.5 A 425 425 0 0 1 867.5 560.5" fill="none"/>
-    <text fill="#F1E9DD" font-size="76" font-family="Instrument Serif" text-anchor="middle"><textPath href="#arco" startOffset="50%">Tudo isto, a dois passos de casa.</textPath></text>
+    <text fill="#F1E9DD" font-size="55" text-anchor="middle" letter-spacing="1"><textPath href="#arco" startOffset="50%"><tspan font-weight="300">TUDO A </tspan><tspan font-weight="800">DOIS PASSOS</tspan></textPath></text>
     <g font-size="15" font-weight="700" fill="#F1E9DD" text-anchor="middle" letter-spacing="1.5">
       <rect x="440" y="808" width="60" height="22" rx="11" fill="#1E1A17"/><text x="470" y="824">100 m</text>
       <rect x="440" y="917" width="60" height="22" rx="11" fill="#1E1A17"/><text x="470" y="933">200 m</text>
@@ -96,13 +98,13 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 <section class="f" id="f05" style="background:var(--areia);color:var(--carvao)">
   <div class="a" style="left:48px;top:44px" data-lock></div>
   <img class="imo" style="right:48px;top:42px" src="../../marca/reis/imoauto-escuro.png">
-  <div class="a s" style="left:48px;top:126px;font-size:108px">Qual é o seu <span class="i" style="color:var(--terra)">tom?</span></div>
+  <div class="a" style="left:48px;top:160px;font-size:66px;text-transform:uppercase"><span style="font-weight:300">Qual é o seu </span><span style="font-weight:800">tom?</span></div>
   <div class="a" style="left:48px;top:280px;width:316px;height:760px;background:url(../../assets/renders-originais/A-oliva-sala-02-cozinha.jpg) 24% 50%/cover"></div>
   <div class="a" style="left:382px;top:280px;width:316px;height:760px;background:url(../../assets/renders-originais/B-grafite-sala-02.jpg) 62% 50%/cover"></div>
   <div class="a" style="left:716px;top:280px;width:316px;height:760px;background:url(../../assets/renders-originais/C-terra-jantar-01.jpg) 24% 50%/cover"></div>
-  <div class="a" style="left:48px;top:1040px;width:316px;height:180px;background:var(--oliva);color:var(--areia);padding:28px"><div class="s" style="font-size:62px">Oliva</div><div class="up" style="font-size:12px;margin-top:22px">Ambiente A</div></div>
-  <div class="a" style="left:382px;top:1040px;width:316px;height:180px;background:var(--grafite);color:var(--areia);padding:28px"><div class="s" style="font-size:62px">Grafite</div><div class="up" style="font-size:12px;margin-top:22px">Ambiente B</div></div>
-  <div class="a" style="left:716px;top:1040px;width:316px;height:180px;background:var(--terra);color:var(--areia);padding:28px"><div class="s" style="font-size:62px">Terra</div><div class="up" style="font-size:12px;margin-top:22px">Ambiente C</div></div>
+  <div class="a" style="left:48px;top:1040px;width:316px;height:180px;background:var(--oliva);color:var(--areia);padding:28px"><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:.02em">Oliva</div><div class="up" style="font-size:12px;margin-top:18px;font-weight:400">Ambiente A</div></div>
+  <div class="a" style="left:382px;top:1040px;width:316px;height:180px;background:var(--grafite);color:var(--areia);padding:28px"><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:.02em">Grafite</div><div class="up" style="font-size:12px;margin-top:18px;font-weight:400">Ambiente B</div></div>
+  <div class="a" style="left:716px;top:1040px;width:316px;height:180px;background:var(--terra);color:var(--areia);padding:28px"><div style="font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:.02em">Terra</div><div class="up" style="font-size:12px;margin-top:18px;font-weight:400">Ambiente C</div></div>
   <div class="a" style="left:48px;top:1256px;font-size:20px;font-weight:600">Responda nos comentários.<div class="leg" style="margin-top:6px">Propostas de interiores · Imagem ilustrativa · Disponibilidade a confirmar</div></div>
 </section>
 
@@ -110,7 +112,7 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 <section class="f" id="f06" style="background:var(--areia);color:var(--carvao)">
   <div class="a" style="left:0;top:0;width:1080px;height:980px;background:url(../posts-v2/finais/REIS-post-04-materiais.jpg) 50% 60%/cover"></div>
   <div class="num" style="left:480px;top:295px">1</div><div class="num" style="left:340px;top:510px">2</div><div class="num" style="left:236px;top:715px">3</div><div class="num" style="left:572px;top:668px">4</div><div class="num" style="left:792px;top:696px">5</div>
-  <div class="a s" style="left:56px;top:1012px;font-size:88px">Do que é <span class="i" style="color:var(--terra)">feito.</span></div>
+  <div class="a" style="left:56px;top:1024px;font-size:62px;text-transform:uppercase"><span style="font-weight:300">Do que é </span><span style="font-weight:800">feito</span></div>
   <div class="a" style="left:56px;right:56px;top:1128px;border-top:1px solid rgba(30,26,23,.3);padding-top:18px;display:grid;grid-template-columns:repeat(5,1fr);font-size:16px;font-weight:600;white-space:normal">
     <div><span style="color:var(--terra)">1</span><br>Madeira quente</div><div><span style="color:var(--terra)">2</span><br>Reboco branco</div><div><span style="color:var(--terra)">3</span><br>Pedra escura</div><div><span style="color:var(--terra)">4</span><br>Vidro</div><div><span style="color:var(--terra)">5</span><br>Alumínio</div></div>
   <div class="a" style="left:56px;bottom:44px" data-lock></div>
@@ -121,8 +123,8 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 <!-- 07 · postal: a palavra atrás dos montes -->
 <section class="f" id="f07">
   <img class="full" src="fundos/b07.jpg">
-  <div class="a s i" style="left:80px;top:250px;font-size:92px;color:#4A2413">Boa tarde,</div>
-  <div class="a s" style="left:0;right:0;top:318px;text-align:center;font-size:500px;letter-spacing:-.02em;color:#FFF8EC">Praia.</div>
+  <div class="t c" data-w="952" style="left:64px;width:952px;top:430px;color:#4A2413"><span class="l" style="letter-spacing:.42em;padding-left:.42em">Boa tarde</span></div>
+  <div class="t c" data-w="952" style="left:64px;width:952px;top:520px;color:#FFF8EC"><span class="b">Praia</span></div>
   <img class="full" src="fundos/r07.png">
   <div class="a" style="left:0;right:0;top:56px;display:flex;justify-content:center;color:var(--carvao)" data-lock></div>
   <div class="fade" style="bottom:0;height:240px;background:linear-gradient(transparent,rgba(26,18,12,.86))"></div>
@@ -133,7 +135,7 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 <!-- 08 · os nomes das ruas escritos na maquete -->
 <section class="f" id="f08" style="color:var(--carvao)">
   <img class="full" src="../posts-v2/finais/REIS-post-02-maquete.jpg">
-  <div class="a s" style="left:56px;top:150px;font-size:104px;color:#3A2418">Há um lugar<br><span class="i">para si.</span></div>
+  <div class="t " data-w="520" style="left:56px;width:520px;top:156px;color:#3A2418"><span class="l">Há um lugar</span><span class="b">Para si</span></div>
   <div class="a up" style="left:152px;top:752px;font-size:27px;color:#6A4A36;transform-origin:left top;transform:rotate(37deg) skewX(12deg);mix-blend-mode:multiply;letter-spacing:.5em">Cidadela</div>
   <div class="a up" style="left:668px;top:1056px;font-size:15px;color:#6A4A36;transform-origin:left top;transform:rotate(27.5deg) skewX(10deg);mix-blend-mode:multiply">Av. da Independência</div>
   <div class="a" style="left:56px;top:56px;color:#2A1B12" data-lock></div>
@@ -150,7 +152,7 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
     <ellipse cx="684" cy="598" rx="105" ry="100" fill="url(#g)" style="mix-blend-mode:screen"/>
     <rect x="645" y="558" width="78" height="79" fill="none" stroke="#FFE3B0" stroke-width="2.5"/>
     <path d="M684 558V330" stroke="#FFE3B0" stroke-width="2"/></svg>
-  <div class="a s" style="right:70px;top:172px;font-size:66px;text-align:right">Esta luz pode<br><span class="i" style="color:#FFD18A">ser a sua.</span></div>
+  <div class="t r" data-w="540" style="right:56px;width:540px;top:168px"><span class="l">Esta luz pode</span><span class="b" style="color:#FFD18A">Ser a sua</span></div>
   <div class="a" style="left:56px;top:56px" data-lock></div>
   <div class="fade" style="bottom:0;height:230px;background:linear-gradient(transparent,rgba(12,12,18,.85))"></div>
   <div class="a" style="left:56px;bottom:48px;font-size:21px;font-weight:600">T3 · Lojas · Garagem<div class="leg" style="margin-top:6px">Pré-venda aberta · Cidadela · Imagem ilustrativa</div></div>
@@ -160,9 +162,9 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 <!-- 10 · a mensagem vai na etiqueta do presente -->
 <section class="f" id="f10">
   <img class="full" src="fundos/p10.jpg">
-  <div class="a s i" style="left:242px;top:1184px;width:0;height:0"><div class="a" style="transform:translate(-50%,-50%) rotate(45deg);text-align:center;color:#3B2214;font-size:38px;line-height:1.05;mix-blend-mode:multiply"><span class="up" style="font-family:Montserrat;font-style:normal;font-size:11px">Para</span><br>a sua família<br><span class="up" style="font-family:Montserrat;font-style:normal;font-size:11px">De</span><br>Edifício Reis</div></div>
+  <div class="a" style="left:242px;top:1184px;width:0;height:0"><div class="a" style="transform:translate(-50%,-50%) rotate(45deg);text-align:center;text-transform:uppercase;color:#3B2214;line-height:1.35;mix-blend-mode:multiply"><div style="font-size:11px;letter-spacing:.3em;font-weight:500">Para</div><div style="font-size:19px;font-weight:800">A sua família</div><div style="font-size:11px;letter-spacing:.3em;font-weight:500;margin-top:10px">De</div><div style="font-size:19px;font-weight:800">Edifício Reis</div></div></div>
   <div class="fade" style="top:0;height:400px;background:linear-gradient(rgba(18,10,6,.82) 25%,transparent)"></div>
-  <div class="a s" style="left:56px;top:56px;font-size:96px">Este Natal,<br><span class="i" style="color:#EBC17C">uma morada.</span></div>
+  <div class="t " data-w="560" style="left:56px;width:560px;top:60px"><span class="l">Este Natal,</span><span class="b" style="color:#EBC17C">Uma morada</span></div>
   <div class="a" style="right:56px;top:66px" data-lock></div>
   <img class="imo" style="right:56px;bottom:44px" src="../../marca/reis/imoauto-branco.png">
   <div class="a leg" style="right:56px;bottom:20px;font-size:11px">Imagem ilustrativa</div>
@@ -170,6 +172,10 @@ body{background:#111;font-family:Montserrat,sans-serif;display:flex;flex-directi
 
 <script>
 const s=document.getElementById('sym').innerHTML;
+// cada linha do título é ajustada à mesma largura: o bloco fica justificado e a hierarquia vem do tamanho e da espessura
+Promise.all(['300','800'].map(w=>document.fonts.load(w+' 100px Montserrat','AÃÉÍ'))).then(()=>{
+  document.querySelectorAll('.t').forEach(t=>{const W=+t.dataset.w;t.querySelectorAll('span').forEach(sp=>{sp.style.fontSize='100px';sp.style.fontSize=(100*W/sp.getBoundingClientRect().width*(sp.closest('[style*=rotate]')?.99:1))+'px';});});
+});
 document.querySelectorAll('[data-lock]').forEach(e=>e.insertAdjacentHTML('beforeend','<div class="lock">'+s+'<div><div class="e">EDIFÍCIO</div><div class="w">REIS</div></div></div>'));
 </script>
 </body></html>
