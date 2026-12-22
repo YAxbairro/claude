@@ -22,6 +22,8 @@ Os lugares são limitados. Confirma que vens, para guardarmos o teu lugar: respo
 
 No dia, mostra o cartão à entrada (no telemóvel serve).
 
+Junta-te ao grupo dos participantes no WhatsApp, onde vamos partilhar o local, a hora e as novidades: https://chat.whatsapp.com/En7cWbqcWCBHbWveNh9WIX
+
 Até dia 4!
 Equipa Conecta Diáspora 2027
 

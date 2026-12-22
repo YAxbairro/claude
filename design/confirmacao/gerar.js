@@ -17,7 +17,7 @@ const ANTON = `@font-face{font-family:Anton;src:url(data:font/woff2;base64,${fs.
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Nome bonito: "liliana patricia DOS santos" -> "Liliana Patricia dos Santos"
 const nomeBonito = s => s.trim().replace(/\s+/g, ' ').toLowerCase().split(' ')
-  .map((w, i) => (i > 0 && ['da', 'de', 'do', 'das', 'dos', 'e'].includes(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  .map((w, i) => (i > 0 && ['da', 'de', 'do', 'das', 'dos', 'e'].includes(w)) ? w : w.replace(/(^|[.\-])(\p{L})/gu, (m, p, c) => p + c.toUpperCase())).join(' ');
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 let bars = ''; { let x = 0; const ws = [3,1,2,1,4,1,1,3,2,1,1,2,3,1,2,4,1,1,2,1,3,1,2,2,1,4,1,2,1,3,1,1,2]; for (const [i, w] of ws.entries()) { if (i % 2 == 0) bars += `<rect x="${x}" y="0" width="${w * 3}" height="200" fill="${N}"/>`; x += w * 3 + 3; } }
 
@@ -30,7 +30,7 @@ body{width:1600px;height:760px;overflow:hidden;font-family:Inter;background:radi
 .hd{display:flex;justify-content:space-between;align-items:center}.lg{height:86px;width:auto}
 .hd b{font:800 19px Inter;letter-spacing:6px;color:${N};text-align:right}.hd b i{display:block;font:400 18px Inter;letter-spacing:1px;color:${B3};font-style:normal}
 small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3}}
-.ps{margin-top:44px}.nm{display:inline-block;margin-top:8px;font:400 92px/1 Anton;color:${N};white-space:nowrap}
+.ps{margin-top:44px}.nm{display:inline-block;margin-top:18px;font:400 92px/1 Anton;color:${N};white-space:nowrap}
 .rt{display:flex;align-items:center;gap:20px;margin-top:30px}.rt b{font:400 44px/1 Anton;color:${N}}.rt i{flex:1;border-top:3px dashed ${SKY}}.sy{width:54px;height:auto}
 .fs{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:24px;margin-top:34px}.fs b{display:block;margin-top:6px;font:800 26px/1.15 Inter;color:${N}}
 .s{width:420px;flex:none;background:${L};border-left:5px dashed rgba(1,39,118,.45);padding:50px 46px;display:flex;flex-direction:column}
@@ -50,9 +50,9 @@ small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3}}
 // ---------- E-MAIL (HTML simples, compatível com Gmail) ----------
 const email = (nome, img) => {
   const pn = nome.split(' ')[0];
-  return `<div style="background:#F4F1E8;padding:24px 0;font-family:Arial,Helvetica,sans-serif;color:${TX}">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden">
+  return `<div style="padding:24px 0;font-family:Arial,Helvetica,sans-serif;color:${TX}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F4F1E8" style="background-color:#F4F1E8"><tr><td align="center" style="padding:24px 0">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:14px;overflow:hidden">
 <tr><td><img src="${img}" width="600" alt="Cartão de embarque Conecta Diáspora 2027 — ${esc(nome)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding:28px 32px 8px;font-size:16px;line-height:1.55">
 <p style="margin:0 0 14px">Olá ${esc(pn)},</p>
@@ -61,13 +61,13 @@ const email = (nome, img) => {
 <p style="margin:0 0 14px">O local e a hora seguem nos próximos dias.</p>
 <p style="margin:0 0 18px">Os lugares são limitados. <b>Confirma que vens</b>, para guardarmos o teu lugar:</p>
 </td></tr>
-<tr><td align="center" style="padding:0 32px 22px"><div style="display:inline-block;background:${L};color:${N};font-weight:bold;font-size:16px;letter-spacing:1px;padding:15px 28px;border-radius:10px">RESPONDE A ESTE E-MAIL COM “SIM”</div></td></tr>
+<tr><td align="center" style="padding:0 32px 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="${L}" style="background-color:${L};color:${N};font-weight:bold;font-size:16px;letter-spacing:1px;padding:15px 28px;border-radius:10px">RESPONDE A ESTE E-MAIL COM “SIM”</td></tr></table></td></tr>
 <tr><td style="padding:0 32px 26px;font-size:16px;line-height:1.55">
 <p style="margin:0 0 14px">No dia, mostra este cartão à entrada (no telemóvel serve).</p>
-${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">Junta-te ao grupo dos participantes: <a href="${esc(CFG.whatsapp)}" style="color:${B3}">${esc(CFG.whatsapp)}</a></p>` : ''}
+${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">Junta-te ao grupo dos participantes no WhatsApp, onde vamos partilhar o local, a hora e as novidades: <a href="${esc(CFG.whatsapp)}" style="color:${B3};font-weight:bold">entrar no grupo</a></p>` : ''}
 <p style="margin:0">Até dia 4!<br><b>Equipa Conecta Diáspora 2027</b></p>
 </td></tr>
-<tr><td style="padding:16px 32px;background:${N};color:#B9C7E6;font-size:13px;line-height:1.5">EN · Your registration is confirmed. Please reply <b style="color:${L}">YES</b> to confirm you are coming. Venue and time will follow soon. See you on 4 January in Praia.</td></tr>
+<tr><td bgcolor="${N}" style="padding:16px 32px;background-color:${N};color:#D6DEF0;font-size:13px;line-height:1.5">EN · Your registration is confirmed. Please reply <b style="color:${L}">YES</b> to confirm you are coming. Venue and time will follow soon. See you on 4 January in Praia.</td></tr>
 </table></td></tr></table></div>`;
 };
 
@@ -80,7 +80,7 @@ ${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">Ju
     await p.setViewportSize({ width: 1600, height: 760 }); await p.setContent(cartao(nome, num));
     await p.evaluate(async () => { await document.fonts.ready; const e = document.getElementById('nm'), w = e.parentElement.clientWidth; let f = 92; while (e.getBoundingClientRect().width > w && f > 36) { f -= 2; e.style.fontSize = f + 'px'; } });
     const png = `${OUT}/cartoes/${base}.png`; await p.screenshot({ path: png });
-    fs.writeFileSync(`${OUT}/emails/${base}.html`, email(nome, 'cid:cartao'));
+    fs.writeFileSync(`${OUT}/emails/${base}.html`, email(nome, 'cid:att0'));
     resumo.push({ num, nome, email: pp.email, cartao: png, html: `${OUT}/emails/${base}.html` });
     if (i === 0) { // pré-visualização do e-mail com a imagem embutida
       const prev = email(nome, 'data:image/png;base64,' + fs.readFileSync(png).toString('base64'));
