@@ -31,3 +31,9 @@
 - Pasta do cliente: https://drive.google.com/drive/folders/1zAjYw2jPYzosC5Ie7o8lqaem_dbUn2mq
   - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6) · `03 Inscrição (QR)/` (QR + link) · `04 Propostas de parceria/` (PDFs das propostas a patrocinadores).
 - Cada peça nova aprovada: subir para a subpasta certa.
+
+## Confirmação de inscrições (processo combinado)
+- O utilizador avisa quando há novos inscritos. Eu: procuro no Gmail as notificações do Jotform (`from:noreply@jotform.com subject:"Conecta Diáspora 2027 — Inscrição"`) posteriores à última processada, leio cada uma com get_thread, gero o cartão com o nome e crio um rascunho por pessoa. **Não envio**: o utilizador revê e envia.
+- Ferramenta: `design/confirmacao/gerar.js` (modelo, cores compatíveis com o Gmail, imagem embutida como `cid:att0`). A lista real (`participantes.json`, `saida-real/`) não vai para o repositório.
+- Numeração dos cartões por ordem de inscrição. **Último Nº enviado: 031** (inscrição de 22/12/2026, 00:02 UTC). O próximo é o 032. Ignorar inscrições repetidas (mesmo e-mail).
+- Versão atual: sem local nem hora ("seguem nos próximos dias"), com o link do grupo de WhatsApp.
