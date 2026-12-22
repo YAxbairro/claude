@@ -1,0 +1,16 @@
+[
+  {
+    "num": 1,
+    "nome": "Maria Tavares",
+    "email": "maria@exemplo.com",
+    "cartao": "/home/user/claude/design/confirmacao/saida/cartoes/001-maria-tavares.png",
+    "html": "/home/user/claude/design/confirmacao/saida/emails/001-maria-tavares.html"
+  },
+  {
+    "num": 2,
+    "nome": "Ana Cristina Fernandes Monteiro da Silva",
+    "email": "ana@exemplo.com",
+    "cartao": "/home/user/claude/design/confirmacao/saida/cartoes/002-ana-cristina-fernandes-monteiro-da-silva.png",
+    "html": "/home/user/claude/design/confirmacao/saida/emails/002-ana-cristina-fernandes-monteiro-da-silva.html"
+  }
+]
