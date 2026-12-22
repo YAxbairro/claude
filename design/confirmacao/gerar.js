@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
 const R = p => path.resolve(__dirname, p);
 const [, , listaArg = 'exemplo.json', saidaArg = 'saida'] = process.argv;
 const CFG = JSON.parse(fs.readFileSync(R('config.json'), 'utf8'));
-const LISTA = JSON.parse(fs.readFileSync(R(listaArg), 'utf8'));
+const LISTA = listaArg === '--generico' ? [] : JSON.parse(fs.readFileSync(R(listaArg), 'utf8'));
 const OUT = R(saidaArg);
 const N = '#012776', L = '#ECFA4D', CR = '#FCF5E2', B3 = '#1E56C8', SKY = '#6E98E8', DK = '#011B57', TX = '#0B1B4D';
 const LG = f => fs.readFileSync(R('../../materiais/00-logo/aviao/' + f), 'utf8');
@@ -22,7 +22,7 @@ const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 let bars = ''; { let x = 0; const ws = [3,1,2,1,4,1,1,3,2,1,1,2,3,1,2,4,1,1,2,1,3,1,2,2,1,4,1,2,1,3,1,1,2]; for (const [i, w] of ws.entries()) { if (i % 2 == 0) bars += `<rect x="${x}" y="0" width="${w * 3}" height="200" fill="${N}"/>`; x += w * 3 + 3; } }
 
 // ---------- CARTÃO DE EMBARQUE 1600x760 ----------
-const cartao = (nome, num) => `<html><head><meta charset="utf-8"><style>${ANTON}
+const cartao = (nome, num, label = 'PASSAGEIRO · PASSENGER') => `<html><head><meta charset="utf-8"><style>${ANTON}
 *{margin:0;box-sizing:border-box}
 body{width:1600px;height:760px;overflow:hidden;font-family:Inter;background:radial-gradient(1200px 800px at 85% 0%,#0A3A9E,${N} 55%,${DK});position:relative}
 .c{position:absolute;left:40px;top:40px;width:1520px;height:680px;display:flex;border-radius:34px;overflow:hidden;box-shadow:0 30px 60px rgba(0,8,40,.5)}
@@ -39,11 +39,11 @@ small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3}}
 .nt{position:absolute;right:400px;width:52px;height:52px;border-radius:50%;background:${N};z-index:3}
 </style></head><body><div class="c"><div class="m">
 <div class="hd">${logo}<b>CARTÃO DE EMBARQUE<i>Boarding pass</i></b></div>
-<div class="ps"><small>PASSAGEIRO · PASSENGER</small><div class="nm" id="nm">${esc(nome)}</div></div>
+<div class="ps"><small>${esc(label)}</small><div class="nm" id="nm">${esc(nome)}</div></div>
 <div class="rt"><b>DIÁSPORA</b><i></i>${simb}<i></i><b>PRAIA</b></div>
 <div class="fs"><div><small>VOO</small><b>CD 2027</b></div><div><small>DATA</small><b>${esc(CFG.data)}</b></div><div><small>DESTINO</small><b>${esc(CFG.cidade)}</b></div></div>
 </div><div class="s"><small>DATA · DESTINO</small><h2>4 JAN<br>2027</h2><p>${esc(CFG.cidade)}</p><p style="margin-top:20px;font-weight:600;font-size:19px">Mostra este cartão à entrada.<br>Show this pass at the entrance.</p>
-<div class="bc"><span>Nº ${String(num).padStart(3, '0')}</span><svg width="130" height="120" viewBox="0 0 180 200" preserveAspectRatio="none">${bars}</svg></div></div></div>
+<div class="bc"><span>${num ? 'Nº ' + String(num).padStart(3, '0') : ''}</span><svg width="130" height="120" viewBox="0 0 180 200" preserveAspectRatio="none">${bars}</svg></div></div></div>
 <div class="nt" style="top:12px"></div><div class="nt" style="bottom:12px"></div>
 </body></html>`;
 
@@ -72,6 +72,13 @@ ${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">Ju
 };
 
 (async () => {
+  if (listaArg === '--generico') { // cartão sem nome, para a resposta automática do Jotform
+    fs.mkdirSync(R('jotform'), { recursive: true });
+    const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 760 } });
+    await p.setContent(cartao('Bem-vindo(a) a bordo', null, 'INSCRIÇÃO RECEBIDA · REGISTRATION RECEIVED'));
+    await p.evaluate(async () => { await document.fonts.ready; });
+    await p.screenshot({ path: R('jotform/cartao-generico.png') }); await b.close(); console.log('ok cartão genérico'); return;
+  }
   fs.mkdirSync(OUT + '/cartoes', { recursive: true }); fs.mkdirSync(OUT + '/emails', { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage();
   const resumo = [];
