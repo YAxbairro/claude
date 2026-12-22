@@ -29,7 +29,7 @@
 
 ## Google Drive (entregas)
 - Pasta do cliente: https://drive.google.com/drive/folders/1zAjYw2jPYzosC5Ie7o8lqaem_dbUn2mq
-  - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6, `04 Convidados/<nome>/` com os posts de cada convidado) · `03 Inscrição (QR)/` (QR + link) · `04 Propostas de parceria/` (PDFs das propostas a patrocinadores).
+  - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6, `04 Convidados/<nome>/` com os posts de cada convidado, `05 Local (carrossel)/` 1–3) · `03 Inscrição (QR)/` (QR + link) · `04 Propostas de parceria/` (PDFs das propostas a patrocinadores).
 - Cada peça nova aprovada: subir para a subpasta certa.
 
 ## Confirmação de inscrições (processo combinado)
@@ -37,3 +37,6 @@
 - Ferramenta: `design/confirmacao/gerar.js` (modelo, cores compatíveis com o Gmail, imagem embutida como `cid:att0`). A lista real (`participantes.json`, `saida-real/`) não vai para o repositório.
 - Numeração dos cartões por ordem de inscrição. **Último Nº enviado: 031** (inscrição de 22/12/2026, 00:02 UTC). O próximo é o 032. Ignorar inscrições repetidas (mesmo e-mail).
 - Versão atual: sem local nem hora ("seguem nos próximos dias"), com o link do grupo de WhatsApp.
+
+## Evento: local
+- Câmara Municipal da Praia (CMP), Paços do Concelho, Plateau · segunda-feira, 4 JAN 2027 · 14h00. Sala: "Salão Nobre" (assumido, por confirmar). Carrossel do local: `design/embarque-ticket/09-carrossel-local.js`.
