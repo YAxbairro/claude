@@ -1,6 +1,6 @@
 # Confirmação de inscrição: textos
 
-Os campos entre [ ] preenchem-se em `config.json` (local, hora, links). O e-mail em HTML e o cartão de embarque saem de `gerar.js`.
+Esta versão não tem local nem hora: dizemos que seguem nos próximos dias. Para os pôr mais tarde, edita `config.json` e `gerar.js`. O e-mail em HTML e o cartão de embarque saem de `gerar.js`.
 
 ## 1. E-mail de confirmação (para os inscritos)
 
@@ -11,22 +11,21 @@ Os campos entre [ ] preenchem-se em `config.json` (local, hora, links). O e-mail
 ```
 Olá [PRIMEIRO NOME],
 
-A tua inscrição no Conecta Diáspora 2027 está confirmada. Em anexo está o teu cartão de embarque.
+A tua inscrição no Conecta Diáspora 2027 está confirmada. Este é o teu cartão de embarque.
 
-Quando: 4 de janeiro de 2027, [HORA]
-Onde: [LOCAL], Cidade da Praia
+Quando: 4 de janeiro de 2027
+Onde: Cidade da Praia
 
-Os lugares são limitados. Confirma que vens, para guardarmos o teu lugar: [LINK]
-(ou responde a este e-mail com SIM)
+O local e a hora seguem nos próximos dias.
+
+Os lugares são limitados. Confirma que vens, para guardarmos o teu lugar: responde a este e-mail com "SIM".
 
 No dia, mostra o cartão à entrada (no telemóvel serve).
-
-Junta-te ao grupo dos participantes: [LINK DO GRUPO DE WHATSAPP]
 
 Até dia 4!
 Equipa Conecta Diáspora 2027
 
-EN · Your registration is confirmed. Please reply YES to confirm you are coming. See you on 4 January in Praia.
+EN · Your registration is confirmed. Please reply YES to confirm you are coming. Venue and time will follow soon. See you on 4 January in Praia.
 ```
 
 ## 2. Resposta automática do Jotform (para quem se inscrever a partir de agora)

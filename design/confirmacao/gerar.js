@@ -32,7 +32,7 @@ body{width:1600px;height:760px;overflow:hidden;font-family:Inter;background:radi
 small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3}}
 .ps{margin-top:44px}.nm{display:inline-block;margin-top:8px;font:400 92px/1 Anton;color:${N};white-space:nowrap}
 .rt{display:flex;align-items:center;gap:20px;margin-top:30px}.rt b{font:400 44px/1 Anton;color:${N}}.rt i{flex:1;border-top:3px dashed ${SKY}}.sy{width:54px;height:auto}
-.fs{display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:24px;margin-top:34px}.fs b{display:block;margin-top:6px;font:800 26px/1.15 Inter;color:${N}}
+.fs{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:24px;margin-top:34px}.fs b{display:block;margin-top:6px;font:800 26px/1.15 Inter;color:${N}}
 .s{width:420px;flex:none;background:${L};border-left:5px dashed rgba(1,39,118,.45);padding:50px 46px;display:flex;flex-direction:column}
 .s small{color:${N}}.s h2{margin-top:8px;font:400 88px/1 Anton;color:${N}}.s p{margin-top:12px;font:700 22px/1.35 Inter;color:${N}}
 .s .bc{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}.s .bc span{font:400 40px Anton;color:${N}}
@@ -41,7 +41,7 @@ small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3}}
 <div class="hd">${logo}<b>CARTÃO DE EMBARQUE<i>Boarding pass</i></b></div>
 <div class="ps"><small>PASSAGEIRO · PASSENGER</small><div class="nm" id="nm">${esc(nome)}</div></div>
 <div class="rt"><b>DIÁSPORA</b><i></i>${simb}<i></i><b>PRAIA</b></div>
-<div class="fs"><div><small>VOO</small><b>CD 2027</b></div><div><small>DATA</small><b>${esc(CFG.data)}</b></div><div><small>HORA</small><b>${esc(CFG.hora)}</b></div><div><small>PORTA · LOCAL</small><b>${esc(CFG.local)}</b></div></div>
+<div class="fs"><div><small>VOO</small><b>CD 2027</b></div><div><small>DATA</small><b>${esc(CFG.data)}</b></div><div><small>DESTINO</small><b>${esc(CFG.cidade)}</b></div></div>
 </div><div class="s"><small>DATA · DESTINO</small><h2>4 JAN<br>2027</h2><p>${esc(CFG.cidade)}</p><p style="margin-top:20px;font-weight:600;font-size:19px">Mostra este cartão à entrada.<br>Show this pass at the entrance.</p>
 <div class="bc"><span>Nº ${String(num).padStart(3, '0')}</span><svg width="130" height="120" viewBox="0 0 180 200" preserveAspectRatio="none">${bars}</svg></div></div></div>
 <div class="nt" style="top:12px"></div><div class="nt" style="bottom:12px"></div>
@@ -57,17 +57,17 @@ const email = (nome, img) => {
 <tr><td style="padding:28px 32px 8px;font-size:16px;line-height:1.55">
 <p style="margin:0 0 14px">Olá ${esc(pn)},</p>
 <p style="margin:0 0 14px">A tua inscrição no <b>Conecta Diáspora 2027</b> está confirmada. Este é o teu cartão de embarque.</p>
-<p style="margin:0 0 14px"><b>Quando:</b> ${esc(CFG.data_extenso)}, ${esc(CFG.hora)}<br><b>Onde:</b> ${esc(CFG.local)}, ${esc(CFG.cidade)}</p>
+<p style="margin:0 0 14px"><b>Quando:</b> ${esc(CFG.data_extenso)}<br><b>Onde:</b> ${esc(CFG.cidade)}</p>
+<p style="margin:0 0 14px">O local e a hora seguem nos próximos dias.</p>
 <p style="margin:0 0 18px">Os lugares são limitados. <b>Confirma que vens</b>, para guardarmos o teu lugar:</p>
 </td></tr>
-<tr><td align="center" style="padding:0 32px 22px"><a href="${esc(CFG.link_confirmacao)}" style="display:inline-block;background:${L};color:${N};font-weight:bold;font-size:16px;letter-spacing:1px;text-decoration:none;padding:15px 28px;border-radius:10px">CONFIRMO A MINHA PRESENÇA</a>
-<p style="margin:10px 0 0;font-size:13px;color:#5A6A8F">ou responde a este e-mail com <b>SIM</b></p></td></tr>
+<tr><td align="center" style="padding:0 32px 22px"><div style="display:inline-block;background:${L};color:${N};font-weight:bold;font-size:16px;letter-spacing:1px;padding:15px 28px;border-radius:10px">RESPONDE A ESTE E-MAIL COM “SIM”</div></td></tr>
 <tr><td style="padding:0 32px 26px;font-size:16px;line-height:1.55">
 <p style="margin:0 0 14px">No dia, mostra este cartão à entrada (no telemóvel serve).</p>
-<p style="margin:0 0 14px">Junta-te ao grupo dos participantes: <a href="${esc(CFG.whatsapp)}" style="color:${B3}">${esc(CFG.whatsapp)}</a></p>
+${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">Junta-te ao grupo dos participantes: <a href="${esc(CFG.whatsapp)}" style="color:${B3}">${esc(CFG.whatsapp)}</a></p>` : ''}
 <p style="margin:0">Até dia 4!<br><b>Equipa Conecta Diáspora 2027</b></p>
 </td></tr>
-<tr><td style="padding:16px 32px;background:${N};color:#B9C7E6;font-size:13px;line-height:1.5">EN · Your registration is confirmed. Please reply <b style="color:${L}">YES</b> to confirm you are coming. See you on 4 January in Praia.</td></tr>
+<tr><td style="padding:16px 32px;background:${N};color:#B9C7E6;font-size:13px;line-height:1.5">EN · Your registration is confirmed. Please reply <b style="color:${L}">YES</b> to confirm you are coming. Venue and time will follow soon. See you on 4 January in Praia.</td></tr>
 </table></td></tr></table></div>`;
 };
 
