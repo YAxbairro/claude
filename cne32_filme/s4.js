@@ -43,12 +43,12 @@ function scB(t){bgp();cam={z:1.015+.035*t/6,x:8-4*t,y:-3+1.5*t};let k=oE(P(t,.1,
  DX.forEach(([n,x],i)=>{const p=P(t,.8+i*.15,.55);if(p<=0)return;const e=oX(p),[,,X,Y]=M[n];lay(n,{x:x-X,y:305-Y-(1-e)*50,s:1.34-.34*e,r:[-5,4,-4,5][i]*(1-e)+[-1,.6,-.5,.8][i],li:1.1+7*(1-e),al:cl(p*5),d:.7})})}
 // ── C · 24 cubos de cartão
 const cnt={A:0,L:0,P:0},ST=YR.map(q=>cnt[q[5]]++),SX={A:250,L:850,P:1450},grid=i=>[812+(i%6)*186,105+(i/6|0)*246];
-const C1=.75,S1=4.6,M1=7.75;const born=i=>C1+i*.092;
+const C1=.75,S1=5.2,M1=13.3,GT={A:5.55,L:7.5,P:9.35};const born=i=>C1+i*.092;
 const spr=(k,x,y,w,al=1,r=0,li=1,only)=>{const[W,H,,,pd]=M[k],s=w/150,d=w*T3,cy=y+d+w*.4;c.save();c.translate(x,cy);c.rotate(r*Math.PI/180);c.scale(s,s);
  if(only!='c'){c.globalAlpha=al*.30;const o=(12+22*li)/Math.max(.5,s*1.4);c.drawImage(IMG[k+1],-W/2-pd+o*.62,-H/2-pd+o*.8,W+2*pd,H+2*pd);c.globalAlpha=al*.36/(1+Math.max(0,li-1));c.drawImage(IMG[k+0],-W/2-pd+5,-H/2-pd+7,W+2*pd,H+2*pd)}
  if(only!='s'){c.globalAlpha=al;c.drawImage(IMG[k],-W/2,-H/2,W,H)}c.restore()};
 function it(i,t){const q=YR[i][5],[gx,gy]=grid(i),p=P(t,born(i),.5),e0=oX(p);let x=gx,y=gy-(1-e0)*130,w=60*(1.7-.7*e0),r=(1-e0)*(i%2?9:-9)+[-.8,.6,1,-.5,.3][i%5],li=.8+6*(1-e0),al=cl(p*5);
- const n=ST[i],a=S1+n*.125+{A:0,L:.1,P:.2}[q],e=io(P(t,a,.8));if(e>0){const ty=905-(n+1)*73-2*92*T3;x=lp(x,SX[q],e);y=lp(y,ty,e)-Math.sin(e*Math.PI)*130;w=lp(60,92,e);r=lp(r,[-.7,.5,-.3,.8][n%4],e)+Math.sin(e*Math.PI)*(i%2?14:-14);li=.7+4*Math.sin(e*Math.PI)}
+ const n=ST[i],a=S1+n*.125+{A:0,L:.1,P:.2}[q],e=io(P(t,a,.8));if(e>0){const ty=905-(n+1)*73-2*92*T3;x=lp(x,SX[q],e);y=lp(y,ty,e)-Math.sin(e*Math.PI)*130;w=lp(60,92,e);r=lp(r,[-.7,.5,-.3,.8][n%4],e)+Math.sin(e*Math.PI)*(i%2?14:-14);li=.7+4*Math.sin(e*Math.PI);if(e>=1){const h=Math.sin(P(t,GT[q]-.08+n*.045,.42)*Math.PI);y-=h*24;li+=h*1.5}}
  const m=io(P(t,M1+(8-n)*.03,.75));if(m>0){x=lp(x,960,m);y=lp(y,330,m)-Math.sin(m*Math.PI)*70;w=lp(w,190,m);r*=1-m;li=.7+3*Math.sin(m*Math.PI)}
  return{i,q,n,x,y,w,r,li,al,e,m,p}}
 function pn(k,x,y,s,r,li,al=1){const[W,H]=M[k];cam={z:1,x:0,y:0};lay(k,{x:x-M[k][2],y:y-M[k][3],s,r,li,al})}
@@ -60,7 +60,7 @@ function scC(t){bgp();const bg=io2(P(t,S1+.6,1.2))*(1-P(t,M1,.5));if(bg>0){c.sav
  // o cubo final é um só
  const done=t>M1+1.0;if(done){spr('kA',960,330,190,1,0,.8);return}
  O.forEach(o=>spr('k'+o.q,o.x,o.y,o.w,o.al*(1-cl(o.m*1.1)),o.r,o.li,'s'));O.forEach(o=>spr('k'+o.q,o.x,o.y,o.w,o.al,o.r,o.li,'c'));if(t>M1+.55){const f=P(t,M1+.6,.3);spr('kA',960,330,190,f,0,.8,'c')}
- const out=1-io2(P(t,M1-.1,.35));if(out>0&&t>S1)[['A',372,'autárquicas'],['L',972,'legislativas'],['P',1572,'presidenciais']].forEach(([q,x,s])=>{const L=YR.map((r,i)=>[r[5],S1+ST[i]*.125+{A:0,L:.1,P:.2}[q]+.68]).filter(r=>r[0]==q&&FT-TB>r[1]);if(!L.length)return;const n=L.length,pt=t-L.at(-1)[1],b=.05*(1-cl(pt/.1)),W=M['m'+q+n][0];pn('m'+q+n,x+W/2-6,690,1+b,n%2?-.8:.7,1+b*25,out);c.save();c.globalAlpha=out;wr(s,x+2,862,46,'NN',P(t,S1+1.05,.55));if(q=='P')wr('incluindo duas segundas voltas',x-44,908,25,'NI',P(t,S1+1.6,.55));c.restore()})}
+ const out=1-io2(P(t,M1-.1,.35));if(out>0&&t>S1)[['A',372,'autárquicas'],['L',972,'legislativas'],['P',1572,'presidenciais']].forEach(([q,x,s])=>{if(t<GT[q])return;const n=YR.filter(r=>r[5]==q).length,pt=t-GT[q],b=.32*(1-oX(cl(pt/.5))),W=M['m'+q+n][0];pn('m'+q+n,x+W/2-6,690,1+b,n%2?-.8:.7,1+b*18,out*cl(pt*7));c.save();c.globalAlpha=out;wr(s,x+2,862,46,'NN',P(t,GT[q]+.3,.55));if(q=='P'){wr('incluindo duas',x+2,912,36,'NI',P(t,11.0,.6));wr('segundas voltas',x+2,954,36,'NI',P(t,11.5,.6))}c.restore()})}
 // ── D · o cubo abre como um folheto
 const CL=['#12305c','#1b5596','#c8141f','#12305c'],KV=['c05','c04','c06','c07'],WD=['Informação','Educação','Diálogo','Participação'],FX=[.69,.74,.60,.42];
 function leaf(e,e3,e4,t,rv,X0=770,Y0=330,wd=1){const w0=190,Y=lp(Y0,-70,e),h=lp(152,775,e),W=[lp(w0,480,e),lp(w0,480,e),lp(0,480,e3),lp(0,480,e4)];let x=lp(X0,0,e);const x0=x,sh=.62;
@@ -78,10 +78,10 @@ function leaf(e,e3,e4,t,rv,X0=770,Y0=330,wd=1){const w0=190,Y=lp(Y0,-70,e),h=lp(
 const D0=21.55;
 function scD(t){bgp();const e=io(P(t,D0,1.15));leaf(e,oE(P(t,D0+.35,1.0)),oE(P(t,D0+.55,1.0)),t,i=>io(P(t,D0+.95+i*.45,.85)));WD.forEach((s,i)=>wr(s,i*480+40,1048,56,i%2?'NI':'NN',P(t,D0+1.2+i*.45,.6),i%2?R2:INK))}
 // ── E · fecha, volta a ser logótipo, e fica o 32
-const E0=26.0;
+const E0=26.0;let ET=[4.2,8.4];
 function scE(t){const u=t-E0;bgp();cam={z:1,x:0,y:0};let k=oE(P(u,1.0,1.0));lay('eb',{y:(1-k)*170,r:(1-k)*1.2,s:1.03});k=oE(P(u,1.12,1.0));lay('er',{y:(1-k)*170,r:(1-k)*-1.2,s:1.03});
  [['t3',385],['t2',835]].forEach(([n,x],i)=>{const p=P(u,1.0+i*.17,.6);if(p<=0)return;const e=oX(p),[,,X,Y]=M[n];lay(n,{x:x-X,y:480-Y-(1-e)*70,s:1.30-.30*e,r:[-6,6][i]*(1-e)+[-.8,.7][i],li:1.3+8*(1-e),al:cl(p*5)})});
- wr('anos',1205,560,170,'NI',P(u,1.75,.8));wr('1994 – 2026',1213,650,64,'NN',P(u,2.05,.8),R2);wr('de compromisso com',1213,752,46,'NN',P(u,2.3,.7));wr('a integridade eleitoral',1213,810,46,'NN',P(u,2.45,.7));wr('e a democracia.',1213,868,46,'NI',P(u,2.6,.7));un(1215,886,285,P(u,3.0,.5));
+ wr('anos',1205,560,170,'NI',P(u,1.75,.8));wr('1994 – 2026',1213,650,64,'NN',P(u,ET[0],.8),R2);wr('de compromisso com',1213,752,46,'NN',P(u,ET[1],.7));wr('a integridade eleitoral',1213,810,46,'NN',P(u,ET[1]+1.1,.7));wr('e a democracia.',1213,868,46,'NI',P(u,ET[1]+2.4,.7));un(1215,886,285,P(u,ET[1]+3.0,.5));
  const L=IMG.logo,h=300,w=L.width*h/L.height,f=io2(P(u,1.55,.45)),lx=1215,ly=105;if(f>0){c.save();c.globalAlpha=f;c.drawImage(L,lx,ly,w,h);c.restore()}
  // folheto fecha em cubo e voa para o lugar do logótipo
  if(f<1){const e=1-io(P(u,0,.95)),m=io(P(u,.85,.8));c.save();c.globalAlpha=1-f;if(m>0){const s=lp(1,.335,m),cx=lx+w/2,cy=ly+h*.27;c.translate(lp(960,cx,m),lp(406,cy,m)-Math.sin(m*Math.PI)*40);c.scale(s,s);c.translate(-960,-406)}
