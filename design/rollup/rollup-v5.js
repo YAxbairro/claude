@@ -3,8 +3,8 @@
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');
 const N='#012776',L='#ECFA4D',CR='#FCF5E2',B3='#1E56C8',SKY='#6E98E8',DK='#011B57';
 const A=f=>fs.readFileSync(path.resolve(__dirname,'../../materiais/00-logo/aviao',f),'utf8');
-const SC=Number(process.argv[2]||1),W=850,H=2000,CX=425,CY=900;
-const out=path.join(__dirname,SC>1?'impressao-v5':'preview-v5');fs.mkdirSync(out,{recursive:true});
+const SC=Number(process.argv[2]||1),W=850,H=2000,CX=425,CY=900,EX=Number(process.env.EX||0); // EX = desfoque extra do fundo (px)
+const out=path.join(__dirname,(SC>1?'impressao-v5':'preview-v5')+(EX?'-desfoque'+EX:''));fs.mkdirSync(out,{recursive:true});
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
 // avião estilizado visto de cima, a apontar para cima, caixa 100x100 centrada em (50,50)
 const PLANE='M50 3C54.5 3 56.5 10 56.5 18V37L95 58V66L56.5 56V77L69 87V94L50 89L31 94V87L43.5 77V56L5 66V58L43.5 37V18C43.5 10 45.5 3 50 3Z';
@@ -32,7 +32,7 @@ V['1-convergir']=`<style>${base}body{${bg}}</style>${s}${halo}${logo()}${grain()
 // 2 — BILHETES: cartões de embarque espalhados, desfocados em profundidade
 {seed=5;let s='';const P=[[120,180,360,-14],[700,240,300,12],[60,1480,420,9],[760,1420,360,-10],[430,1880,460,-4],[-20,700,280,20],[880,820,320,-22],[300,40,220,6],[620,1700,240,16],[180,1150,200,-28],[740,1110,190,30]];
 P.forEach(([x,y,sz,rot],i)=>{const near=(sz-180)/280,bl=(1-near)*9+1,b=i%4==0?L:CR,st=i%4==0?CR:L;s+=ticket(x,y,sz,rot,i%3==2?B3:b,st,N,.30+near*.5,bl);});
-V['2-bilhetes']=`<style>${base}body{${bg}}</style>${s}${halo}${logo()}${grain()}`;}
+V['2-bilhetes']=`<style>${base}body{${bg}}</style><div class="a" style="left:0;top:0;width:${W}px;height:${H}px;filter:blur(${EX}px)">${s}</div>${halo}${logo()}${grain()}`;}
 // 3 — FORMAÇÃO: padrão de pequenos aviões todos na mesma direção, a abrir no centro
 {let s='';for(let r=0;r<22;r++)for(let c=0;c<9;c++){const x=c*110+(r%2?55:0)-20,y=r*100-20,d=Math.hypot((x-CX)/0.8,(y-CY)/1.25);if(d<520)continue;const f=Math.min(1,(d-520)/500);
 s+=plane(x,y,54,35,(r*9+c)%17==0?L:SKY,.22+f*.4,(1-f)*3);}
@@ -41,7 +41,7 @@ V['3-formacao']=`<style>${base}body{${bg}}</style>${s}${logo()}${grain()}`;}
 {seed=23;let s='';for(let i=0;i<30;i++){const x=rnd()*W,y=rnd()*H,dz=rnd();if(Math.hypot((x-CX)/0.8,(y-CY)/1.3)<430)continue;const bl=dz*12,op=.85-dz*.5;
 s+=i%3==0?ticket(x,y,140+(1-dz)*170,rnd()*60-30,i%2?CR:L,i%2?L:CR,N,op*.8,bl):plane(x,y,50+(1-dz)*110,rnd()*360,[CR,L,SKY][i%3],op,bl);}
 for(let i=0;i<40;i++){const x=rnd()*W,y=rnd()*H;s+=`<div class="a" style="left:${x}px;top:${y}px;width:${10+rnd()*26}px;height:${10+rnd()*26}px;border-radius:50%;background:${i%5?SKY:L};opacity:${.15+rnd()*.25};filter:blur(${2+rnd()*5}px)"></div>`;}
-V['4-ceu-cheio']=`<style>${base}body{${bg}}</style>${s}${halo}${logo()}${grain()}`;}
+V['4-ceu-cheio']=`<style>${base}body{${bg}}</style><div class="a" style="left:0;top:0;width:${W}px;height:${H}px;filter:blur(${EX}px)">${s}</div>${halo}${logo()}${grain()}`;}
 // 5 — PLANTA: um avião enorme em desenho técnico (linha), desfocado atrás do logo
 {const big=`<svg class="a" style="left:-475px;top:-160px;width:1800px;height:1800px;opacity:.5;filter:blur(1.5px)" viewBox="0 0 100 100"><path d="${PLANE}" fill="none" stroke="${SKY}" stroke-width=".18"/><path d="${PLANE}" fill="none" stroke="${SKY}" stroke-width=".06" transform="translate(50 50) scale(.93) translate(-50 -50)"/>
 <line x1="50" y1="0" x2="50" y2="100" stroke="${SKY}" stroke-width=".06" stroke-dasharray=".6 .6"/><line x1="0" y1="62" x2="100" y2="62" stroke="${SKY}" stroke-width=".06" stroke-dasharray=".6 .6"/></svg>`;
