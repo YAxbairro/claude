@@ -50,7 +50,7 @@ function E4(t){const wo=1-P(t,39.3,.5);YR.forEach((s,i)=>{const q=s[5],n=NE[q].i
   if(al<=0)return;usa('e'+String(i).padStart(2,'0'),'e'+i);const h=w*CH/CW;c.save();c.globalAlpha=al;c.translate(x+w/2,y+h/2+(1-e)*40);c.rotate(r*Math.PI/180);c.shadowColor='rgba(18,16,34,.40)';c.shadowBlur=26;c.shadowOffsetX=9;c.shadowOffsetY=14;c.drawImage(card(i),-w/2,-h/2,w,h);c.restore()});
  const T=(s,n,a,z,col)=>{const k=P(t,a,.5),o=1-P(t,z,.35);if(k<=0||o<=0)return;c.save();c.globalAlpha=o;c.font='800 150px Mo';c.letterSpacing='-0.02em';const nw=c.measureText(n).width;c.font=`74px ${ITA}`;c.letterSpacing='0px';const W=nw+34+c.measureText(s).width,X=960-W/2,Y=978;c.save();c.globalAlpha*=io2(k);tx(n,X,Y,'800 150px Mo',col,'left','-0.02em');c.restore();wr(s,X+nw+30,Y-6,74,ITA,P(t,a+.2,.7));c.restore()};
  const N=YR.filter((_,i)=>t>bornE(i)+.25).length;if(N)T('processos eleitorais',String(N),35.1,39.3,NVC);T('eleições autárquicas','8',40.1,42.8,LC.A);T('eleições legislativas','7',43.25,45.4,LC.L);T('eleições presidenciais','9',46.0,48.3,LC.P);T('segundas voltas','2',49.2,99,LC.P);
- if(t>49.4){circ(600,238,232,66,io2(P(t,49.6,.9)),8);un4(1090,330,520,P(t,50.0,.8))}}
+ if(t>49.4){circ(645,231,236,50,io2(P(t,49.6,.9)),8);un4(1110,405,335,P(t,50.0,.8))}}
 // ── F · de ilha em ilha, dentro e fora: só grafismo
 const mc4=t=>{const e=ez(P(t,54.9,2.1)),A=LL(-23.95,15.95),B=LL(-27,19);return[lp(A[0],B[0],1-Math.pow(1-e,3)),lp(A[1],B[1],1-Math.pow(1-e,3)),Math.exp(lp(Math.log(1.0+.02*P(t,50.8,4)),Math.log(.0465),e))]};
 const ISM=RT.map((_,i)=>null);
