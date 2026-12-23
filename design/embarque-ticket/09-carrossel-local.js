@@ -5,13 +5,13 @@ const N='#012776',L='#ECFA4D',CR='#FCF5E2',DK='#011B57';
 const LG=f=>fs.readFileSync(path.resolve(__dirname,'../../materiais/00-logo/aviao',f),'utf8');
 const b64=(f,m)=>`data:${m};base64,`+fs.readFileSync(f).toString('base64');
 const QR=b64(path.resolve(__dirname,'../../materiais/00-logo/qr-inscricao.png'),'image/png');
-const FOTO=b64(path.join(__dirname,'img','cmp-nacao-aviao-sunset.png'),'image/png');
+const FOTO=b64(path.join(__dirname,'img','cmp-nacao-cva-sunset.jpg'),'image/jpeg'); // avião Cabo Verde Airlines (foto do cliente) sobre o céu limpo
 const out=path.join(__dirname,'09-carrossel-local');fs.mkdirSync(out,{recursive:true});
 // zoom = escala da foto; ox/oy = ponto da foto (0–1) que fica no centro do slide
 const S=[
- {n:1,zoom:1.9,ox:.70,oy:.17,hdTop:560,lbl:'INÍCIO DA DESCIDA',h1:'APERTEM<br>OS <em>CINTOS.</em>',
+ {n:1,zoom:1.9,ox:.72,oy:.15,hdTop:560,lbl:'INÍCIO DA DESCIDA',h1:'APERTEM<br>OS <em>CINTOS.</em>',
   foot:`<div><h2>CONECTA DIÁSPORA 2027</h2><p><b>4 JAN 2027</b> · Cidade da Praia</p></div><span class="nx">DESLIZA →</span>`},
- {n:2,zoom:1.35,ox:.58,oy:.38,hdTop:430,lbl:'VOO CD 2027 · PRAIA',h1:'ATERRAGEM<br><em>CONFIRMADA.</em>',
+ {n:2,zoom:1.35,ox:.63,oy:.38,hdTop:430,lbl:'VOO CD 2027 · PRAIA',h1:'ATERRAGEM<br><em>CONFIRMADA.</em>',
   foot:`<div><h2>SEGUNDA, 4 JAN 2027</h2><p><b>14H00</b> · o local está a chegar</p></div><span class="nx">DESLIZA →</span>`},
  {n:3,zoom:1,ox:.5,oy:.5,lbl:'PRÓXIMA PARAGEM: PRAIA',h1:'BEM-VINDOS<br><em>A CASA.</em>',
   foot:`<div><h2>CÂMARA MUNICIPAL DA PRAIA</h2><p>Salão Nobre · Plateau<br><b>Segunda, 4 JAN 2027 · 14H00</b> · entrada gratuita</p></div><img class="qr" src="${QR}">`},

@@ -5,11 +5,12 @@ const N='#012776',L='#ECFA4D',CR='#FCF5E2',DK='#011B57';
 const LG=f=>fs.readFileSync(path.resolve(__dirname,'../../materiais/00-logo/aviao',f),'utf8');
 const b64=(f,m)=>`data:${m};base64,`+fs.readFileSync(f).toString('base64');
 const QR=b64(path.resolve(__dirname,'../../materiais/00-logo/qr-inscricao.png'),'image/png');
-const PAN=b64(path.join(__dirname,'img','panorama-local-sunset.jpg'),'image/jpeg'); // 6336x2688, céu + foto real unidos com IA
+const PAN=b64(path.join(__dirname,'img','panorama-local-sunset-sem-aviao.jpg'),'image/jpeg'); // 6336x2688, céu + foto real (avião genérico apagado)
+const CVA=b64(path.join(__dirname,'img','cva-aviao-recorte.png'),'image/png'); // avião Cabo Verde Airlines (foto do cliente, recortada)
 const W=3240,H=1350;
 const PW=3320,PH=PW*2688/6336,PX=-60,PY=H-PH;
 const out=path.join(__dirname,'10-panorama-local');fs.mkdirSync(out,{recursive:true});
-const route=`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;z-index:3"><path d="M1010,470 C1500,520 2050,780 2505,760" fill="none" stroke="${L}" stroke-width="5" stroke-dasharray="3 18" stroke-linecap="round" opacity=".95"/><circle cx="2505" cy="760" r="28" fill="${L}" opacity=".35"/><circle cx="2505" cy="760" r="12" fill="${L}"/></svg>`;
+const route=`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;z-index:3"><path d="M1025,615 C1500,640 2050,780 2505,760" fill="none" stroke="${L}" stroke-width="5" stroke-dasharray="3 18" stroke-linecap="round" opacity=".95"/><circle cx="2505" cy="760" r="28" fill="${L}" opacity=".35"/><circle cx="2505" cy="760" r="12" fill="${L}"/></svg>`;
 const html=`<html><head><meta charset="utf-8"><style>*{margin:0;box-sizing:border-box}
 body{width:${W}px;height:${H}px;position:relative;overflow:hidden;font-family:Inter;background:${N}}
 .pan{position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px}
@@ -29,7 +30,7 @@ body{width:${W}px;height:${H}px;position:relative;overflow:hidden;font-family:In
 .rw h2{font:400 44px/1.05 Anton;color:${CR}}.rw p{margin-top:8px;font:600 22px/1.35 Inter;color:#D6DEF0}.rw p b{color:${L}}
 .rw img{width:120px;height:120px;background:#fff;padding:8px;border-radius:12px}
 .cr{right:14px;top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right top;font:600 12px Inter;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(1,20,70,.7)}
-</style></head><body><img class="pan" src="${PAN}"><div class="sh"></div>${route}
+</style></head><body><img class="pan" src="${PAN}"><img src="${CVA}" style="position:absolute;z-index:2;left:20px;top:370px;width:1000px;transform:rotate(5deg);filter:sepia(.22) saturate(1.05) brightness(.96) drop-shadow(0 16px 22px rgba(60,20,50,.22))"><div class="sh"></div>${route}
 <div class="z lg">${LG('logo-aviao-horizontal-sobre-escuro.svg')}</div>
 <div class="z ct" style="left:${1080-60-82}px">1 / 3</div><div class="z ct" style="left:${2160-60-82}px">2 / 3</div><div class="z ct" style="left:${3240-60-82}px">3 / 3</div>
 <div class="z hd" style="left:60px;top:720px"><small>INÍCIO DA DESCIDA</small><h1>APERTEM<br>OS <em>CINTOS.</em></h1></div>
