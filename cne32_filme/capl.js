@@ -1,0 +1,1 @@
+const fs=require('fs');let s=fs.readFileSync(__dirname+'/cap.js','utf8').replace("for(let i=+a;i<+b;i+=+st){","for(const i of a.split(',').map(x=>Math.round(x*25))){").replace("process.argv.slice(2)","[5,process.argv[2],0,0,process.argv[3]]");fs.writeFileSync(__dirname+'/capx.js',s);
