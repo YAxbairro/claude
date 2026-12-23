@@ -1,0 +1,2 @@
+O="-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart"
+ffmpeg -v error -y -framerate 25 -i f10/%04d.jpg -i ../snd/mix6.wav -t 202 -filter_complex "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,split[a][b]" -map "[a]" -map 1:a -c:v libx264 -preset veryfast -crf 18 -maxrate 16M -bufsize 32M -c:a aac -b:a 256k $O ../cne32/CNE_32anos_filme_v6.mp4 -map "[b]" -map 1:a -c:v libx264 -preset veryfast -b:v 3500k -maxrate 6000k -bufsize 12M -c:a aac -b:a 192k $O ../cne32/CNE_32anos_filme_v6_partilha.mp4
