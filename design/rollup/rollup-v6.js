@@ -6,7 +6,8 @@ const N='#012776',L='#ECFA4D',CR='#FCF5E2',B3='#1E56C8',SKY='#6E98E8',DK='#011B5
 const A=f=>fs.readFileSync(path.resolve(__dirname,'../../materiais/00-logo/aviao',f),'utf8');
 const inner=f=>A(f).replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
 const b64=(f,m)=>`data:${m};base64,`+fs.readFileSync(f).toString('base64');
-const IMG={cmp:b64(path.resolve(__dirname,'../embarque-ticket/img/cmp-real-sunset.jpg'),'image/jpeg'),ceu:b64(path.resolve(__dirname,'../embarque-ticket/img/ceu-largo-sunset.jpg'),'image/jpeg')};
+const IMG={cmp:b64(path.resolve(__dirname,'../embarque-ticket/img/cmp-real-sunset.jpg'),'image/jpeg'),ceu:b64(path.resolve(__dirname,'../embarque-ticket/img/ceu-largo-sunset.jpg'),'image/jpeg'),
+  cva:b64(path.resolve(__dirname,'../embarque-ticket/img/cva-aviao-recorte.png'),'image/png')}; // avião Cabo Verde Airlines (foto enviada pelo cliente, recortada)
 const M=JSON.parse(fs.readFileSync(path.join(__dirname,'mapa-pontos.json'),'utf8'));
 const SC=Number(process.argv[2]||1),W=850,H=2000;
 const out=path.join(__dirname,SC>1?'impressao-v6':'preview-v6');fs.mkdirSync(out,{recursive:true});
@@ -58,7 +59,10 @@ ${card()}
 <div class="a pls" style="left:30px;right:30px;top:1690px">${PIL(L,CR)}</div>${grain}`,
 // B — mesmo, com a foto do avião ao pôr do sol
 'B-bilhete-aviao':`<style>${css}body{background:${N}}</style>
-${foto('ceu',1000,640,'22% 45%')}
+<div class="a" style="left:0;top:1000px;width:${W}px;height:640px;overflow:hidden"><img class="a" src="${IMG.ceu}" style="left:-1180px;top:-260px;width:2050px;height:1144px"></div>
+<div class="a" style="left:0;right:0;top:998px;height:260px;background:linear-gradient(180deg,${N},rgba(1,39,118,0))"></div>
+<div class="a" style="left:0;right:0;top:1440px;height:202px;background:linear-gradient(180deg,rgba(1,27,87,0),${DK})"></div>
+<img class="a" src="${IMG.cva}" style="left:30px;top:1170px;width:790px;transform:rotate(-7deg);filter:sepia(.18) saturate(1.05) brightness(.97) drop-shadow(0 18px 24px rgba(40,10,40,.25))">
 <div class="a" style="left:0;top:700px">${mapa(CR,.22,L,'#D6DEF0')}</div>
 ${card()}
 <div class="a" style="left:0;right:0;top:1640px;bottom:0;background:${DK}"></div>
