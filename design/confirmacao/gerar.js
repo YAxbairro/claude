@@ -1,7 +1,7 @@
 // Confirmação de inscrição: um cartão de embarque (PNG) e um e-mail (HTML) por participante.
 // Uso (exemplo):  NODE_PATH=$(npm root -g) node gerar.js
 // Uso (real):     NODE_PATH=$(npm root -g) node gerar.js participantes.json saida-real
-//   participantes.json = [{"nome": "...", "email": "..."}]  (não vai para o repositório)
+//   participantes.json = [{"nome": "...", "email": "...", "lingua": "fr" (opcional)}]  (não vai para o repositório)
 // Os dados do evento (local, hora, links) estão em config.json.
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const R = p => path.resolve(__dirname, p);
@@ -48,26 +48,38 @@ small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3}}
 </body></html>`;
 
 // ---------- E-MAIL (HTML simples, compatível com Gmail) ----------
-const email = (nome, img) => {
-  const pn = nome.split(' ')[0];
+const T = {
+  pt: { ola: 'Olá', conf: 'A tua inscrição no <b>Conecta Diáspora 2027</b> está confirmada. Este é o teu cartão de embarque.', q: 'Quando', o: 'Onde', data: CFG.data_extenso,
+    seg: 'O local e a hora seguem nos próximos dias.', lug: 'Os lugares são limitados. <b>Confirma que vens</b>, para guardarmos o teu lugar:', bt: 'RESPONDE A ESTE E-MAIL COM “SIM”',
+    dia: 'No dia, mostra este cartão à entrada (no telemóvel serve).', wa: 'Junta-te ao grupo dos participantes no WhatsApp, onde vamos partilhar o local, a hora e as novidades:', wl: 'entrar no grupo',
+    ate: 'Até dia 4!', eq: 'Equipa Conecta Diáspora 2027', alt: 'Cartão de embarque',
+    rod: 'EN · Your registration is confirmed. Please reply <b style="color:#ECFA4D">YES</b> to confirm you are coming. Venue and time will follow soon. See you on 4 January in Praia.' },
+  fr: { ola: 'Bonjour', conf: 'Votre inscription au <b>Conecta Diáspora 2027</b> est confirmée. Voici votre carte d’embarquement.', q: 'Quand\u00a0', o: 'Où\u00a0', data: '4 janvier 2027',
+    seg: 'Le lieu et l’heure vous seront communiqués dans les prochains jours.', lug: 'Les places sont limitées. <b>Confirmez votre présence</b> pour que nous gardions votre place :', bt: 'RÉPONDEZ « OUI » À CET E-MAIL',
+    dia: 'Le jour J, présentez cette carte à l’entrée (sur votre téléphone, c’est suffisant).', wa: 'Rejoignez le groupe WhatsApp des participants, où nous partagerons le lieu, l’heure et les nouvelles :', wl: 'rejoindre le groupe',
+    ate: 'À très bientôt, le 4 janvier !', eq: 'L’équipe Conecta Diáspora 2027', alt: 'Carte d’embarquement',
+    rod: 'PT · A tua inscrição está confirmada. Responde <b style="color:#ECFA4D">SIM</b> para confirmar que vens. O local e a hora seguem em breve. Até dia 4, na Praia.' },
+};
+const email = (nome, img, lang = 'pt') => {
+  const pn = nome.split(' ')[0], t = T[lang] || T.pt;
   return `<div style="padding:24px 0;font-family:Arial,Helvetica,sans-serif;color:${TX}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F4F1E8" style="background-color:#F4F1E8"><tr><td align="center" style="padding:24px 0">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:14px;overflow:hidden">
-<tr><td><img src="${img}" width="600" alt="Cartão de embarque Conecta Diáspora 2027 — ${esc(nome)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
+<tr><td><img src="${img}" width="600" alt="${t.alt} Conecta Diáspora 2027 — ${esc(nome)}" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding:28px 32px 8px;font-size:16px;line-height:1.55">
-<p style="margin:0 0 14px">Olá ${esc(pn)},</p>
-<p style="margin:0 0 14px">A tua inscrição no <b>Conecta Diáspora 2027</b> está confirmada. Este é o teu cartão de embarque.</p>
-<p style="margin:0 0 14px"><b>Quando:</b> ${esc(CFG.data_extenso)}<br><b>Onde:</b> ${esc(CFG.cidade)}</p>
-<p style="margin:0 0 14px">O local e a hora seguem nos próximos dias.</p>
-<p style="margin:0 0 18px">Os lugares são limitados. <b>Confirma que vens</b>, para guardarmos o teu lugar:</p>
+<p style="margin:0 0 14px">${t.ola} ${esc(pn)},</p>
+<p style="margin:0 0 14px">${t.conf}</p>
+<p style="margin:0 0 14px"><b>${t.q}:</b> ${esc(t.data)}<br><b>${t.o}:</b> ${esc(CFG.cidade)}</p>
+<p style="margin:0 0 14px">${t.seg}</p>
+<p style="margin:0 0 18px">${t.lug}</p>
 </td></tr>
-<tr><td align="center" style="padding:0 32px 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="${L}" style="background-color:${L};color:${N};font-weight:bold;font-size:16px;letter-spacing:1px;padding:15px 28px;border-radius:10px">RESPONDE A ESTE E-MAIL COM “SIM”</td></tr></table></td></tr>
+<tr><td align="center" style="padding:0 32px 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="${L}" style="background-color:${L};color:${N};font-weight:bold;font-size:16px;letter-spacing:1px;padding:15px 28px;border-radius:10px">${t.bt}</td></tr></table></td></tr>
 <tr><td style="padding:0 32px 26px;font-size:16px;line-height:1.55">
-<p style="margin:0 0 14px">No dia, mostra este cartão à entrada (no telemóvel serve).</p>
-${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">Junta-te ao grupo dos participantes no WhatsApp, onde vamos partilhar o local, a hora e as novidades: <a href="${esc(CFG.whatsapp)}" style="color:${B3};font-weight:bold">entrar no grupo</a></p>` : ''}
-<p style="margin:0">Até dia 4!<br><b>Equipa Conecta Diáspora 2027</b></p>
+<p style="margin:0 0 14px">${t.dia}</p>
+${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">${t.wa} <a href="${esc(CFG.whatsapp)}" style="color:${B3};font-weight:bold">${t.wl}</a></p>` : ''}
+<p style="margin:0">${t.ate}<br><b>${t.eq}</b></p>
 </td></tr>
-<tr><td bgcolor="${N}" style="padding:16px 32px;background-color:${N};color:#D6DEF0;font-size:13px;line-height:1.5">EN · Your registration is confirmed. Please reply <b style="color:${L}">YES</b> to confirm you are coming. Venue and time will follow soon. See you on 4 January in Praia.</td></tr>
+<tr><td bgcolor="${N}" style="padding:16px 32px;background-color:${N};color:#D6DEF0;font-size:13px;line-height:1.5">${t.rod}</td></tr>
 </table></td></tr></table></div>`;
 };
 
@@ -87,8 +99,8 @@ ${CFG.whatsapp && !CFG.whatsapp.startsWith('[') ? `<p style="margin:0 0 14px">Ju
     await p.setViewportSize({ width: 1600, height: 760 }); await p.setContent(cartao(nome, num));
     await p.evaluate(async () => { await document.fonts.ready; const e = document.getElementById('nm'), w = e.parentElement.clientWidth; let f = 92; while (e.getBoundingClientRect().width > w && f > 36) { f -= 2; e.style.fontSize = f + 'px'; } });
     const png = `${OUT}/cartoes/${base}.png`; await p.screenshot({ path: png });
-    fs.writeFileSync(`${OUT}/emails/${base}.html`, email(nome, 'cid:att0'));
-    resumo.push({ num, nome, email: pp.email, cartao: png, html: `${OUT}/emails/${base}.html` });
+    fs.writeFileSync(`${OUT}/emails/${base}.html`, email(nome, 'cid:att0', pp.lingua));
+    resumo.push({ num, nome, email: pp.email, lingua: pp.lingua || 'pt', cartao: png, html: `${OUT}/emails/${base}.html` });
     if (i === 0) { // pré-visualização do e-mail com a imagem embutida
       const prev = email(nome, 'data:image/png;base64,' + fs.readFileSync(png).toString('base64'));
       await p.setViewportSize({ width: 680, height: 400 }); await p.setContent('<html><head><meta charset="utf-8"></head><body style="margin:0">' + prev + '</body></html>');

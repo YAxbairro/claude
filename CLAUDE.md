@@ -35,7 +35,7 @@
 ## Confirmação de inscrições (processo combinado)
 - O utilizador avisa quando há novos inscritos. Eu: procuro no Gmail as notificações do Jotform (`from:noreply@jotform.com subject:"Conecta Diáspora 2027 — Inscrição"`) posteriores à última processada, leio cada uma com get_thread, gero o cartão com o nome e crio um rascunho por pessoa. **Não envio**: o utilizador revê e envia.
 - Ferramenta: `design/confirmacao/gerar.js` (modelo, cores compatíveis com o Gmail, imagem embutida como `cid:att0`). A lista real (`participantes.json`, `saida-real/`) não vai para o repositório.
-- Numeração dos cartões por ordem de inscrição. **Último Nº enviado: 031** (inscrição de 22/12/2026, 00:02 UTC). O próximo é o 032. Ignorar inscrições repetidas (mesmo e-mail).
+- Numeração dos cartões por ordem de inscrição. **Último Nº enviado: 031** (inscrição de 22/12/2026, 00:02 UTC). **032–034 em rascunho** (última inscrição processada: 23/12/2026, 09:59 UTC). O próximo é o 035. Quem preenche o formulário em francês recebe o e-mail em francês (`"lingua": "fr"` em `participantes.json`). Confirmações de presença: respostas à thread "Inscrição confirmada". Ignorar inscrições repetidas (mesmo e-mail).
 - Versão atual: sem local nem hora ("seguem nos próximos dias"), com o link do grupo de WhatsApp.
 
 ## Evento: local
