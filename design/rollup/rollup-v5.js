@@ -19,7 +19,9 @@ const ticket=(x,y,s,rot,body,stub,ink,op,blur)=>`<svg class="a" style="left:${x-
 <g fill="${ink}">${bc}</g><line x1="218" y1="12" x2="218" y2="118" stroke="${ink}" stroke-width="2" stroke-dasharray="4 5" opacity=".5"/></svg>`;
 const base=`*{margin:0;box-sizing:border-box}body{width:${W}px;height:${H}px;position:relative;overflow:hidden}.a{position:absolute}svg{display:block;overflow:visible}
 .lg{left:50%;transform:translateX(-50%);width:640px;z-index:5}.lg svg{width:100%;height:auto}`;
-const logo=(top=500,v='sobre-escuro')=>`<div class="a lg" style="top:${top}px">${A('logo-aviao-vertical-'+v+'.svg')}</div>`;
+// logo vertical SEM a data (o "2027" é um <text> no SVG): retira-se e recorta-se a caixa
+const semData=v=>A('logo-aviao-vertical-'+v+'.svg').replace(/<text[\s\S]*?<\/text>/,'').replace('height="922" viewBox="0 0 754 922"','height="775" viewBox="0 0 754 775"');
+const logo=(top=562,v='sobre-escuro')=>`<div class="a lg" style="top:${top}px">${semData(v)}</div>`;
 const halo=`<div class="a" style="z-index:3;left:${CX-420}px;top:${CY-520}px;width:840px;height:1040px;background:radial-gradient(closest-side,${N} 45%,rgba(1,39,118,0))"></div>`;
 const grain=(op=.1)=>`<svg class="a" style="left:0;top:0;z-index:6;opacity:${op};mix-blend-mode:overlay" width="${W}" height="${H}"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>`;
 const bg=`background:radial-gradient(900px 1300px at 50% 45%,#0A3A9E,${N} 55%,${DK})`;
