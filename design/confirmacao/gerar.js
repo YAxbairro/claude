@@ -49,16 +49,16 @@ small{display:block;font:800 15px Inter;letter-spacing:4px;color:${B3}}
 
 // ---------- E-MAIL (HTML simples, compatível com Gmail) ----------
 const T = {
-  pt: { ola: 'Olá', conf: 'A tua inscrição no <b>Conecta Diáspora 2027</b> está confirmada. Este é o teu cartão de embarque.', q: 'Quando', o: 'Onde', data: CFG.data_extenso,
-    seg: 'O local e a hora seguem nos próximos dias.', lug: 'Os lugares são limitados. <b>Confirma que vens</b>, para guardarmos o teu lugar:', bt: 'RESPONDE A ESTE E-MAIL COM “SIM”',
-    dia: 'No dia, mostra este cartão à entrada (no telemóvel serve).', wa: 'Junta-te ao grupo dos participantes no WhatsApp, onde vamos partilhar o local, a hora e as novidades:', wl: 'entrar no grupo',
+  pt: { ola: 'Olá', conf: 'A tua inscrição no <b>Conecta Diáspora 2027</b> está confirmada. Este é o teu cartão de embarque.', q: 'Quando', o: 'Onde', data: CFG.quando || CFG.data_extenso, mapa: 'ver no mapa',
+    seg: CFG.local ? '' : 'O local e a hora seguem nos próximos dias.', lug: 'Os lugares são limitados. <b>Confirma que vens</b>, para guardarmos o teu lugar:', bt: 'RESPONDE A ESTE E-MAIL COM “SIM”',
+    dia: 'No dia, mostra este cartão à entrada (no telemóvel serve).', wa: 'Junta-te ao grupo dos participantes no WhatsApp, onde vamos partilhar as novidades:', wl: 'entrar no grupo',
     ate: 'Até dia 4!', eq: 'Equipa Conecta Diáspora 2027', alt: 'Cartão de embarque',
-    rod: 'EN · Your registration is confirmed. Please reply <b style="color:#ECFA4D">YES</b> to confirm you are coming. Venue and time will follow soon. See you on 4 January in Praia.' },
-  fr: { ola: 'Bonjour', conf: 'Votre inscription au <b>Conecta Diáspora 2027</b> est confirmée. Voici votre carte d’embarquement.', q: 'Quand\u00a0', o: 'Où\u00a0', data: '4 janvier 2027',
-    seg: 'Le lieu et l’heure vous seront communiqués dans les prochains jours.', lug: 'Les places sont limitées. <b>Confirmez votre présence</b> pour que nous gardions votre place :', bt: 'RÉPONDEZ « OUI » À CET E-MAIL',
-    dia: 'Le jour J, présentez cette carte à l’entrée (sur votre téléphone, c’est suffisant).', wa: 'Rejoignez le groupe WhatsApp des participants, où nous partagerons le lieu, l’heure et les nouvelles :', wl: 'rejoindre le groupe',
+    rod: 'EN · Your registration is confirmed. Please reply <b style="color:#ECFA4D">YES</b> to confirm you are coming. ' + (CFG.local ? 'Venue: Praia City Hall (Plateau), Monday 4 January, 2 pm. See you there!' : 'Venue and time will follow soon. See you on 4 January in Praia.') + '' },
+  fr: { ola: 'Bonjour', conf: 'Votre inscription au <b>Conecta Diáspora 2027</b> est confirmée. Voici votre carte d’embarquement.', q: 'Quand\u00a0', o: 'Où\u00a0', data: CFG.quando_fr || '4 janvier 2027', mapa: 'voir le plan',
+    seg: CFG.local ? '' : 'Le lieu et l’heure vous seront communiqués dans les prochains jours.', lug: 'Les places sont limitées. <b>Confirmez votre présence</b> pour que nous gardions votre place :', bt: 'RÉPONDEZ « OUI » À CET E-MAIL',
+    dia: 'Le jour J, présentez cette carte à l’entrée (sur votre téléphone, c’est suffisant).', wa: 'Rejoignez le groupe WhatsApp des participants, où nous partagerons les nouvelles :', wl: 'rejoindre le groupe',
     ate: 'À très bientôt, le 4 janvier !', eq: 'L’équipe Conecta Diáspora 2027', alt: 'Carte d’embarquement',
-    rod: 'PT · A tua inscrição está confirmada. Responde <b style="color:#ECFA4D">SIM</b> para confirmar que vens. O local e a hora seguem em breve. Até dia 4, na Praia.' },
+    rod: 'PT · A tua inscrição está confirmada. Responde <b style="color:#ECFA4D">SIM</b> para confirmar que vens. ' + (CFG.local ? 'Local: Câmara Municipal da Praia (Plateau), segunda-feira, 4 de janeiro, 14h00.' : 'O local e a hora seguem em breve. Até dia 4, na Praia.') + '' },
 };
 const email = (nome, img, lang = 'pt') => {
   const pn = nome.split(' ')[0], t = T[lang] || T.pt;
@@ -69,8 +69,8 @@ const email = (nome, img, lang = 'pt') => {
 <tr><td style="padding:28px 32px 8px;font-size:16px;line-height:1.55">
 <p style="margin:0 0 14px">${t.ola} ${esc(pn)},</p>
 <p style="margin:0 0 14px">${t.conf}</p>
-<p style="margin:0 0 14px"><b>${t.q}:</b> ${esc(t.data)}<br><b>${t.o}:</b> ${esc(CFG.cidade)}</p>
-<p style="margin:0 0 14px">${t.seg}</p>
+<p style="margin:0 0 14px"><b>${t.q}:</b> ${esc(t.data)}<br><b>${t.o}:</b> ${esc(CFG.local || CFG.cidade)}${CFG.mapa && CFG.local ? ` · <a href="${esc(CFG.mapa)}" style="color:${B3}">${t.mapa}</a>` : ''}</p>
+${t.seg ? `<p style="margin:0 0 14px">${t.seg}</p>` : ''}
 <p style="margin:0 0 18px">${t.lug}</p>
 </td></tr>
 <tr><td align="center" style="padding:0 32px 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="${L}" style="background-color:${L};color:${N};font-weight:bold;font-size:16px;letter-spacing:1px;padding:15px 28px;border-radius:10px">${t.bt}</td></tr></table></td></tr>
