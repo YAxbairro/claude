@@ -47,6 +47,7 @@ for i_ in range(7):TP(173.1+i_*.2+.25,-29,0,.8+.04*i_)
 for a_ in(175.95,176.5,177.05):TP(a_,-29,0,.95)
 for x_ in range(0,27,2):P_(177.5+x_*.065+.3,-33)
 PG(181.2,-31);TP(184.7,-23,0,.7);LOW(184.9,-19)
+P_(180.45,-27,0)
 ir=rng.randn(int(.9*SR),2)*np.exp(-np.arange(int(.9*SR))/SR*7)[:,None];ir=flt(ir,300,5000);ir/=np.sqrt((ir**2).sum(0));L=1<<int(np.ceil(np.log2(N+len(ir))));wet=np.stack([np.fft.irfft(np.fft.rfft(fx[:,k],L)*np.fft.rfft(ir[:,k],L))[:N] for k in(0,1)],1);fx=(fx+wet*.2)*2.5
 _,v=wavfile.read('../voz/n7/n.wav');v=v/32768;vo=np.zeros(N);o=int(OFF*SR);v=v[:N-o];vo[o:o+len(v)]=v
 W=[]
