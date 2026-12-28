@@ -12,6 +12,7 @@
 - Ser rápido: mostrar imagens depressa e não planear demais.
 - Ser proativo: não perguntar o que se pode fazer, por exemplo pesquisar a foto de um convidado.
 - Antes de usar fal (geração por IA), avisar sempre.
+- Recortes de pessoas (convidados): usar rembg `birefnet-portrait` + `pymatting.estimate_foreground_ml` (tira a auréola do fundo no cabelo). Antes de enviar, ver SEMPRE a borda do cabelo ampliada à resolução real.
 
 ## Logo (estado atual)
 - O logo original está em `materiais/00-logo/`: dois arcos entrelaçados com pontas retas e um ponto lima no encontro. O arco de cima é creme e o de baixo é lima, sobre azul-marinho.
