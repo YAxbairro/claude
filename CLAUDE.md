@@ -40,4 +40,4 @@
 - Versão atual: sem local nem hora ("seguem nos próximos dias"), com o link do grupo de WhatsApp.
 
 ## Evento: local
-- Câmara Municipal da Praia (CMP), Paços do Concelho, Plateau · segunda-feira, 4 JAN 2027 · 14h00. Sala: "Salão Nobre" (assumido, por confirmar). Carrossel do local: `design/embarque-ticket/09-carrossel-local.js`; panorâmica (3 slides contínuos): `10-panorama-local.js`. Não inventar ruas/casas que não sejam do Plateau.
+- Câmara Municipal da Praia (CMP), Paços do Concelho, Plateau · segunda-feira, 4 JAN 2027 · 14h00. 14h00–18h00. Sala: **Salão do Munícipe** (confirmado nos convites oficiais da Fundação, 28/12). ATENÇÃO: os carrosséis 09 e 10 ainda dizem "Salão Nobre" — corrigir se o utilizador pedir. Painel II: «Do Projeto ao Investimento: Instituições, Financiamento e Oportunidades para Empreender em Cabo Verde» (convidados: PCA da Pró-Capital, Pró-Garante e Pró-Empresa; posts em `design/painel2/`). Carrossel do local: `design/embarque-ticket/09-carrossel-local.js`; panorâmica (3 slides contínuos): `10-panorama-local.js`. Não inventar ruas/casas que não sejam do Plateau.
