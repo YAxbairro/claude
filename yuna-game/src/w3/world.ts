@@ -25,6 +25,8 @@ import { Hunt } from './hunt.ts';
 
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const tmp = new THREE.Vector3(), V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+/** Height of her feet while she swims (the swimming pose lies flat). */
+const SWIM_Y = -0.32;
 type Mode = 'walk' | 'boat' | 'cut';
 type Actor = { c: Critter; m: number; badge: THREE.Sprite | null; bubble: ReturnType<typeof soap> | null; x: number; z: number; y: number };
 
@@ -130,7 +132,7 @@ export function worldScreen(root: HTMLElement) {
   function dropAt(x: number, z: number, hd: number) {
     yuna.root.position.set(I.center.x + x, height(x, z), I.center.z + z); yuna.heading = hd; yuna.vel.set(0, 0, 0); yuna.vy = 0; yuna.ground = true; route = [];
     cat.root.position.set(I.center.x + x + 1, height(x + 1, z), I.center.z + z + 0.6); cat.heading = hd; camYaw = hd + Math.PI;
-    if (pal) pal.root.position.set(I.center.x + x - 1.1, height(x - 1.1, z), I.center.z + z + 0.9);
+    if (pal) pal.root.position.set(I.center.x + x - 0.85, height(x - 0.85, z), I.center.z + z - 1.5 * Math.cos(hd + Math.PI));
   }
   const berth = (q: Isle) => ({ x: q.center.x + 2.35, z: q.center.z + q.pier.z1 - 2.4 });
   function moor() { const b = berth(I); boat.root.position.set(b.x, 0, b.z); boat.heading = 0; boat.speed = 0; boat.root.rotation.y = 0; }
@@ -277,13 +279,13 @@ export function worldScreen(root: HTMLElement) {
     const moved = Math.hypot(nx - px, nz - pz);
     if (yuna.ground && g0 - y > Math.max(0.34, moved * 1.6)) { const gx = height(nx, pz), gz = height(px, nz); if (gx - y < 0.3) nz = pz; else if (gz - y < 0.3) nx = px; else { nx = px; nz = pz; } }
     else if (!yuna.ground && g0 > y + 0.55) { nx = px; nz = pz; }
-    const g = height(nx, nz), wet = g < -0.72;
+    const g = height(nx, nz), wet = g < SWIM_Y - 0.05;
     if (s.jump && (yuna.ground || yuna.swim)) { yuna.vy = 9.4; yuna.ground = false; yuna.swim = false; yuna.shot = null; sfx('whoosh', { vol: 0.35, rate: 1.3 }); }
     s.jump = false;
-    if (yuna.swim) { y += (-0.98 + Math.sin(t * 2.4) * 0.05 - y) * Math.min(1, dt * 8); if (!wet) { yuna.swim = false; yuna.ground = true; } }
+    if (yuna.swim) { y += (SWIM_Y + Math.sin(t * 2.4) * 0.05 - y) * Math.min(1, dt * 8); if (!wet) { yuna.swim = false; yuna.ground = true; } }
     else {
       yuna.vy -= 25 * dt; y += yuna.vy * dt;
-      const floor = wet ? -0.95 : g;
+      const floor = wet ? SWIM_Y : g;
       if (y <= floor + (yuna.ground && yuna.vy <= 0 ? 0.42 : 0)) {
         if (!yuna.ground && yuna.vy < -3) { sfx(wet ? 'splash' : 'drop', { vol: 0.35 }); if (!wet) sparks.burst(yuna.root.position, 4, ['#ffffff'], 1.4); }
         y = floor; yuna.vy = 0; yuna.ground = true; if (wet) { if (!yuna.swim) sfx('splash', { vol: 0.5 }); yuna.swim = true; yuna.ground = false; }
@@ -298,7 +300,10 @@ export function worldScreen(root: HTMLElement) {
     yuna.shadow.position.set(yuna.root.position.x, Math.max(g, -0.02) + 0.05, yuna.root.position.z); yuna.shadow.visible = !yuna.swim; yuna.shadow.scale.setScalar(Math.max(0.35, 1 - (y - g) * 0.14));
   }
   function follow(root3: THREE.Object3D, a: { heading: number }, dt: number, back: number, side: number): number {
-    const yh = yuna.heading, gx = yuna.root.position.x - Math.sin(yh) * back + Math.cos(yh) * side, gz = yuna.root.position.z - Math.cos(yh) * back - Math.sin(yh) * side, dx = gx - root3.position.x, dz = gz - root3.position.z, d = Math.hypot(dx, dz);
+    const yh = yuna.heading;
+    // On the pier or by the water they walk behind her instead of beside her.
+    if (!yuna.swim && height(yuna.root.position.x - I.center.x + Math.cos(yh) * side, yuna.root.position.z - I.center.z - Math.sin(yh) * side) < 0.1) { back = side > 0 ? 1.1 : 1.9; side *= 0.4; }
+    const gx = yuna.root.position.x - Math.sin(yh) * back + Math.cos(yh) * side, gz = yuna.root.position.z - Math.cos(yh) * back - Math.sin(yh) * side, dx = gx - root3.position.x, dz = gz - root3.position.z, d = Math.hypot(dx, dz);
     if (d > 16) { root3.position.set(gx, yuna.root.position.y, gz); return 0; }
     const sp = d < 0.55 || (yuna.speed < 0.2 && d < 1.5) ? 0 : Math.min(8, d * 2.6);
     if (sp) { let x = root3.position.x + (dx / d) * sp * dt - I.center.x, z = root3.position.z + (dz / d) * sp * dt - I.center.z; [x, z] = I.collide(x, z, 0.28); root3.position.x = I.center.x + x; root3.position.z = I.center.z + z; a.heading += wrapA(Math.atan2(dx, dz) - a.heading) * Math.min(1, dt * 9); }
@@ -405,7 +410,7 @@ export function worldScreen(root: HTMLElement) {
     if (input.s.tap) { const q = input.s.tap; input.s.tap = null; unlock(); if (mode === 'walk' && !shop) tapAt(q.x, q.y); }
     if (input.s.act) { input.s.act = false; if (act) act(); else if (near) (mcard.querySelector('.go') as HTMLElement | null)?.dispatchEvent(new Event('go')); }
     if (mode === 'walk' && !shop) walk(dt); else if (mode === 'boat') sail(dt); else { yuna.root.rotation.y = yuna.heading; yuna.speed = 0; }
-    if (mode !== 'boat') { boat.bob(t, dt); boat.root.position.y = 0; cat.speed = mode === 'walk' ? follow(cat.root, cat, dt, 1.15, 0.85) : 0; if (pal && palSh) { const o = { heading: palH }; const sp = mode === 'walk' ? follow(pal.root, o, dt, 1.7, -0.95) : 0; palH = o.heading; pal.update(dt, sp); palSh.position.set(pal.root.position.x, pal.root.position.y + 0.05, pal.root.position.z); palSh.visible = true; } }
+    if (mode !== 'boat') { boat.bob(t, dt); boat.root.position.y = 0; cat.speed = mode === 'walk' ? follow(cat.root, cat, dt, 0.7, 1.05) : 0; if (pal && palSh) { const o = { heading: palH }; const sp = mode === 'walk' ? follow(pal.root, o, dt, 0.6, -1.5) : 0; palH = o.heading; pal.update(dt, sp); palSh.position.set(pal.root.position.x, pal.root.position.y + 0.05, pal.root.position.z); palSh.visible = true; } }
     else { if (pal) pal.update(dt, 0); if (palSh) palSh.visible = false; }
     if (mode === 'boat') yuna.play('idle'); 
     yuna.animate(dt); cat.update(dt); cat.shadow.visible = mode !== 'boat'; cat.shadow.position.set(cat.root.position.x, cat.root.position.y + 0.05, cat.root.position.z);
@@ -451,7 +456,7 @@ export function worldScreen(root: HTMLElement) {
       moor(); setPal(); yuna.dress(progress.outfit); boat.setSail(progress.outfit.sail);
       if (closed) return;
       ready = true; mode = 'walk'; clock.getDelta(); clearInterval(tick); loadBar.style.width = '100%'; requestAnimationFrame(frame);
-      gsap.to(load, { opacity: 0, delay: 0.35, duration: 0.5, onComplete: () => load.remove() });
+      load.style.pointerEvents = 'none'; gsap.to(load, { opacity: 0, delay: 0.35, duration: 0.5, onComplete: () => load.remove() });
       yuna.emote('wave'); banner();
       if (first) { progress.tips.push('hello'); const had = progress.friends.length || progress.coins; save(); say(['t.hello', 't.walk', 't.follow', ...(had ? ['t.gifted'] : [])], 350); } else say('t.back');
     } catch (e) {
@@ -460,7 +465,7 @@ export function worldScreen(root: HTMLElement) {
     }
   })();
 
-  (window as unknown as { __w: unknown }).__w = { get mode() { return mode; }, get cur() { return cur; }, get ready() { return ready; }, get isle() { return I; }, get hunt() { return hunt; }, get actors() { return actors; }, get route() { return route; }, yuna, cat, boat, travel, walkTo, embark, start, info: () => ({ ...renderer.info.render, dpr }), local: () => ({ x: local().x, z: local().z }), setCam: (y: number, d: number) => { camYaw = y; camD = d; turnT = t + 1e6; }, get target() { return target; }, step: (n: number) => { for (let i = 0; i < n; i++) if (mode === 'walk') walk(1 / 30); } };
+  (window as unknown as { __w: unknown }).__w = { get mode() { return mode; }, get cur() { return cur; }, get ready() { return ready; }, get isle() { return I; }, get hunt() { return hunt; }, get actors() { return actors; }, get route() { return route; }, yuna, cat, boat, travel, walkTo, embark, start, finishTest: (m: number) => { const r = recordMission(cur, m, 3); finished(m, r.friend, r.first); }, info: () => ({ ...renderer.info.render, dpr }), local: () => ({ x: local().x, z: local().z }), setCam: (y: number, d: number) => { camYaw = y; camD = d; turnT = t + 1e6; }, get target() { return target; }, step: (n: number) => { for (let i = 0; i < n; i++) if (mode === 'walk') walk(1 / 30); } };
 
   return () => {
     closed = true; clearInterval(tick); input.dispose(); removeEventListener('resize', onResize); hunt?.stop(); document.querySelectorAll('.modal-layer.w3').forEach((x) => x.remove());

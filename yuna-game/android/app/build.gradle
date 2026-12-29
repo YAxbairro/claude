@@ -4,11 +4,15 @@ android {
     namespace "cv.yuna.ilhas"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "cv.yuna.ilhas"
+        // -PsideBySide builds a second app that installs next to the old one
+        // (used when the original signing key is not at hand).
+        def side = project.hasProperty('sideBySide')
+        applicationId side ? "cv.yuna.ilhas2" : "cv.yuna.ilhas"
+        manifestPlaceholders = [appLabel: side ? "Ilhas da Yuna 2" : "Ilhas da Yuna"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1"
+        versionCode 3
+        versionName "2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

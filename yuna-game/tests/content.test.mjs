@@ -25,7 +25,7 @@ test('35 islands, each with known items, its own friend and varied exercises', (
 
 test('every picture the game shows exists', () => {
   for (const it of Object.values(ITEMS)) if (it.art === 'img') assert.ok(has(`items/${it.id}.webp`), `missing art for ${it.id}`);
-  for (const isl of ISLANDS) { const n = String(isl.id).padStart(2, '0'); assert.ok(has(`islands/${n}-${isl.slug}.webp`), isl.slug); assert.ok(has(`map/${n}.webp`), `map ${n}`); }
+  for (const isl of ISLANDS) { const n = String(isl.id).padStart(2, '0'); assert.ok(has(`islands/${n}-${isl.slug}.webp`), isl.slug); }
   for (const p of PLACES) assert.ok(has(`friends/${p.friend.kind}.webp`), p.friend.kind);
   for (const f of ['yuna-wave', 'yuna-cheer', 'yuna-think', 'yuna-point', 'yuna-clap', 'tanha-sit', 'tanha-happy', 'tanha-sleep', 'boat', 'tito', 'polly']) assert.ok(has(`chars/${f}.webp`), f);
   for (const f of ['map/home.webp', '3d/yuna.glb', '3d/tanha.glb']) assert.ok(has(f), f);

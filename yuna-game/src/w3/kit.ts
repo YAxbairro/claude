@@ -150,7 +150,7 @@ export class Build {
     return g;
   }
   mesh(shadow = true) {
-    const m = new THREE.Mesh(this.bake(), toyMaterial());
+    const m = new THREE.Mesh(this.bake(), toyMaterial(this.hi));
     m.castShadow = shadow; m.receiveShadow = true;
     return m;
   }
@@ -237,14 +237,18 @@ export const wind = { value: 0 };
 /** Things between the camera and Yuna dissolve so she is never hidden. */
 export const peek = { pos: { value: new THREE.Vector3(0, 0, -10) }, on: { value: 1 } };
 let toy: THREE.MeshPhongMaterial | null = null;
+let toySolid: THREE.MeshPhongMaterial | null = null;
 export const RIM = /* glsl */`
   { float rim = pow(1.0 - max(dot(normalize(vNormal), normalize(vViewPosition)), 0.0), 3.0);
     outgoingLight += diffuseColor.rgb * rim * 0.35; }`;
-export function toyMaterial() {
-  if (toy) return toy;
-  toy = new THREE.MeshPhongMaterial({ color: '#ffffff', shininess: 26, specular: '#1c1c1c' });
-  toy.onBeforeCompile = (sh) => {
-    sh.uniforms.uWind = wind; sh.uniforms.uPeek = peek.pos; sh.uniforms.uPeekOn = peek.on;
+/** `solid`: characters, which never get the see-through hole made for trees and houses. */
+export function toyMaterial(solid = false) {
+  const had = solid ? toySolid : toy; if (had) return had;
+  const off = { value: 0 };
+  const toyM = new THREE.MeshPhongMaterial({ color: '#ffffff', shininess: 26, specular: '#1c1c1c' });
+  if (solid) toySolid = toyM; else toy = toyM;
+  toyM.onBeforeCompile = (sh) => {
+    sh.uniforms.uWind = wind; sh.uniforms.uPeek = peek.pos; sh.uniforms.uPeekOn = solid ? off : peek.on;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 toy; varying vec3 vToy; uniform float uWind;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vToy = toy.rgb * toy.rgb;
@@ -262,5 +266,5 @@ export function toyMaterial() {
         }`)
       .replace('#include <opaque_fragment>', `${RIM}\n#include <opaque_fragment>`);
   };
-  return toy;
+  return toyM;
 }

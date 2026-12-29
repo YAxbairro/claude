@@ -1,58 +1,45 @@
-# Yuna & Gata Tanha · Ilhas de Descobertas (v2)
+# Ilhas da Yuna · v2.0
 
-Jogo educativo em português para crianças dos 4 aos 6 anos. Vinte ilhas, três fases por ilha (Descobrir, Praticar, Aventurar), dez exercícios por fase escolhidos ao acaso entre 27 minijogos.
+Jogo educativo em português (com muito inglês) para crianças a partir dos 4 anos. A Yuna e a Gata Tanha andam, saltam, nadam e navegam de barco num mundo 3D com 35 ilhas mais a casa delas. Em cada ilha há cinco missões e um amigo preso numa bolha para salvar.
 
 ## Correr
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # conteúdo completo + variedade das sessões
+npm test         # conteúdo, vozes, variedade, dificuldade e gravações antigas
 npm run build    # gera dist/ (site estático)
 ```
 
-`?test=mecanica:ilha:nivel` abre um minijogo diretamente (ex.: `?test=puzzle:7:2`).
+- `?test=mecanica:ilha:nivel` abre um mini-jogo diretamente (ex.: `?test=puzzle:7:2`); `&fast=1` salta as falas.
+- `node --experimental-strip-types tests/e2e/play-all.mjs 390x844 5 1/4` joga os 48 mini-jogos sozinho (com o `npm run dev` ligado) e avisa se algo fica fora do ecrã.
+
+## Como se joga
+
+- Um dedo faz tudo: tocar no chão para ir lá, ou arrastar para conduzir. Botão para saltar. Teclado: setas/WASD, Espaço, Enter.
+- Missões por ilha: 0 Avô Tito (contas, sílabas, ler, horas, programar), 1 caçada em 3D (palavras em inglês, números ou letras), 2 Polly (só inglês), 3 desafio do tema, 4 salvar o amigo (abre depois de três missões).
+- A dificuldade sobe da ilha 1 à 35 (níveis 0 a 5), com o ponto de partida escolhido na área dos adultos, e adapta-se a cada tipo de exercício (`src/games/session.ts`).
+- Moedas compram roupa no roupeiro do Avô Tito, em casa. Há um presente por dia (sem castigo se faltar) e um lembrete de pausa.
 
 ## Estrutura
 
-- `src/data/` — itens (148 ilustrados + cores, formas, letras, números), 20 ilhas, mecânicas e catálogo de falas.
-- `src/games/` — 27 minijogos: encontrar, adivinhas, inglês, sombras, intruso, que cor, primeira letra, sons, o que falta, contar, mais/menos, ligar pontos, cesto, arrumar, dar de comer, memória, repetir, padrões, tamanhos, bolhas, apanhar, escondidas, traçar, pintar, misturar cores, puzzle, labirinto.
-- `src/games/session.ts` — gera 10 exercícios por fase: nunca repete seguido, mínimo 7 tipos diferentes, puzzle no fim da Aventura.
-- `src/screens/` — título, mapa, ilha, jogo, álbum de autocolantes, área dos adultos.
-- `src/core/audio.ts` — música, voz e efeitos em Web Audio; a música baixa quando a narradora fala.
-- `public/assets/` — arte, voz, música e efeitos gerados.
+- `src/w3/` — o mundo: `kit` (modelador e material), `terrain` (relevo), `props`, `landmarks` (36 cenários), `critters` (37 personagens), `isle` (monta uma ilha, colisões e caminhos), `actors` (Yuna, Tanha, barco), `world` (o jogo em si), `hunt` (caçadas), `ui` (mapa, loja, amigos). Tudo é modelado em código: cada ilha é uma malha só, leve para tablets.
+- `src/games/` — 48 mini-jogos. `src/data/` — itens, ilhas, amigos, falas, sílabas, histórias. `src/screens/` — título, missão, área dos adultos, modo simples (sem 3D).
+- `src/core/` — som, progresso (guardado só no aparelho), desenho dos itens.
 
 ## App Android (APK)
 
-O jogo vai dentro da app (funciona sem internet). Ecrã inteiro, sem barras, e o ecrã não se apaga a meio do jogo.
+O jogo vai todo dentro da app (funciona sem internet).
 
 ```bash
-npm run app:apk        # build web + cópia para dist-app + APK assinado
-# → android/app/build/outputs/apk/release/app-release.apk
+npm run app:apk        # → android/app/build/outputs/apk/release/app-release.apk
 ```
 
-Precisa de Java 21 e do Android SDK (`android/local.properties` com `sdk.dir=...`). A chave que assina a app (`android/yuna-release.jks` + `android/keystore.properties`) não está no git: guarda a cópia que recebeste e põe os dois ficheiros em `android/` antes de gerar uma atualização. As atualizações têm de ser assinadas com a mesma chave para instalarem por cima sem perder o progresso. Para uma nova versão, sobe `versionCode` em `android/app/build.gradle`.
+Precisa de Java 21 e do Android SDK (`android/local.properties` com `sdk.dir=...`). A chave que assina (`android/yuna-release.jks` + `android/keystore.properties`) não está no git: guarda a cópia. Uma atualização só instala por cima se for assinada com a mesma chave. Sem ela, `./gradlew assembleRelease -PsideBySide` cria uma segunda app ("Ilhas da Yuna 2") que fica ao lado da antiga. Em cada versão nova, sobe `versionCode` em `android/app/build.gradle`.
 
-## Mundo 3D
+## Vozes, imagens e som
 
-Depois de "Jogar" a Yuna entra num mundo 3D (`src/world/`): anda, salta e sobe pequenos degraus sozinha, com a Gata Tanha atrás. Navega de barco entre as ilhas, apanha conchas douradas e entra nos círculos de luz para abrir os mini-jogos.
-
-- Controlo: toca no chão (ou na luz de um círculo) para ir lá; também há comando virtual, botão de salto e o teclado (WASD/setas, Espaço, E).
-- Cada ilha é analisada ao carregar: a área onde se pode andar é calculada e os círculos e as conchas ficam sempre em sítios alcançáveis. O caminho até ao toque é calculado (BFS) e contorna casas e árvores.
-- Modelos em `public/assets/3d/` (Yuna com animações, Tanha, ilhas 0–16). As ilhas 17–19 usam uma ilha simples até haver crédito no fal: `node scripts/gen-islands-3d.mjs` e depois `node scripts/optimize-glb.mjs`.
-- `node scripts/artifact-page.mjs` (depois de `npm run build`) prepara a versão Artifact: os modelos vão como glTF JSON, porque o claude.ai não serve `.glb`.
-
-## Regenerar arte e áudio (fal.ai)
-
-Chave em `.env` (`FAL_KEY=...`, nunca no git). Os scripts saltam o que já existe.
-
-```bash
-npm run assets:islands   # ilhas em alta resolução (nano-banana)
-npm run assets:chars     # poses da Yuna e da Gata Tanha
-npm run assets:items     # ilustrações dos objetos (FLUX dev)
-npm run assets:voice     # narração (ElevenLabs, voz "Claudia")
-npm run assets:audio     # música (Lyria 2) e efeitos (ElevenLabs SFX)
-python3 scripts/cutout.py isnet-general-use 360 public/assets/items art-cache/items/*.png
-```
-
-Custo total da geração desta versão: cerca de US$ 5.
+- Yuna: ElevenLabs. Avô Tito e amigos: Piper com as vozes Miro e Dii (OpenVoiceOS, CC BY-NC-ND 4.0, só uso não comercial). Polly: Kokoro (Apache-2.0).
+- `scripts/gen-voice-free.py` grava as falas novas sem internet nem créditos; `scripts/pack-voice.py` junta-as.
+- `scripts/artifact-page.mjs` (depois do build) prepara a versão para o claude.ai. `scripts/simplify-chars.mjs` alivia os modelos da Yuna e da Tanha.
+- Imagens (fal.ai), música (Lyria) e efeitos: scripts `gen-*`, com a chave em `.env` (nunca no git).

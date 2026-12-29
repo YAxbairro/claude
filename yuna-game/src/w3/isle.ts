@@ -169,7 +169,7 @@ export class Isle {
     if (place.pond) for (let i = 0; i < 9; i++) { const a = r() * 6.28; const x = s * 20 + Math.cos(a) * 4.5, z = 4.5 + Math.sin(a) * 4.5; if (T.pathDist(x, z) > 1) q(x, z).at([x, T.height(x, z) - 0.1, z], a, 1, (b) => { for (let k = 0; k < 4; k++) b.cone(0.05, 1.2, '#3f9c33', { c2: '#9adc4c', p: [k * 0.13 - 0.2, 0.55, (k % 2) * 0.12], seg: 4, sway: 0.2 }); b.cap(0.06, 0.22, '#8a5230', { p: [0.1, 1.25, 0], sway: 0.2 }); }); }
     if (place.pond) for (let i = 0; i < 5; i++) { const a = r() * 6.28, d = r() * 2.6, x = s * 20 + Math.cos(a) * d, z = 4.5 + Math.sin(a) * d; q(x, z).cyl(0.42, 0.42, 0.05, '#4fae3a', { p: [x, 0.06, z], seg: 14 }); if (i % 2) for (let k = 0; k < 6; k++) q(x, z).ball(0.13, '#ffb7d2', { p: [x + Math.cos(k) * 0.12, 0.17, z + Math.sin(k) * 0.12], s: [0.8, 1.2, 0.8], lo: 2 }); }
     yield;
-    for (let i = 0; i < 5; i++) { const a = 0.5 + ((i + r() * 0.6) / 5) * 5.3 + Math.PI / 2, d = coast(T.plan.R, T.ph, a) + 4 + r() * 5; P.stack(q(Math.cos(a), Math.sin(a)), [Math.cos(a) * d, -0.6, Math.sin(a) * d], r); }
+    for (let i = 0; i < 5; i++) { const a = 0.5 + ((i + r() * 0.6) / 5) * 5.3 + Math.PI / 2, d = coast(T.plan.R, T.ph, a) + 4 + r() * 5; P.stack(q(Math.cos(a), Math.sin(a)), [Math.cos(a) * d, -0.6, Math.sin(a) * d], r); this.solids.push([Math.cos(a) * d, Math.sin(a) * d, 1.7]); }
     yield;
     for (const b of Q) { if (b.pieces.length) g.add(b.mesh()); yield; }
     // Coins along the paths and a crown of them on top of the hill.

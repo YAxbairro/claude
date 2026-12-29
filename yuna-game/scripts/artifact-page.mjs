@@ -8,17 +8,21 @@ const html = fs.readFileSync('dist/index.html', 'utf8');
 const js = html.match(/src="\.\/(assets\/index-[^"]+\.js)"/)[1];
 const css = html.match(/href="\.\/(assets\/index-[^"]+\.css)"/)[1];
 const code = fs.readFileSync('dist/' + js, 'utf8').replace(/<\/script/gi, '<\\/script');
-const style = fs.readFileSync('dist/' + css, 'utf8').replace(/<\/style/gi, '<\\/style');
-const page = `<title>Ilhas da Yuna</title>
+// Fonts travel inside the page.
+const style = fs.readFileSync('dist/' + css, 'utf8').replace(/<\/style/gi, '<\\/style')
+  .replace(/url\(\.\/([^)]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${fs.readFileSync('dist/assets/' + f).toString('base64')})`).replace(/,\s*url\([^)]+\.woff\)\s*format\([^)]*\)/g, '');
+const page = `<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Ilhas da Yuna</title>
+<meta name="claude:search" content="Jogo educativo em português e inglês para crianças a partir dos 4 anos. Uma menina e a sua gata exploram 35 ilhas num mundo 3D de desenho animado: andam, saltam, nadam, navegam de barco, fazem mini-jogos de números, letras, sílabas, inglês e lógica e salvam amigos presos em bolhas.">
 <meta name="theme-color" content="#1fb5d1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
-<style>${style}</style>
+<style>${style}</style></head><body>
 <div id="app"></div>
 <div id="boot"><div class="boot-spinner"></div></div>
 <script>window.__MODEL_EXT = 'glb.json';</script>
 <script type="module">${code}</script>
+</body></html>
 `;
 fs.mkdirSync('artifact', { recursive: true });
 fs.writeFileSync('artifact/index.html', page);
@@ -37,6 +41,6 @@ for (const f of fs.readdirSync('dist/assets/3d')) {
 const files = [];
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => e.isDirectory() ? walk(d + '/' + e.name) : files.push((d + '/' + e.name).slice(5)));
 walk('dist/assets');
-const assets = files.filter((f) => !/assets\/index-/.test(f) && !f.endsWith('.glb'));
+const assets = files.filter((f) => !/assets\/(index-|meshopt|baloo)/.test(f) && !f.endsWith('.glb'));
 fs.writeFileSync('artifact/files.json', JSON.stringify(assets));
 console.log('page KB', Math.round(page.length / 1024), 'assets', assets.length);

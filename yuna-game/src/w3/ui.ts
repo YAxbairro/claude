@@ -1,13 +1,13 @@
 // Panels on top of the world: map for quick trips, wardrobe and friends.
 import gsap from 'gsap';
 import { h, onTap } from '../core/dom.ts';
-import { ASSET } from '../core/art.ts';
+import { ASSET, islandSrc } from '../core/art.ts';
 import { sfx, say } from '../core/audio.ts';
 import { progress, save, isUnlocked, islandStars, missionStars, nextIsland, friendReady } from '../core/store.ts';
 import { ISLANDS, REGIONS, MISSIONS } from '../data/islands.ts';
 import { PLACES, SHOP, type Wear } from '../data/world.ts';
 
-export const mapSrc = (i: number) => `${ASSET}map/${String(i).padStart(2, '0')}.webp`;
+export const mapSrc = islandSrc;
 export const friendSrc = (i: number) => `${ASSET}friends/${PLACES[i].friend.kind}.webp`;
 
 function panel(cls: string, title: string, ...kids: (Node | null)[]) {
@@ -29,13 +29,13 @@ export function openMap(here: number, go: (i: number) => void) {
   const cell = (i: number) => {
     const open = isUnlocked(i), st = islandStars(i), saved = progress.friends.includes(i);
     const c = h(`button.mc${i === here ? '.here' : ''}${i === next ? '.next' : ''}${open ? '' : '.locked'}`, { 'data-i': String(i), style: { '--c': ISLANDS[i].color } },
-      h('img', { src: mapSrc(i), alt: '', loading: 'lazy', draggable: 'false' }),
+      h(`img${i >= 20 ? '.full' : ''}`, { src: mapSrc(i), alt: '', loading: 'lazy', draggable: 'false' }),
       h('b', ISLANDS[i].name), h('span.mc-st', '★ ', String(st), h('small', '/15')),
       saved ? h('img.mc-fr', { src: friendSrc(i), alt: '', draggable: 'false' }) : null, i === here ? h('i.mc-you', '📍') : null);
     onTap(c, () => { if (!open) { sfx('wrong'); return; } sfx('tap'); p.shut(); go(i); });
     return c;
   };
-  const home = h(`button.mc.home${here < 0 ? '.here' : ''}`, { 'data-i': '-1' }, h('img', { src: `${ASSET}map/home.webp`, alt: '', draggable: 'false' }), h('b', 'A minha ilha'), here < 0 ? h('i.mc-you', '📍') : null);
+  const home = h(`button.mc.home${here < 0 ? '.here' : ''}`, { 'data-i': '-1' }, h('img.full', { src: `${ASSET}map/home.webp`, alt: '', draggable: 'false' }), h('b', 'A minha ilha'), here < 0 ? h('i.mc-you', '📍') : null);
   onTap(home, () => { sfx('tap'); p.shut(); go(-1); });
   const p = panel('map-panel', 'Para onde vamos?', h('div.map-list', h('div.map-row', home), ...REGIONS.flatMap((r) => [h('h3', r.name), h('div.map-row', ...r.islands.map(cell))])));
   requestAnimationFrame(() => (p.box.querySelector(here >= 0 ? '.here' : '.next') as HTMLElement)?.scrollIntoView({ block: 'center' }));
