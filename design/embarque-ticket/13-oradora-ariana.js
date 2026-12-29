@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path');const {chromium}=require('playwright
 const {page,C,stamp}=require('./base');const {N,L,CR,B3,SKY,TX}=C;
 const LG=f=>fs.readFileSync(path.resolve(__dirname,'../../materiais/00-logo/aviao',f),'utf8');
 const img=f=>'data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'img',f)).toString('base64');
-const PH=img('ariana-fernandes-tavares-recorte-centrado.png');
+const PH=img('ariana-fernandes-tavares-2-recorte-centrado.png');
 const noise=(o,f)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#n)' opacity='${o}'/></svg>`)}")`;
 const arc=(x0,y0,x1,y1,c,o,h=260)=>`<path d="M${x0},${y0} Q${(x0+x1)/2},${Math.min(y0,y1)-h} ${x1},${y1}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="${o}"/>`;
 const flap=(s,cls='')=>`<div class="flap ${cls}">${[...s].map(ch=>ch==' '?'<i></i>':`<b><s>${ch}</s></b>`).join('')}</div>`;
