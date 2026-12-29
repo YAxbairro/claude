@@ -17,7 +17,7 @@ export function eligible(m: Mech, isl: Island) {
 
 /** Difficulty of the islands rises steadily from 0 (first) to 4.4 (last). */
 export const baseLevel = (island: number) => (island / 34) * 4.4;
-const MISSION_BONUS = [0, 0.2, 0.2, 0.4, 0.9];
+const MISSION_BONUS = [0.4, 0.2, 0.2, 0, 0.9]; // played in the order 3, 2, 0, 4
 
 /**
  * Final level of one exercise: island + mission + how well the child does in

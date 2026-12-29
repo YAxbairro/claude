@@ -4,8 +4,7 @@ import { ASSET, charSrc } from '../core/art.ts';
 import { unlock, music, say, sfx } from '../core/audio.ts';
 import { progress, save } from '../core/store.ts';
 import { go } from '../main.ts';
-import { worldScreen } from '../w3/world.ts';
-import { simpleScreen } from './simple.ts';
+import { continueScreen } from './trail.ts';
 import { openParents } from './parents.ts';
 
 export function titleScreen(root: HTMLElement) {
@@ -36,11 +35,9 @@ export function titleScreen(root: HTMLElement) {
     progress.seenIntro = true;
     save();
     gsap.to(yuna, { y: -30, yoyo: true, repeat: 1, duration: 0.2, ease: 'power1.out' });
-    go(progress.simple ? simpleScreen : worldScreen);
+    go(continueScreen);
   });
   onTap(yuna, () => { unlock(); gsap.fromTo(yuna, { rotation: -6 }, { rotation: 0, duration: 0.6, ease: 'elastic.out' }); say('ui.welcome'); });
   onTap(tanha, () => { unlock(); sfx('meow'); gsap.fromTo(tanha, { y: 0 }, { y: -40, yoyo: true, repeat: 1, duration: 0.2 }); });
   onTap(gear, () => { unlock(); openParents(); });
-  // The world is ready faster if its models are already on the way.
-  if (!progress.simple) setTimeout(() => import('../w3/models.ts').then((m) => { m.loadModel('yuna'); m.loadModel('tanha'); }), 400);
 }

@@ -10,14 +10,16 @@ const [W, H] = size.split('x').map(Number), [pi, pn] = part.split('/').map(Numbe
 const { MECH_TITLE } = await import('../../src/data/mechanics.ts');
 let mechs = Object.keys(MECH_TITLE); if (only) mechs = only.split(','); mechs = mechs.filter((_, i) => i % pn === pi - 1);
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
-async function play(p, mech) {
-  const w = (f, a) => p.evaluate(f, a), done = () => w(() => window.__done === true), seen = new Set(), bad = new Set();
+async function play(p, mech, over) {
+  const w = (f, a) => p.evaluate(f, a), done = over ?? (() => w(() => window.__done === true)), seen = new Set(), bad = new Set();
   // A finger: only counts if the element is visible at its centre.
   const at = async (sel) => w((sel) => { const e = [...document.querySelectorAll(sel)].at(-1); if (!e) return null; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, t = document.elementFromPoint(x, y); return { x, y, ok: !!t && (e.contains(t) || t.contains(e)), who: t?.className?.toString() }; }, sel);
   const tap = async (sel) => { const q = await at(sel); if (!q) return false; if (!q.ok) { bad.add(`${sel} hidden by ${q.who}`); return false; } await p.mouse.click(q.x, q.y); return true; };
   const drag = async (a, z) => { const s = await at(a), e = await at(z); if (!s || !e) return false; if (!s.ok) { bad.add(`${a} hidden by ${s.who}`); return false; } await p.mouse.move(s.x, s.y); await p.mouse.down(); await p.mouse.move((s.x + e.x) / 2, (s.y + e.y) / 2, { steps: 3 }); await p.mouse.move(e.x, e.y, { steps: 3 }); await p.mouse.up(); return true; };
-  const t0 = Date.now(); let shot = false;
-  while (!(await done()) && Date.now() - t0 < 45000) {
+  const t0 = Date.now(); let shot = false, last = '';
+  while (!(await done()) && Date.now() - t0 < 60000) {
+    if (over) mech = (await w(() => document.querySelector('.stage')?.className.match(/m-(\w+)/)?.[1])) ?? mech;
+    if (over) { const k = await w(() => document.querySelectorAll('.track .done').length + (document.querySelector('.stage')?.className ?? '')); if (k !== last) { last = k; seen.clear(); if (mech === 'puzzle' || mech === 'basket' || mech === 'sort' || mech === 'memory') await w(() => { window.__answer = null; }); } }
     const out = await w(() => { const o = document.querySelector('.stage'), v = []; if (o) for (const e of o.querySelectorAll('button, .piece, .pz-piece, canvas')) { const r = e.getBoundingClientRect(); if (r.width && !e.closest('.arena') && getComputedStyle(e).opacity > 0.5 && (r.left < -4 || r.top < -4 || r.right > innerWidth + 4 || r.bottom > innerHeight + 4)) v.push(e.className); } return v; });
     if (Date.now() - t0 > 1800 && out.length) bad.add('off screen: ' + [...new Set(out)].slice(0, 2).join('; '));
     if (!shot && Date.now() - t0 > 1500 && process.env.SHOTS) { shot = true; await p.screenshot({ path: `${process.env.SHOTS}/${mech}-${size}-${lvl}.jpg`, type: 'jpeg', quality: 70 }); }
@@ -50,6 +52,23 @@ async function play(p, mech) {
     await p.waitForTimeout(260);
   }
   return { ok: await done(), s: ((Date.now() - t0) / 1000).toFixed(1), bad: [...bad] };
+}
+// `island:<n>` as the mechs argument: play the whole island like a new player,
+// stage 1 to 4, rescue the friend and sail on.
+if (only?.startsWith('island:')) {
+  const i = Number(only.slice(7)), p = await b.newPage({ viewport: { width: W, height: H } }), errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.addInitScript((i) => { if (!localStorage.getItem('yuna-ilhas-v2')) localStorage.setItem('yuna-ilhas-v2', JSON.stringify({ v3: true, stars: {}, stickers: [], missions: Object.fromEntries([...Array(i).keys()].flatMap((k) => [0, 2, 3, 4].map((m) => [`${k}-${m}`, 3]))), friends: [...Array(i).keys()], coins: 0, tips: [], current: 0 })); }, i);
+  await p.goto('http://127.0.0.1:5173/?fast=1'); await p.waitForSelector('.big-play'); await p.waitForTimeout(600); await p.click('.big-play', { force: true });
+  let ok = true;
+  for (let k = 0; k < 4 && ok; k++) {
+    await p.waitForFunction((k) => document.querySelector('.tr-play')?.textContent.includes('Fase ' + (k + 1)), k, { timeout: 15000 }); await p.waitForTimeout(3200);
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/isl-${i}-${size}-${k + 1}.jpg`, type: 'jpeg' });
+    await p.click('.tr-play'); await p.waitForSelector('.play-screen', { timeout: 8000 });
+    const r = await play(p, '', () => p.evaluate(() => !document.querySelector('.play-screen'))); ok = r.ok; console.log(`island ${i + 1} stage ${k + 1}: ${r.ok ? 'finished' : 'STUCK'} ${r.s}s`, r.bad.join(' | '));
+  }
+  if (ok) { await p.waitForSelector('.tr-resc'); await p.waitForTimeout(1500); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/isl-${i}-${size}-5.jpg`, type: 'jpeg' }); await p.click('.tr-resc .big-go'); await p.waitForFunction((n) => document.querySelector('.tr-title .tr-num')?.textContent === String(n), i + 2, { timeout: 15000 }); console.log('sailed to island', i + 2); }
+  else if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/isl-${i}-stuck.jpg`, type: 'jpeg' });
+  console.log('errors', JSON.stringify(errs)); await b.close(); process.exit(ok && !errs.length ? 0 : 1);
 }
 const LANES = 3, queue = [...mechs]; let fails = 0;
 await Promise.all(Array.from({ length: LANES }, async () => {

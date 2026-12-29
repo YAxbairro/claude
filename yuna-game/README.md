@@ -1,6 +1,6 @@
-# Ilhas da Yuna · v2.0
+# Ilhas da Yuna · v2.1
 
-Jogo educativo em português (com muito inglês) para crianças a partir dos 4 anos. A Yuna e a Gata Tanha andam, saltam, nadam e navegam de barco num mundo 3D com 35 ilhas mais a casa delas. Em cada ilha há cinco missões e um amigo preso numa bolha para salvar.
+Jogo educativo em português (com muito inglês) para crianças a partir dos 4 anos. Um livro ilustrado com 35 ilhas numeradas. Em cada ilha há quatro fases, por ordem, e um amigo para salvar.
 
 ## Correr
 
@@ -12,20 +12,20 @@ npm run build    # gera dist/ (site estático)
 ```
 
 - `?test=mecanica:ilha:nivel` abre um mini-jogo diretamente (ex.: `?test=puzzle:7:2`); `&fast=1` salta as falas.
-- `node --experimental-strip-types tests/e2e/play-all.mjs 390x844 5 1/4` joga os 48 mini-jogos sozinho (com o `npm run dev` ligado) e avisa se algo fica fora do ecrã.
+- `node --experimental-strip-types tests/e2e/play-all.mjs 390x844 5 1/4` joga os 48 mini-jogos sozinho; com `1/1 island:0` joga a ilha 1 inteira (com o `npm run dev` ligado). Avisa se algo fica fora do ecrã.
 
 ## Como se joga
 
-- Um dedo faz tudo: tocar no chão para ir lá, ou arrastar para conduzir. Botão para saltar. Teclado: setas/WASD, Espaço, Enter.
-- Missões por ilha: 0 Avô Tito (contas, sílabas, ler, horas, programar), 1 caçada em 3D (palavras em inglês, números ou letras), 2 Polly (só inglês), 3 desafio do tema, 4 salvar o amigo (abre depois de três missões).
+- Há sempre uma só coisa a fazer a seguir, e é a que brilha: a pedra amarela dentro da ilha, a ilha amarela no mapa.
+- Fases de cada ilha: 1 Explorar (o tema da ilha), 2 English com a Polly, 3 desafio do Avô Tito, 4 salvar o amigo. Depois o barco segue sozinho para a ilha seguinte.
 - A dificuldade sobe da ilha 1 à 35 (níveis 0 a 5), com o ponto de partida escolhido na área dos adultos, e adapta-se a cada tipo de exercício (`src/games/session.ts`).
-- Moedas compram roupa no roupeiro do Avô Tito, em casa. Há um presente por dia (sem castigo se faltar) e um lembrete de pausa.
 
 ## Estrutura
 
-- `src/w3/` — o mundo: `kit` (modelador e material), `terrain` (relevo), `props`, `landmarks` (36 cenários), `critters` (37 personagens), `isle` (monta uma ilha, colisões e caminhos), `actors` (Yuna, Tanha, barco), `world` (o jogo em si), `hunt` (caçadas), `ui` (mapa, loja, amigos). Tudo é modelado em código: cada ilha é uma malha só, leve para tablets.
-- `src/games/` — 48 mini-jogos. `src/data/` — itens, ilhas, amigos, falas, sílabas, histórias. `src/screens/` — título, missão, área dos adultos, modo simples (sem 3D).
+- `src/screens/` — `title`, `trail` (mapa e ilhas), `play` (uma fase), `parents` (área dos adultos).
+- `src/games/` — 48 mini-jogos. `src/data/` — itens, ilhas, amigos, falas, sílabas, histórias.
 - `src/core/` — som, progresso (guardado só no aparelho), desenho dos itens.
+- O mundo 3D da v2.0 foi retirado; está no histórico do git (commit 84419b5).
 
 ## App Android (APK)
 
@@ -41,5 +41,6 @@ Precisa de Java 21 e do Android SDK (`android/local.properties` com `sdk.dir=...
 
 - Yuna: ElevenLabs. Avô Tito e amigos: Piper com as vozes Miro e Dii (OpenVoiceOS, CC BY-NC-ND 4.0, só uso não comercial). Polly: Kokoro (Apache-2.0).
 - `scripts/gen-voice-free.py` grava as falas novas sem internet nem créditos; `scripts/pack-voice.py` junta-as.
-- `scripts/artifact-page.mjs` (depois do build) prepara a versão para o claude.ai. `scripts/simplify-chars.mjs` alivia os modelos da Yuna e da Tanha.
+- `scripts/artifact-page.mjs` (depois do build) prepara a versão para o claude.ai.
+- `scripts/compose-islands.py` pinta as ilhas que não têm ilustração própria a partir da praia e dos objetos.
 - Imagens (fal.ai), música (Lyria) e efeitos: scripts `gen-*`, com a chave em `.env` (nunca no git).

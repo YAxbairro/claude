@@ -9,7 +9,7 @@ import { pick, shuffle, between } from '../core/rng.ts';
 import { type Game, testHook } from './types.ts';
 
 export const puzzle: Game = async (ctx) => {
-  const g = [2, 3, 3, 4, 4, 5][ctx.level];
+  const g = [2, 2, 3, 3, 4, 4][ctx.level];
   const board = h('div.pz-board', { style: { '--g': String(g) } });
   const tray = h('div.pz-tray');
   const wrap = h('div.pz-wrap', board, tray);

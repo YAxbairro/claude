@@ -1,5 +1,5 @@
 // The 3D side of every island: look, friend waiting to be rescued, props.
-import type { Biome } from '../w3/terrain.ts';
+type Biome = string;
 
 export type Friend = { kind: string; name: string; what: string; en: string };
 export type Place = { biome: Biome; land: string; friend: Friend; pond?: boolean; extra?: 'flowers' | 'mushrooms' | 'houses' | 'pines' | 'rocks' | 'lamps' };

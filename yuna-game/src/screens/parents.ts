@@ -51,7 +51,6 @@ export function openParents(onChange?: () => void) {
     pause.addEventListener('change', () => { progress.pauseMin = Number(pause.value); save(); });
     const lvl = h('select', ...([[0, 'Fácil'], [0.7, 'Normal (4 anos)'], [1.6, 'Esperta (já joga bem)']] as [number, string][]).map(([v, t]) => h('option', { value: String(v), selected: progress.boost === v }, t))) as HTMLSelectElement;
     lvl.addEventListener('change', () => { progress.boost = Number(lvl.value); save(); });
-    const check = (k: 'low' | 'simple') => { const c = h('input', { type: 'checkbox' }) as HTMLInputElement; c.checked = progress[k]; c.addEventListener('change', () => { progress[k] = c.checked; save(); onChange?.(); if (onChange) layer.remove(); }); return c; };
     const reset = h('button.btn.danger', 'Apagar progresso');
     onTap(reset, () => {
       if (reset.dataset.confirm) { resetProgress(); layer.remove(); onChange?.(); return; }
@@ -66,8 +65,6 @@ export function openParents(onChange?: () => void) {
       h('label.row', h('span', 'Dificuldade'), lvl),
       h('label.row', h('span', 'Todas as ilhas abertas'), unlock),
       h('label.row', h('span', 'Lembrar a pausa'), pause),
-      h('label.row', h('span', 'Gráficos leves (tablet lento)'), check('low')),
-      h('label.row', h('span', 'Jogar sem o mundo 3D'), check('simple')),
       h('p.note', 'O jogo adapta-se: quando um tipo de exercício corre bem, fica mais difícil; quando custa, fica mais fácil. As ilhas também vão subindo de nível, da 1 à 35. Tudo fica guardado só neste aparelho.'),
       reset,
       h('p.note.small', 'Ilustrações, vozes e música geradas com IA para a Yuna. Vozes: ElevenLabs, Piper (pt-PT) e Kokoro (inglês) · Música: Lyria · Imagens: FLUX e Nano Banana.'));

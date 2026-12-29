@@ -1,12 +1,12 @@
 // One mission: 3–4 exercises with a guide (Yuna, Avô Tito or Polly) in the
-// corner. It opens on top of the 3D world, which waits paused underneath.
+// corner. It opens on top of the island, which waits underneath.
 import gsap from 'gsap';
 import { h, onTap, wait } from '../core/dom.ts';
 import { charSrc, islandSrc } from '../core/art.ts';
 import { say, sfx, music, stopVoice } from '../core/audio.ts';
 import { burst, flyStar, shake, sparkle } from '../core/fx.ts';
 import { progress, recordMission, learn } from '../core/store.ts';
-import { ISLANDS, MISSIONS } from '../data/islands.ts';
+import { ISLANDS } from '../data/islands.ts';
 import { MECH_TITLE, type Mech } from '../data/mechanics.ts';
 import { PRAISE, ENCOURAGE, PRAISE_TITO, PRAISE_EN, ENCOURAGE_EN } from '../data/lines.ts';
 import { GAMES, makeMission } from '../games/index.ts';
@@ -124,8 +124,8 @@ export function runMission(host: HTMLElement, islandId: number, mission: number,
     const go = h('button.btn.primary.big-go', mission === 4 && res.friend ? '💛 Salvar o amigo!' : '▶ Continuar');
     const card = h('div.result-card',
       h('img.res-yuna', { src: charSrc('yuna-cheer'), alt: '' }), h('img.res-tanha', { src: charSrc('tanha-happy'), alt: '' }),
-      h('h2', 'Missão completa!'), h('p', `${isl.name} · ${MISSIONS[mission].name}`), h('div.res-stars', ...starEls),
-      h('div.res-coins', h('i.coin.mini', ''), h('b', `+${res.coins}`)), h('div.res-actions', go));
+      h('h2', 'Missão completa!'), h('p', isl.name), h('div.res-stars', ...starEls),
+      h('div.res-actions', go));
     root.append(h('div.result-layer', card));
     gsap.from(card, { scale: 0.5, opacity: 0, duration: 0.6, ease: 'back.out(1.8)' });
     starEls.forEach((s, i) => gsap.from(s, { scale: 0, rotation: -180, duration: 0.6, delay: 0.4 + i * 0.25, ease: 'back.out(3)', onStart: () => { if (i < earned) sfx('star', { rate: 1 + i * 0.12 }); } }));

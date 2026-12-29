@@ -38,7 +38,7 @@ export const itemSound = (id: string) =>
 
 /** Exposes the solution of the current mini-game to automated tests (only with ?test=). */
 export function testHook(value: unknown) {
-  if (location.search.includes('test=')) (window as unknown as { __answer: unknown }).__answer = value;
+  if (/test=|fast=1/.test(location.search)) (window as unknown as { __answer: unknown }).__answer = value;
 }
 
 /** Narration key of a number (Yuna's voice has 1–10, Avô Tito the rest). */

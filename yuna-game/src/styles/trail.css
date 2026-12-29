@@ -1,0 +1,79 @@
+/* The picture-book adventure: sea map and island path. */
+.tr-hud { position: absolute; z-index: 20; top: calc(10px + env(safe-area-inset-top, 0px)); left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; }
+.tr-hud > * { pointer-events: auto; }
+.tr-pills { display: flex; gap: 8px; margin-left: auto; }
+.tr-pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; color: #3b2a63; border-radius: 99px; padding: 6px 16px; font-weight: 800; font-size: clamp(17px, 2.6vmin, 24px); box-shadow: 0 4px 0 #1b4b6a2e; }
+.tr-pill i { font-style: normal; color: #ffb400; } .tr-pill.heart i { color: #ff5d8f; }
+.tr-mapb { font-size: clamp(17px, 2.6vmin, 24px) !important; padding: 8px 20px !important; min-height: 0 !important; }
+.tr-num { display: grid; place-items: center; background: var(--c, #7a3fc0); color: #fff; font-weight: 800; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 4px 0 #0002; }
+/* sea map */
+.tr-map { background: #2fb4d6; }
+.tr-view { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-x; }
+.tr-view::-webkit-scrollbar { display: none; } .tr-view.lock { overflow: hidden; pointer-events: none; }
+.tr-sea { position: relative; height: 100%; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.28' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M20 30q14-12 28 0t28 0'/%3E%3Cpath d='M150 82q14-12 28 0t28 0'/%3E%3C/g%3E%3C/svg%3E"),
+  linear-gradient(#6fdcea, #35bfe0 45%, #1f9fd0); }
+.tr-road { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tr-road path { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1 24; vector-effect: non-scaling-stroke; }
+.tr-road .r2 { stroke: #ffd23f; stroke-opacity: 1; stroke-width: 12; }
+.tr-region { position: absolute; top: calc(76px + env(safe-area-inset-top, 0px)); font-weight: 800; font-size: clamp(18px, 3vmin, 28px); color: #fff; text-shadow: 0 3px 0 #1373a166; white-space: nowrap; }
+.tr-isl { position: absolute; width: 0; height: 0; border: 0; background: none; padding: 0; color: inherit; font: inherit; --s: min(260px, 40vh); }
+.tr-isl > img:first-child { position: absolute; width: var(--s); height: var(--s); object-fit: contain; left: calc(var(--s) / -2); top: calc(var(--s) * -.56); filter: drop-shadow(0 12px 7px #0a5c8455); }
+.tr-isl .tr-num { position: absolute; width: 50px; height: 50px; font-size: 25px; left: calc(var(--s) * -.46); top: calc(var(--s) * -.5); }
+.tr-isl > b { position: absolute; top: calc(var(--s) * .45); left: 0; transform: translateX(-50%); background: #fff; color: #3b2a63; border-radius: 99px; padding: 4px 16px; white-space: nowrap; font-size: clamp(15px, 2.4vmin, 20px); box-shadow: 0 4px 0 #1b4b6a2e; }
+.tr-isl > small { position: absolute; top: calc(var(--s) * .45 + 40px); left: 0; transform: translateX(-50%); white-space: nowrap; color: #fff; font-weight: 800; font-size: 16px; text-shadow: 0 2px 0 #1373a1; }
+.tr-isl.next > img:first-child { animation: tr-bob 1.5s ease-in-out infinite alternate; filter: drop-shadow(0 0 16px #fff36b) drop-shadow(0 12px 7px #0a5c8455); }
+.tr-isl.next > b { background: #ffd23f; }
+.tr-isl.done .tr-num { background: #3cb45a; } .tr-isl.shut > img:first-child { filter: saturate(.25) brightness(1.1); opacity: .75; }
+.tr-fr { position: absolute; width: calc(var(--s) * .3); left: calc(var(--s) * .2); top: calc(var(--s) * .12); }
+.tr-boat { position: absolute; width: min(120px, 19vh); margin: calc(min(120px, 19vh) * -1.1) 0 0 calc(min(120px, 19vh) * -.5); transform-origin: 50% 90%; pointer-events: none; z-index: 4; filter: drop-shadow(0 8px 5px #0a5c8455); }
+.tr-cont { position: absolute !important; z-index: 20; right: 22px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); font-size: clamp(24px, 4.4vmin, 38px) !important; padding: 12px 34px !important; }
+@keyframes tr-bob { to { transform: translateY(-9px) scale(1.04); } }
+/* the whole island and its name are the target */
+.tr-isl::after { content: ''; position: absolute; width: var(--s); height: calc(var(--s) * 1.2); left: calc(var(--s) / -2); top: calc(var(--s) * -.56); }
+/* island */
+.tr-island { overflow: hidden; background: #8fdcf2; }
+.tr-sky { position: absolute; inset: 0 0 50%; background: linear-gradient(#58c3ee, #c9f1fb); }
+.tr-cloud { position: absolute; width: 190px; height: 58px; border-radius: 60px; background: #fff; opacity: .85; top: 15%; left: 7%; animation: tr-drift 40s linear infinite alternate; }
+.tr-cloud::before, .tr-cloud::after { content: ''; position: absolute; border-radius: 50%; background: #fff; width: 86px; height: 86px; left: 30px; top: -40px; } .tr-cloud::after { width: 64px; height: 64px; left: 96px; top: -24px; }
+.tr-cloud.b { left: auto; right: 9%; top: 24%; transform: scale(.75); animation: none; }
+@keyframes tr-drift { to { transform: translateX(60px); } }
+.tr-water { position: absolute; left: 0; right: 0; top: 40%; bottom: 0; background: linear-gradient(#5bd3e6, #22a9d6 60%); }
+.tr-big { position: absolute; left: 50%; top: calc(62px + env(safe-area-inset-top, 0px)); height: 50%; width: 70%; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 14px 8px #0a5c8450); }
+.tr-sand { position: absolute; left: -6%; right: -6%; bottom: -8%; height: 47%; border-radius: 50% 50% 0 0 / 26% 26% 0 0; background: radial-gradient(#d9a55c55 1.5px, transparent 2px) 0 0 / 34px 30px, radial-gradient(#fff6 1.5px, transparent 2px) 14px 12px / 42px 38px, linear-gradient(#ffeec4, #f5d493 60%, #ecc27a); box-shadow: 0 -10px 0 #ffffffa6, 0 -20px 0 #aeeef4a0; }
+.tr-scene { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; }
+.tr-path { position: absolute; inset: 0 3% calc(108px + env(safe-area-inset-bottom, 0px)) 3%; display: flex; justify-content: space-around; align-items: flex-end; padding-left: 9%; }
+.tr-path::before { content: ''; position: absolute; left: 12%; right: 9%; bottom: 40px; height: 0; border-top: 12px dotted #c98f4a88; }
+.tr-stone { position: relative; width: min(132px, 17vw, 21vh); border: 0; background: none; padding: 0; font: inherit; display: grid; justify-items: center; gap: 2px; color: #5a3a12; }
+.tr-disc { display: grid; place-items: center; width: 100%; aspect-ratio: 1.5; border-radius: 50%; background: radial-gradient(ellipse at 45% 30%, #f4f1ff, #b9b3cf); box-shadow: 0 9px 0 #8d87a6, 0 17px 12px #7a4a1050; font-size: clamp(30px, 6.4vmin, 54px); font-weight: 800; color: #fff; line-height: 1; }
+.tr-disc b { text-shadow: 0 3px 0 #0003; }
+.tr-stone.done .tr-disc { background: radial-gradient(ellipse at 45% 30%, #a6efb0, #3cb45a); box-shadow: 0 9px 0 #278043, 0 17px 12px #7a4a1050; }
+.tr-stone.next .tr-disc { background: radial-gradient(ellipse at 45% 30%, #fff3a0, #ffb800); box-shadow: 0 9px 0 #d18a00, 0 0 0 9px #fff9, 0 17px 12px #7a4a1050; animation: tr-pulse .8s ease-in-out infinite alternate; }
+@keyframes tr-pulse { to { transform: scale(1.09); } }
+.tr-face { position: relative; width: 74%; aspect-ratio: 1; margin-bottom: -4px; } .tr-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.tr-stone.later .tr-face { filter: grayscale(1) brightness(1.25) contrast(.55); }
+.tr-stone em { font-style: normal; font-weight: 800; font-size: clamp(14px, 2.4vmin, 21px); margin-top: 11px; white-space: nowrap; }
+.tr-stars { position: absolute; top: 100%; color: #ff9d00; font-size: clamp(15px, 2.6vmin, 22px); -webkit-text-stroke: 3px #fff; paint-order: stroke fill; line-height: 1; }
+.tr-who { position: absolute; left: 0; top: 0; width: 0; height: min(34vh, 250px); z-index: 3; }
+.tr-who.y { width: min(16vh, 118px); margin: calc(min(34vh, 250px) * -1) 0 0 calc(min(16vh, 118px) * -.5); } .tr-who.c { width: min(12vh, 90px); height: min(17vh, 126px); margin: calc(min(17vh, 126px) * -1) 0 0 calc(min(12vh, 90px) * -.5); }
+.tr-who img { position: absolute; bottom: 0; left: 50%; height: 100%; translate: -50% 0; transform-origin: 50% 100%; }
+.tr-sh { position: absolute; bottom: -7px; left: 0; right: 0; height: 18px; border-radius: 50%; background: #7a4a1048; }
+.tr-title { position: absolute; z-index: 10; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 99px; padding: 4px 22px 4px 5px; font-size: clamp(18px, 3.2vmin, 30px); color: #3b2a63; box-shadow: 0 5px 0 #1b4b6a2e; white-space: nowrap; }
+.tr-title .tr-num { width: 1.8em; height: 1.8em; border-width: 3px; }
+.tr-play { position: absolute !important; z-index: 12; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); font-size: clamp(24px, 4.4vmin, 38px) !important; padding: 8px 40px !important; }
+.tr-resc { position: relative; display: grid; justify-items: center; gap: 10px; text-align: center; color: #fff; } .tr-resc img { height: min(44vh, 340px); position: relative; } .tr-resc h2 { font-size: clamp(32px, 7vmin, 64px); line-height: 1.1; position: relative; } .tr-resc p { font-size: clamp(18px, 3vmin, 28px); font-weight: 700; position: relative; }
+.tr-rays { position: absolute; width: 120vmax; height: 120vmax; top: 30%; left: 50%; margin: -60vmax; background: repeating-conic-gradient(#ffe06a38 0 12deg, transparent 12deg 24deg); border-radius: 50%; animation: tr-spin 40s linear infinite; } @keyframes tr-spin { to { transform: rotate(360deg); } }
+/* phone held upright: the path zigzags up the beach */
+@media (orientation: portrait) {
+  .tr-title { top: calc(72px + env(safe-area-inset-top, 0px)); } .tr-big { top: calc(118px + env(safe-area-inset-top, 0px)); height: 30%; width: 92%; } .tr-water { top: 27%; } .tr-sand { height: 63%; border-radius: 50% 50% 0 0 / 9% 9% 0 0; }
+  .tr-scene { height: 56%; } .tr-path { display: grid; grid-template-columns: 1fr 1fr; align-items: end; justify-items: end; padding-left: 0; gap: 0 2%; inset: 0 4% calc(92px + env(safe-area-inset-bottom, 0px)) 4%; } .tr-path::before { display: none; }
+  .tr-stone { width: min(27vw, 15vh); } .tr-who { height: min(20vh, 38vw); } .tr-who.y { width: 18vw; height: min(20vh, 38vw); margin: calc(min(20vh, 38vw) * -1) 0 0 -9vw; } .tr-who.c { width: 12vw; height: min(10vh, 19vw); margin: calc(min(10vh, 19vw) * -1) 0 0 -6vw; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-rays, .tr-cloud, .tr-isl.next > img:first-child { animation: none; } }
+button.tr-pill { border: 0; font-family: inherit; cursor: pointer; }
+.tr-friends { background: #f6fbff; border-radius: 34px; width: min(94vw, 1000px); max-height: 90%; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 14px 0 #1b4b6a33; } .tr-fh { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 8px 28px; color: #3b2a63; font-size: 20px; }
+.tr-fg { overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; padding: 8px 22px 24px; } .tr-fc { border: 0; font: inherit; font-weight: 800; color: #3b2a63; background: #fff; border-radius: 24px; padding: 10px 6px; box-shadow: 0 5px 0 #1b4b6a1f; display: grid; justify-items: center; } .tr-fc img { width: 90px; height: 90px; object-fit: contain; } .tr-fc.no img { filter: brightness(0) opacity(.16); } .tr-fc.no { color: #9aa8bd; }
+.tr-island > .play-screen { z-index: 40; } .tr-island > .result-layer { z-index: 41; }
+@media (orientation: portrait) { .tr-path { padding-left: 11%; gap: 0; } }
+@media (max-height: 460px) and (orientation: landscape) { .tr-big { height: 47%; top: 50px; } .tr-path { bottom: 60px; } .tr-stone { width: min(15vw, 24vh); } .tr-face { width: 52%; } .tr-stone em { margin-top: 8px; } .tr-stars { display: none; } .tr-play { padding: 3px 32px !important; bottom: 8px; } .tr-who, .tr-who.y { height: 33vh; margin-top: -33vh; } }
+.result-layer.sun { background: radial-gradient(circle at 50% 38%, #fff6c4, #ffd65c 45%, #ff9f43); backdrop-filter: none; -webkit-backdrop-filter: none; overflow: hidden; } .sun .tr-rays { background: repeating-conic-gradient(#ffffff40 0 12deg, transparent 12deg 24deg); } .tr-resc h2, .tr-resc p { color: #fff; -webkit-text-stroke: 7px #7a3fc0; paint-order: stroke fill; } .tr-resc p { -webkit-text-stroke-width: 5px; } .tr-go { position: relative; z-index: 2; margin-top: 8px; }

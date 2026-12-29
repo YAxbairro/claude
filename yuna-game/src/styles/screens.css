@@ -138,7 +138,7 @@
 /* ───────── Play ───────── */
 .play-screen { background: var(--sea2); display: grid; grid-template-rows: auto auto 1fr; }
 .play-bg { position: absolute; inset: -10%; background-size: 70vmin; background-repeat: no-repeat; background-position: 105% 105%; opacity: .35; filter: blur(1px); -webkit-mask: radial-gradient(closest-side, #000 72%, transparent) 105% 105% / 70vmin 70vmin no-repeat; mask: radial-gradient(closest-side, #000 72%, transparent) 105% 105% / 70vmin 70vmin no-repeat; }
-.play-screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--c) 22%, #fff) 0%, color-mix(in srgb, var(--c) 30%, var(--sea1)) 55%, var(--sea2) 100%); }
+.play-screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 34%, #fff 0%, #d4f5fc 38%, #8bdcf0 75%, #58c3e4 100%); }
 .play-hud { position: relative; }
 .track { flex: 1; position: relative; display: flex; justify-content: space-between; align-items: center; height: 30px; margin: 0 10px; padding: 0 8px; background: #ffffff66; border-radius: 99px; }
 .track .step { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: inset 0 2px 0 #0001; transition: background .3s, transform .3s; position: relative; z-index: 1; }
