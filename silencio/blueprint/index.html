@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<title>20 mundos feitos com código</title>
+<meta name="claude:search" content="Catálogo visual de 20 estilos feitos só com código: Pixar, desenho animado dos anos 30, plasticina, papel, Lego, blocos, 16 bits, PlayStation 1, anime, banda desenhada, maquete, bordado, lata, fundo do mar, deserto, publicidade, cyberpunk, synthwave, gravura e floresta mágica. Abre com Pano Vivo, um estilo próprio em vídeo, em que o mar, uma tartaruga e um rosto que canta nascem do mesmo pano. Cada um com o tipo de imagem, o movimento e o uso em videoclipe ou Instagram.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}html{color-scheme:light;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:#14161c;font:17px/1.5 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-weight:800;font-size:clamp(46px,9.5vw,132px);line-height:.92;letter-spacing:-.035em;text-wrap:balance}h2{font-weight:800;font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em}h3{font-weight:800;font-size:25px;line-height:1.15}
+.w{max-width:1440px;margin:auto;padding:clamp(28px,5vw,72px) max(4vw,16px)}
+header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}header p{font-size:21px;max-width:36ch}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid #14161c}nav div{max-width:1440px;margin:auto;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border:2px solid #14161c;border-radius:99px;background:#fff;color:#14161c;cursor:pointer}button[aria-pressed=true]{background:#14161c;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #1f5bff;outline-offset:3px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:56px 28px}
+figure{margin:0}figure[hidden]{display:none}img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e9ebf0}a{display:block}figcaption{padding-top:16px;display:grid;gap:8px}figcaption p{max-width:46ch}
+.r{color:#1f4bd8;font-weight:600}.u{color:#565c6b;font-size:15px}
+footer{background:#14161c;color:#fff}footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px}footer h2{grid-column:1/-1}footer h3{font-size:20px;margin-bottom:6px}
+section.pv{background:#0b2f6e;color:#fff}.pv .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}.pv video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#0b2f6e}.pv .w>div{display:grid;gap:18px;justify-items:start}.pv p{font-size:20px;max-width:40ch}
+@media(max-width:720px){.pv .w,header{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="w"><h1>20 mundos feitos com código</h1><p>Cada imagem tem o seu lugar, a sua história e a sua maneira de ser desenhada. Nenhuma usa fotografias nem geradores de imagem.</p></header>
+<section class="pv"><div class="w"><video id="pv" src="img/pano_vivo.mp4" poster="img/pano_vivo.jpg" autoplay muted loop playsinline width="720" height="900" aria-label="Um mar de pano transforma-se numa tartaruga, depois num rosto que canta, e volta ao mar."></video><div><h2>Pano Vivo, o estilo novo</h2><p>Tudo é feito das mesmas faixas tecidas, e elas nunca param. O mar levanta uma tartaruga, a tartaruga dá lugar a um rosto que canta, e o rosto volta ao mar.</p><p>Não há cortes. Ao fim de 10,5 segundos recomeça sem se notar.</p><p>As sílabas são inventadas. Com uma gravação, a boca passa a cantar a letra certa.</p><button id="pb" aria-pressed="false">Parar</button></div></div></section>
+<nav aria-label="Filtrar"><div><button aria-pressed="true" data-f="">Todos os 20</button><button aria-pressed="false" data-f="v">Videoclipe</button><button aria-pressed="false" data-f="i">Instagram</button></div></nav>
+<main class="w"><div class="g" id="g"></div></main>
+<footer><div class="w"><h2>O que falta decidir</h2><div><h3>A primeira música</h3><p>Falta escolher um refrão de 15 segundos para o Pano Vivo cantar a sério.</p></div><div><h3>O custo do movimento</h3><p>O Pano Vivo leva cerca de uma hora por cada 10 segundos nesta máquina. Os desenhados e os de jogo antigo calculam-se em segundos por imagem. Os realistas, como a tartaruga e a floresta, pedem uma placa gráfica alugada para um clipe inteiro.</p></div><div><h3>Textos e nomes</h3><p>Matrículas, letreiros e títulos são de exemplo e trocam-se numa linha.</p></div></div></footer>
+<script>{
+const D=[
+['01_pixar','O carro que sorri','Uma carrinha carregada de malas chega à terra, contente de voltar.','Animação 3D de cinema','v','Travagem com ressalto, os olhos procuram a câmara e pisca um.'],
+['02_anos_30','Noti di Gaita','Um microfone de cartola dança com um gato e uma gaita que toca sozinha.','Desenho animado dos anos 30, a preto e branco','v','Todos balançam no tempo da música. A lua canta o refrão.'],
+['03_plasticina','O pescador','Um homem, um bote e um sol grande demais.','Plasticina filmada imagem a imagem','v','Movimento aos saltos, com as dedadas a mudar em cada imagem.'],
+['04_papel','Pôr do sol recortado','Uma cidade inteira cabe em nove camadas de papel.','Teatro de papel iluminado por dentro','i','As camadas deslizam a velocidades diferentes.'],
+['05_lego','Concerto na esquina','Três músicos tocam à porta da loja enquanto passa o táxi.','Peças de plástico, uma a uma','v','A rua constrói-se peça a peça na introdução.'],
+['06_cubos','A ilha do vulcão','O vulcão acorda e a aldeia continua a viver.','Mundo de blocos','i','A lava avança bloco a bloco.'],
+['07_jogo_16_bits','Ilha do Fogo, nível 1','Um rapper de boné salta de plataforma em plataforma a apanhar discos.','Jogo de 16 bits, desenhado píxel a píxel','v','O nível corre para o lado. Cada disco apanhado é uma batida.'],
+['08_ps1','Mindelo GP','Terceiro lugar, volta dois, marginal à noite.','Jogo de PlayStation 1, com poucos polígonos','v','Corrida completa, com o painel a marcar a letra.'],
+['09_anime','A casa do farol','Roupa ao vento, um gato no muro e uma nuvem do tamanho do mundo.','Anime pintado, com traço à mão','v','O vento passa na erva e na roupa. A nuvem cresce devagar.'],
+['10_banda_desenhada','Só mais 60 segundos','A cidade dorme. O motor não.','Banda desenhada impressa, com pontos de tinta','i','Os quadrados acendem um a um, a cada verso.'],
+['11_maquete','A baía numa caixa','Um bairro inteiro que se podia levar debaixo do braço.','Maquete vista de cima','i','A caixa roda e os botes balançam.'],
+['12_bordado','O pássaro de linha','Milhares de pontos de linha num bastidor de madeira.','Bordado à mão','i','O pássaro cose-se sozinho, ponto a ponto.'],
+['13_brinquedo_de_lata','A carrinha de corda','O brinquedo que toda a gente quis ter.','Lata pintada, fotografada em estúdio','i','A chave roda e a carrinha anda aos soluços.'],
+['14_fundo_do_mar','A tartaruga','Ela passa devagar, sem pressa de ninguém.','Documentário submarino','v','As barbatanas batem e a luz da superfície dança.'],
+['15_deserto','A porta','Uma porta no meio da areia abre para outro céu.','Fotografia surrealista','v','O tecido sai a voar da porta. As esferas sobem.'],
+['16_sumo','Manga','A fruta cai e o copo explode.','Publicidade de estúdio','i','Câmara lenta, uma gota de cada vez.'],
+['17_cyberpunk','Aluguer 2099','A mesma carrinha de sempre, agora a voar entre prédios.','Ficção científica com néon e chuva','v','Descida entre os prédios, com os letreiros a piscar no bombo.'],
+['18_synthwave','Noti di verão','Um carro preto, uma estrada sem fim e um sol às riscas.','Anos 80, gravado em cassete de vídeo','v','A grelha corre para nós, sem parar.'],
+['19_gravura','A baleia da Brava','Cinco homens num bote contra uma coisa enorme.','Gravura antiga, só com linhas','i','As linhas ondulam e a página ganha vida.'],
+['20_floresta_magica','O dragoeiro','À noite, a árvore acorda e os cogumelos acendem.','Fantasia de cinema','i','Os pirilampos sobem e a luz respira.']];
+const v=document.getElementById('pv'),pb=document.getElementById('pb'),sy=()=>pb.textContent=v.paused?'Ver em movimento':'Parar';v.onplay=v.onpause=sy;pb.removeAttribute('aria-pressed');pb.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}sy();
+const g=document.getElementById('g');
+g.innerHTML=D.map(([f,n,i,r,u,m],k)=>`<figure data-u="${u}"><a href="img/${f}.jpg" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="${n}. ${i}" width="1080" height="1350" ${k>2?'loading="lazy"':''}></a><figcaption><h3>${n}</h3><p class="r">${r}</p><p>${i}</p><p class="u">${u==='v'?'Videoclipe':'Instagram'}. ${m}</p></figcaption></figure>`).join('');
+const b=[...document.querySelectorAll('nav button')];b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));[...g.children].forEach(e=>e.hidden=!!x.dataset.f&&e.dataset.u!==x.dataset.f);if(scrollY>g.offsetTop)scrollTo({top:g.offsetTop-90})})
+}</script></body></html>

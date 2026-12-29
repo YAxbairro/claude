@@ -1,0 +1,8 @@
+{
+  "name": "videoclipe-codigo",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src/main.js --bundle --minify --outfile=build/clip.js" },
+  "dependencies": { "three": "^0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
