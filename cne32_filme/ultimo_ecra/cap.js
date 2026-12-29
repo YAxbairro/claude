@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pa=require('path');const [a,b,out,...ts]=process.argv.slice(2);const root=pa.resolve(__dirname,'..');
+(async()=>{const sv=http.createServer((q,r)=>fs.readFile(pa.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{if(e){r.statusCode=404;return r.end()}r.setHeader('content-type',{html:'text/html',json:'application/json',png:'image/png',jpg:'image/jpeg'}[q.url.split('.').pop()]||'application/octet-stream');r.end(d)})).listen(0);
+const B=await chromium.launch(),p=await B.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERRO',e.message));p.on('requestfailed',e=>console.log('falta',e.url()));await p.goto(`http://127.0.0.1:${sv.address().port}/fim/anim.html`);await p.evaluate('init()');fs.mkdirSync(out,{recursive:true});
+const go=async(t,f)=>{await p.evaluate(`F(${t})`);await p.screenshot({path:f,type:'jpeg',quality:96})};
+if(ts.length)for(const t of ts)await go(+t,`${out}/t${(+t).toFixed(2)}.jpg`);else for(let i=+a;i<+b;i++)for(let k=0;k<10;k++)await go(i/25+k*.0022,`${out}/${String(i).padStart(4,'0')}_${k}.jpg`);
+await B.close();sv.close()})().catch(e=>{console.log('ERRO',e.message);process.exit(1)})
