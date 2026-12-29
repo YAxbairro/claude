@@ -7,6 +7,8 @@ export type DragOptions = {
   onDrop: (zone: HTMLElement | null, el: HTMLElement) => DropResult | Promise<DropResult>;
   onStart?: (el: HTMLElement) => void;
   onMove?: (el: HTMLElement, x: number, y: number) => void;
+  /** Size while resting (big pieces wait smaller in their tray). */
+  rest?: number;
 };
 
 export function draggable(el: HTMLElement, opts: DragOptions) {
@@ -57,7 +59,7 @@ export function draggable(el: HTMLElement, opts: DragOptions) {
     hover = null;
     const res = await opts.onDrop(z, el);
     if (res !== 'accept') {
-      gsap.to(el, { x: 0, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.6)' });
+      gsap.to(el, { x: 0, y: 0, scale: opts.rest ?? 1, duration: 0.45, ease: 'back.out(1.6)' });
     }
   };
   el.addEventListener('pointerup', end);

@@ -9,7 +9,7 @@ import { pick, shuffle, between } from '../core/rng.ts';
 import { type Game, testHook } from './types.ts';
 
 export const puzzle: Game = async (ctx) => {
-  const g = [2, 3, 3][ctx.level];
+  const g = [2, 3, 3, 4, 4, 5][ctx.level];
   const board = h('div.pz-board', { style: { '--g': String(g) } });
   const tray = h('div.pz-tray');
   const wrap = h('div.pz-wrap', board, tray);
@@ -27,18 +27,23 @@ export const puzzle: Game = async (ctx) => {
     backgroundRepeat: 'no-repeat',
     width: P + 'px', height: P + 'px',
   });
-  board.append(h('div.pz-ghost', { style: { ...bg(0, 0), width: S + 'px', height: S + 'px', backgroundPosition: `${S * 0.04}px ${S * 0.04}px, 0 0`, opacity: ctx.level === 2 ? '0.12' : '0.3' } }));
+  board.append(h('div.pz-ghost', { style: { ...bg(0, 0), width: S + 'px', height: S + 'px', backgroundPosition: `${S * 0.04}px ${S * 0.04}px, 0 0`, opacity: ['0.35', '0.3', '0.2', '0.18', '0.1', '0.08'][ctx.level] } }));
   const slots: HTMLElement[] = [];
   for (let r = 0; r < g; r++) for (let c = 0; c < g; c++) {
     const s = h('div.pz-slot', { 'data-k': `${r}-${c}`, style: { left: c * P + 'px', top: r * P + 'px', width: P + 'px', height: P + 'px' } });
     board.append(s);
     slots.push(s);
   }
+  // The waiting pieces always fit beside (or under) the board, whatever the screen.
+  const freeW = land ? Math.min(560, wrap.clientWidth - S - 40) : wrap.clientWidth - 8, freeH = land ? wrap.clientHeight - 8 : wrap.clientHeight - S - 30;
+  let cell = 0; for (let c = 1; c <= g * g; c++) cell = Math.max(cell, Math.min(freeW / c, freeH / Math.ceil((g * g) / c)));
+  cell = Math.min(cell, P + 8); const rest = ((cell - 8) / P) * 0.94;
+  tray.style.maxWidth = tray.style.width = Math.ceil(Math.floor(freeW / cell + 0.01) * cell) + 'px';
   const pieces = shuffle(slots.map((s) => s.dataset.k!)).map((k) => {
     const [r, c] = k.split('-').map(Number);
     const p = h('div.pz-piece', { 'data-k': k });
     Object.assign(p.style, bg(r, c));
-    p.style.setProperty('--rot', between(-8, 8) + 'deg');
+    p.style.setProperty('--rot', between(-4, 4) + 'deg'); p.style.setProperty('--ts', String(rest)); p.style.margin = `${(cell - P) / 2}px`;
     tray.append(p);
     return p;
   });
@@ -49,6 +54,7 @@ export const puzzle: Game = async (ctx) => {
   await new Promise<void>((resolve) => {
     for (const p of pieces) {
       draggable(p, {
+        rest,
         zones: () => slots.filter((s) => !s.classList.contains('filled')),
         onDrop: (zone) => {
           if (!zone) return 'reject';
@@ -56,8 +62,8 @@ export const puzzle: Game = async (ctx) => {
           zone.classList.add('filled');
           p.classList.add('locked', 'placed');
           const a = p.getBoundingClientRect();
-          zone.append(p);
-          gsap.set(p, { x: 0, y: 0, rotation: 0 });
+          p.style.margin = '0'; zone.append(p);
+          gsap.set(p, { x: 0, y: 0, rotation: 0, scale: 1 });
           const b = p.getBoundingClientRect();
           gsap.fromTo(p, { x: a.left - b.left, y: a.top - b.top, scale: 1.08 }, { x: 0, y: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
           sfx('snap');
@@ -115,7 +121,7 @@ function solve(grid: Cell[][], n: number) {
 }
 
 export const maze: Game = async (ctx) => {
-  const n = [4, 5, 6][ctx.level];
+  const n = [4, 5, 6, 7, 8, 9][ctx.level];
   const grid = makeMaze(n);
   const goalItem = pick(ctx.island.items.filter((id) => !id.startsWith('n') && !id.startsWith('l')));
   const board = h('div.maze', { style: { '--n': String(n) } });

@@ -1,3 +1,7 @@
+import '@fontsource/baloo-2/latin-500.css';
+import '@fontsource/baloo-2/latin-600.css';
+import '@fontsource/baloo-2/latin-700.css';
+import '@fontsource/baloo-2/latin-800.css';
 import './styles/base.css';
 import './styles/screens.css';
 import './styles/games.css';
@@ -6,7 +10,8 @@ import gsap from 'gsap';
 import { h } from './core/dom.ts';
 import { stopVoice } from './core/audio.ts';
 import { titleScreen } from './screens/title.ts';
-import { playScreen } from './screens/play.ts';
+import { runMission } from './screens/play.ts';
+import type { Mech } from './data/mechanics.ts';
 
 export type Screen = (root: HTMLElement) => void | (() => void);
 
@@ -48,8 +53,8 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 const test = new URLSearchParams(location.search).get('test');
 if (test) {
   const [mech, isl, lvl] = test.split(':');
-  go((r) => playScreen(r, Number(isl || 0), Number(lvl || 0), mech.split(/[+ ,]/) as never), { instant: true })
-    .then(() => document.getElementById('boot')?.remove());
+  const steps = mech.split(/[+ ,]/).map((m) => ({ mech: m as Mech, level: Number(lvl || 0) }));
+  go((r) => { runMission(r, Number(isl || 0), 0, () => { (window as unknown as { __done: boolean }).__done = true; }, steps); }, { instant: true }).then(() => document.getElementById('boot')?.remove());
 } else {
   go(titleScreen, { instant: true }).then(() => document.getElementById('boot')?.remove());
 }

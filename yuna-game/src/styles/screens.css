@@ -137,7 +137,7 @@
 
 /* ───────── Play ───────── */
 .play-screen { background: var(--sea2); display: grid; grid-template-rows: auto auto 1fr; }
-.play-bg { position: absolute; inset: -10%; background-size: 70vmin; background-repeat: no-repeat; background-position: 105% 105%; opacity: .35; filter: blur(1px); }
+.play-bg { position: absolute; inset: -10%; background-size: 70vmin; background-repeat: no-repeat; background-position: 105% 105%; opacity: .35; filter: blur(1px); -webkit-mask: radial-gradient(closest-side, #000 72%, transparent) 105% 105% / 70vmin 70vmin no-repeat; mask: radial-gradient(closest-side, #000 72%, transparent) 105% 105% / 70vmin 70vmin no-repeat; }
 .play-screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--c) 22%, #fff) 0%, color-mix(in srgb, var(--c) 30%, var(--sea1)) 55%, var(--sea2) 100%); }
 .play-hud { position: relative; }
 .track { flex: 1; position: relative; display: flex; justify-content: space-between; align-items: center; height: 30px; margin: 0 10px; padding: 0 8px; background: #ffffff66; border-radius: 99px; }
@@ -159,6 +159,8 @@
   pointer-events: auto; position: relative; margin-bottom: 7vh; background: #fff; border-radius: 20px; padding: 8px 54px 8px 14px; font-weight: 700;
   font-size: clamp(15px, 2.3vmin, 20px); line-height: 1.25; max-width: min(560px, 70vw); box-shadow: 0 5px 0 #d9d1ee, 0 10px 20px #0b4f7a33;
 }
+.buddy-bubble { pointer-events: none; }
+.buddy-bubble .replay { pointer-events: auto; }
 .buddy-bubble { transition: max-width .35s, padding .35s, opacity .3s; }
 .buddy-bubble.collapsed { max-width: 54px; padding: 0; height: 54px; overflow: hidden; background: #fff; border-radius: 50%; }
 .buddy-bubble.collapsed p { opacity: 0; width: 0; height: 0; overflow: hidden; }
@@ -216,3 +218,10 @@
 .note.small { font-size: 13px; }
 
 .sticker > .art { width: 76%; height: 76%; }
+
+/* Phones lying down: the bubble goes above the guide, away from the answers. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .buddy-zone { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }
+  .buddy-bubble { margin-bottom: 0; } .buddy-bubble::before { display: none; }
+  .stage { padding-bottom: calc(12px + var(--safe-b)); padding-left: calc(88px + var(--safe-l)); }
+}

@@ -1,7 +1,8 @@
 import type { Island } from '../data/islands.ts';
 import type { Mech } from '../data/mechanics.ts';
 
-export type Level = 0 | 1 | 2;
+/** 0 (first islands) … 5 (last islands, for a confident player). */
+export type Level = 0 | 1 | 2 | 3 | 4 | 5;
 
 export type Ctx = {
   island: Island;
@@ -17,6 +18,8 @@ export type Ctx = {
   bad(el?: Element | null): void;
   mistakes: number;
   closed: () => boolean;
+  /** Who gives the instruction (changes the face next to the bubble). */
+  guide(who: 'yuna' | 'tito' | 'polly'): void;
   /** Yuna's reaction in the corner. */
   mood(pose: 'think' | 'point' | 'cheer' | 'clap' | 'wave'): void;
 };
@@ -37,5 +40,8 @@ export const itemSound = (id: string) =>
 export function testHook(value: unknown) {
   if (location.search.includes('test=')) (window as unknown as { __answer: unknown }).__answer = value;
 }
+
+/** Narration key of a number (Yuna's voice has 1–10, Avô Tito the rest). */
+export const numKey = (n: number) => (n <= 10 ? 'num.' + n : 't.num.' + n);
 
 export const sizeFor = (n: number) => (n <= 2 ? 'xl' : n <= 3 ? 'lg' : n <= 4 ? 'md' : n <= 6 ? 'sm' : 'xs');

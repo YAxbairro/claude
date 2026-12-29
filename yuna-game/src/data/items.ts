@@ -53,8 +53,8 @@ add(
 );
 
 // ── Números e letras (glifos)
-export const NUMBER_WORDS = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'];
-for (let n = 1; n <= 10; n++) {
+export const NUMBER_WORDS = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezasseis', 'dezassete', 'dezoito', 'dezanove', 'vinte'];
+for (let n = 1; n <= 20; n++) {
   add({ id: 'n' + n, name: 'o ' + NUMBER_WORDS[n], word: NUMBER_WORDS[n], clue: n === 1 ? 'Sou o primeiro número quando começamos a contar.' : `Venho logo depois do ${NUMBER_WORDS[n - 1]}.`, art: 'glyph' });
 }
 export const LETTER_WORDS: Record<string, string> = { A: 'abelha', E: 'elefante', I: 'ilha', O: 'ovo', U: 'uvas', L: 'lua', M: 'mão', P: 'pato', S: 'sol', T: 'tartaruga', B: 'banana', C: 'coelho' };

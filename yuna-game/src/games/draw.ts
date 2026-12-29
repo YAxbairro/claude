@@ -60,10 +60,11 @@ export const trace: Game = async (ctx) => {
   const isl = ctx.island.id;
   let key: string, strokes: Pt[][], sayKey: string | null = null, label = '';
   const letters = ctx.island.items.filter((id) => id.startsWith('l')).map((id) => id.slice(1));
-  if (isl === 3 || (isl === 17 && Math.random() < 0.5)) {
+  const wantLetter = isl === 3 || (isl === 17 && Math.random() < 0.5) || (![1, 2, 17].includes(isl) && ctx.level >= 2 && Math.random() < 0.6);
+  if (wantLetter) {
     key = pick(letters.length ? letters : Object.keys(GLYPHS).filter((k) => isNaN(Number(k))));
     strokes = GLYPHS[key]; sayKey = 'n.l' + key; label = key;
-  } else if (isl === 2 || isl === 17) {
+  } else if (isl === 2 || isl === 17 || (isl !== 1 && ctx.level >= 1 && Math.random() < 0.5)) {
     key = String(between(1, ctx.level === 0 ? 5 : 9));
     strokes = GLYPHS[key]; sayKey = 'num.' + key; label = key;
   } else if (isl === 1) {
@@ -88,7 +89,7 @@ export const trace: Game = async (ctx) => {
   cv.width = cv.height = size * dpr;
   const g = cv.getContext('2d')!;
   g.scale((size * dpr) / 100, (size * dpr) / 100);
-  const lw = [11, 9.5, 8][ctx.level];
+  const lw = [11, 9.5, 8, 8, 7.5, 7][ctx.level];
   let si = 0, prog = 0;
   const colors = ['#ff5d8f', '#ffb020', '#3dbb5b', '#2f8ff0', '#8d4fe0'];
   const draw = (finger?: Pt) => {
@@ -114,7 +115,7 @@ export const trace: Game = async (ctx) => {
     if (finger) { g.beginPath(); g.arc(finger[0], finger[1], 2.4, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); }
   };
   draw();
-  const tol = [13, 11, 9][ctx.level];
+  const tol = [13, 11, 10, 9.5, 9, 8.5][ctx.level];
   testHook({ trace: dense });
   await new Promise<void>((resolve) => {
     let drawing = false, lastBlip = 0;
@@ -180,7 +181,7 @@ function regionEl(rg: Region) {
 
 export const paint: Game = async (ctx) => {
   const scene = pick(SCENES);
-  const toPaint = ctx.level === 2 ? scene.map((_, i) => i) : sample(scene.map((_, i) => i), [3, 4][ctx.level]);
+  const toPaint = ctx.level >= 2 ? scene.map((_, i) => i) : sample(scene.map((_, i) => i), [3, 4][ctx.level]);
   const mk = (model: boolean) => {
     const s = svg('svg', { viewBox: '0 0 200 160', class: model ? 'paint-model' : 'paint-board' });
     s.append(svg('rect', { x: 0, y: 0, width: 200, height: 160, fill: '#eaf8ff', rx: 10 }));

@@ -10,7 +10,7 @@ import { ISLANDS } from '../data/islands.ts';
 import { pick, sample, shuffle, fresh, between } from '../core/rng.ts';
 import { type Ctx, type Game, itemSound, INSTRUMENTS, sizeFor, testHook } from './types.ts';
 
-const nOpts = (ctx: Ctx) => [3, 4, 6][ctx.level];
+const nOpts = (ctx: Ctx) => [3, 4, 5, 6, 6, 8][ctx.level];
 const v = (n: number) => between(0, n - 1);
 
 type ChooseOpts = {
@@ -21,7 +21,8 @@ type ChooseOpts = {
   hero?: HTMLElement;          // big element shown above the options
   render?: (id: string) => HTMLElement;
   sayWrong?: boolean;          // say the name of a wrongly chosen item (teaches vocabulary)
-  replayHero?: () => void;
+  /** Voice prefix used to name a wrongly chosen item ('n.' Yuna, 't.' Tito, 'en.' Polly). */
+  wordKey?: string;
 };
 
 export async function choose(ctx: Ctx, o: ChooseOpts) {
@@ -63,7 +64,7 @@ export async function choose(ctx: Ctx, o: ChooseOpts) {
           if (o.sayWrong !== false && ITEMS[id]) {
             if (snd) sfx(snd, { vol: 0.6 });
             await wait(250);
-            await say(['n.' + id]);
+            await say([(o.wordKey ?? 'n.') + id]);
           }
           if (wrongs >= 2) hint(cards.find((x) => x.dataset.id === o.correct)!);
         }
@@ -88,28 +89,17 @@ export const find: Game = async (ctx) => {
 export const riddle: Game = async (ctx) => {
   const pool = islandPool(ctx);
   const [target] = fresh(pool, 1);
-  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [3, 4, 4][ctx.level] - 1)]);
+  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [3, 4, 4, 5, 6, 6][ctx.level] - 1)]);
   const bubble = h('div.riddle-bubble', h('span.q', '?'), h('p', ITEMS[target].clue));
   await choose(ctx, { ids, correct: target, hero: bubble, keys: [`i.riddle.${v(2)}`, 'c.' + target], text: ITEMS[target].clue });
-};
-
-export const english: Game = async (ctx) => {
-  const pool = islandPool(ctx, (id) => !!ITEMS[id].en);
-  const [target] = fresh(pool, 1);
-  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [3, 4, 4][ctx.level] - 1)]);
-  const word = ITEMS[target].en!;
-  const hero = h('button.word-chip', '🔊 ' + word);
-  onTap(hero, () => say('en.' + target));
-  await choose(ctx, { ids, correct: target, hero, keys: [`i.english.${v(2)}`, 'en.' + target], text: `Listen! “${word}”`, sayWrong: false });
-  await say(['en.' + target, 'n.' + target]);
 };
 
 export const shadow: Game = async (ctx) => {
   const pool = islandPool(ctx, (id) => ITEMS[id].art === 'img' || ITEMS[id].art === 'shape');
   const [target] = fresh(pool, 1);
-  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [3, 3, 4][ctx.level] - 1)]);
+  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [3, 3, 4, 4, 6, 6][ctx.level] - 1)]);
   const hero = h('div.shadow-hero', art(target, { silhouette: true }));
-  if (ctx.level === 2) hero.style.transform = `rotate(${pick([-14, 12, -8])}deg)`;
+  if (ctx.level >= 2) hero.style.transform = `rotate(${pick(ctx.level >= 4 ? [-90, 90, 180, 135] : [-14, 12, -8, 30, -35])}deg)`;
   await choose(ctx, { ids, correct: target, hero, keys: [`i.shadow.${v(2)}`], text: 'De quem é esta sombra?' });
 };
 
@@ -118,10 +108,10 @@ export const odd: Game = async (ctx) => {
   let base: string[], intruder: string;
   if (groups.length >= 2) {
     const [g1, g2] = sample(groups, 2);
-    base = sample(g1.items, Math.min(g1.items.length, [2, 3, 3][ctx.level]));
+    base = sample(g1.items, Math.min(g1.items.length, [2, 3, 3, 4, 4, 5][ctx.level]));
     intruder = pick(g2.items);
   } else {
-    base = sample(ctx.island.items, [2, 3, 3][ctx.level]);
+    base = sample(ctx.island.items, [2, 3, 3, 4, 4, 5][ctx.level]);
     const other = ISLANDS.filter((i) => i.id !== ctx.island.id).flatMap((i) => i.items).filter((id) => isImg(id) && !ctx.island.items.includes(id));
     intruder = pick(other);
   }
@@ -148,7 +138,7 @@ export const colorof: Game = async (ctx) => {
   const pool = local.length >= 3 ? local : Object.keys(COLOR_OF);
   const [target] = fresh(pool, 1);
   const col = COLOR_OF[target];
-  const ids = shuffle([col, ...sample(PALETTE.filter((c) => c !== col), [2, 3, 4][ctx.level])]);
+  const ids = shuffle([col, ...sample(PALETTE.filter((c) => c !== col), [2, 3, 4, 5, 5, 7][ctx.level])]);
   const hero = h('div.big-item', art(target));
   const k = v(2);
   await choose(ctx, { ids, correct: col, hero, keys: [`i.colorof.${k}`, 'n.' + target], text: `${k ? 'Qual é a cor de' : 'De que cor é'} ${ITEMS[target].name}?` });
@@ -163,7 +153,7 @@ export const letterstart: Game = async (ctx) => {
   const [L] = fresh(letters, 1);
   const wordItem = (letter: string) => Object.values(ITEMS).find((it) => it.art === 'img' && it.word === LETTER_WORDS[letter])!.id;
   const target = wordItem(L);
-  const others = sample(letters.filter((x) => x !== L), [2, 3, 3][ctx.level]).map(wordItem);
+  const others = sample(letters.filter((x) => x !== L), [2, 3, 3, 4, 5, 5][ctx.level]).map(wordItem);
   const ids = shuffle([target, ...others]);
   const hero = h('div.letter-hero', art('l' + L));
   const k = v(2);
@@ -174,7 +164,7 @@ export const letterstart: Game = async (ctx) => {
 export const sound: Game = async (ctx) => {
   const pool = ctx.island.items.filter((id) => INSTRUMENTS.includes(id));
   const [target] = fresh(pool, 1);
-  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [2, 3, 4][ctx.level])]);
+  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [2, 3, 4, 4, 5, 5][ctx.level])]);
   const btn = h('button.sound-btn', h('span', '🔊'), h('small', 'Ouvir outra vez'));
   const play = () => { sfx('inst-' + target); pop(btn); btn.classList.add('playing'); setTimeout(() => btn.classList.remove('playing'), 2400); };
   onTap(btn, play);
@@ -191,8 +181,8 @@ export const sound: Game = async (ctx) => {
 };
 
 export const missing: Game = async (ctx) => {
-  const n = [3, 4, 5][ctx.level];
   const pool = islandPool(ctx);
+  const n = Math.min([3, 4, 5, 5, 6, 7][ctx.level], pool.length - 2);
   const shown = sample(pool, n);
   const gone = pick(shown);
   const row = h(`div.cards.row.n${n}.${sizeFor(n)}`);
@@ -202,7 +192,7 @@ export const missing: Game = async (ctx) => {
   ctx.stage.append(wrap);
   popIn(cards);
   await ctx.instruct([`i.missing.${v(2)}`], 'Olha bem e memoriza as imagens!');
-  await wait(1800 + 500 * n);
+  await wait(1800 + [600, 500, 450, 380, 320, 280][ctx.level] * n);
   const curtain = h('div.curtain', h('img', { src: import.meta.env.BASE_URL + 'assets/chars/tanha-sleep.webp', alt: '' }));
   wrap.append(curtain);
   gsap.fromTo(curtain, { yPercent: -100 }, { yPercent: 0, duration: 0.5, ease: 'bounce.out' });

@@ -40,8 +40,16 @@ export function applyVolumes() {
   sfxBus.gain.value = progress.sfx * 0.7;
 }
 
+/** Decoded narration is big (a minute ≈ 8 MB), so only the sprites used last stay in memory. */
+const KEEP = 9;
+function trimVoice(path: string) {
+  const old = [...cache.keys()].filter((k) => k.startsWith('voice/') && k !== path);
+  for (const k of old.slice(0, Math.max(0, old.length - (KEEP - 1)))) cache.delete(k);
+}
+
 function load(path: string): Promise<AudioBuffer | null> {
   let p = cache.get(path);
+  if (p && path.startsWith('voice/')) { cache.delete(path); cache.set(path, p); } // most recent last
   if (!p) {
     p = fetch(BASE + path)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
@@ -49,8 +57,9 @@ function load(path: string): Promise<AudioBuffer | null> {
         if (!ctx) unlockSilently();
         ctx!.decodeAudioData(b, res, rej);
       }))
-      .catch(() => null);
+      .catch(() => { cache.delete(path); return null; });
     cache.set(path, p);
+    if (path.startsWith('voice/')) trimVoice(path);
   }
   return p;
 }
@@ -195,7 +204,10 @@ function speakFallback(text: string, lang = 'pt-PT'): Promise<void> {
 }
 
 /** Speak one or more catalogue keys in sequence. A new call interrupts the previous one. */
+/** ?fast (automated tests only): lines are skipped instead of played. */
+const FAST = location.search.includes('fast=');
 export async function say(keys: string | string[], gap = 90): Promise<void> {
+  if (FAST) { await new Promise((r) => setTimeout(r, 30)); return; }
   const list = Array.isArray(keys) ? keys : [keys];
   stopVoice();
   const token = sayToken;

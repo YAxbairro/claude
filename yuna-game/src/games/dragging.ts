@@ -7,7 +7,7 @@ import { popIn, sparkle, pop } from '../core/fx.ts';
 import { draggable, settleInto } from '../core/drag.ts';
 import { ITEMS } from '../data/items.ts';
 import { between, pick, sample, shuffle, fresh } from '../core/rng.ts';
-import { type Game, sizeFor, testHook } from './types.ts';
+import { type Game, sizeFor, testHook, numKey } from './types.ts';
 
 const imgPool = (ids: string[]) => {
   const p = ids.filter((id) => ITEMS[id].art === 'img');
@@ -17,8 +17,8 @@ const imgPool = (ids: string[]) => {
 export const basket: Game = async (ctx) => {
   const pool = imgPool(ctx.island.items);
   const [target] = fresh(pool, 1);
-  const need = [2, 3, 4][ctx.level];
-  const distract = [2, 3, 4][ctx.level];
+  const need = [2, 3, 4, 6, 8, 10][ctx.level];
+  const distract = [2, 3, 4, 4, 4, 5][ctx.level];
   const others = sample(pool.filter((x) => x !== target), Math.min(3, pool.length - 1));
   const ids = shuffle([...Array(need).fill(target), ...Array.from({ length: distract }, () => pick(others))]);
   const bin = h('div.basket', h('div.basket-sign', art(target), h('b.need', `0/${need}`)), h('div.basket-in'));
@@ -43,7 +43,7 @@ export const basket: Game = async (ctx) => {
           settleInto(p, bin, bin.querySelector('.basket-in') as HTMLElement);
           sfx('drop');
           blip(523 * Math.pow(2, got / 12), 0.08, 'triangle');
-          say('num.' + got);
+          say(numKey(got));
           bin.querySelector('.need')!.textContent = `${got}/${need}`;
           pop(bin, 1.08);
           if (got === need) setTimeout(resolve, 500);
@@ -59,8 +59,8 @@ export const basket: Game = async (ctx) => {
 
 export const sort: Game = async (ctx) => {
   const groups = ctx.island.groups.filter((g) => g.items.length >= 2);
-  const gs = ctx.level === 2 && groups.length >= 3 ? sample(groups, 3) : sample(groups, 2);
-  const per = [2, 3, 3][ctx.level];
+  const gs = ctx.level >= 2 && groups.length >= 3 ? sample(groups, 3) : sample(groups, 2);
+  const per = [2, 3, 3, 3, 4, 4][ctx.level];
   const items = shuffle(gs.flatMap((g) => sample(g.items, Math.min(per, g.items.length)).map((id) => ({ id, g: g.id }))));
   const bins = gs.map((g) => h('div.bin', { 'data-g': g.id },
     h('button.bin-label', { onclick: () => say(`g.${ctx.island.id}.${g.id}`) }, '🔊 ', g.label),
@@ -102,7 +102,7 @@ export const sort: Game = async (ctx) => {
 export const feed: Game = async (ctx) => {
   const pool = imgPool(ctx.island.items);
   const [target] = fresh(pool, 1);
-  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [2, 3, 4][ctx.level])]);
+  const ids = shuffle([target, ...sample(pool.filter((x) => x !== target), [2, 3, 4, 5, 6, 7][ctx.level])]);
   const cat = h('div.cat-mouth', h('img', { src: charSrc('tanha-sit'), alt: 'Gata Tanha', draggable: 'false' }), h('div.mouth-zone'));
   const tray = h(`div.drag-tray.${sizeFor(ids.length)}`);
   const pieces = ids.map((id) => h('div.piece', { 'data-id': id }, art(id)));

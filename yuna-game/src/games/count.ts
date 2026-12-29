@@ -6,7 +6,7 @@ import { say, blip, sfx } from '../core/audio.ts';
 import { pop, popIn, sparkle, burstAt } from '../core/fx.ts';
 import { ITEMS } from '../data/items.ts';
 import { between, pick, shuffle, sample, fresh } from '../core/rng.ts';
-import { type Ctx, type Game, testHook } from './types.ts';
+import { type Ctx, type Game, testHook, numKey } from './types.ts';
 import { choose } from './choice.ts';
 
 const FALLBACK = ['maca', 'banana', 'concha', 'estrela', 'peixe', 'flor', 'bola', 'coco'];
@@ -35,18 +35,18 @@ function scatter(box: HTMLElement, els: HTMLElement[]) {
 export const count: Game = async (ctx) => {
   const pool = countables(ctx);
   const [target] = fresh(pool, 1);
-  const n = [between(2, 5), between(3, 7), between(4, 9)][ctx.level];
-  const distract = ctx.level === 2 ? between(2, 3) : 0;
+  const n = [between(2, 5), between(4, 7), between(5, 9), between(8, 12), between(10, 15), between(13, 20)][ctx.level];
+  const distract = ctx.level >= 2 ? between(2, ctx.level + 1) : 0;
   const other = pick(pool.filter((x) => x !== target));
   const field = h('div.scatter');
   const objs = [...Array(n).fill(target), ...Array(distract).fill(other)].map((id) => h('button.obj', { 'data-id': id }, art(id)));
   scatter(field, shuffle(objs));
-  const hero = ctx.level === 2 ? h('div.count-hint', 'Conta só:', art(target)) : null;
+  const hero = ctx.level >= 2 ? h('div.count-hint', 'Conta só:', art(target)) : null;
   const wrap = h('div.count-wrap', hero, field);
   ctx.stage.append(wrap);
   popIn(objs, 0.05);
   ctx.mood('point');
-  const instr = ctx.instruct([`i.count.${between(0, 1)}`, ...(ctx.level === 2 ? ['n.' + target] : [])], ctx.level === 2 ? `Conta só ${ITEMS[target].name}!` : 'Vamos contar! Toca em cada um.');
+  const instr = ctx.instruct([`i.count.${between(0, 1)}`, ...(ctx.level >= 2 ? ['n.' + target] : [])], ctx.level >= 2 ? `Conta só ${ITEMS[target].name}!` : 'Vamos contar! Toca em cada um.');
   testHook({ count: target });
   let counted = 0;
   await new Promise<void>((resolve) => {
@@ -59,26 +59,27 @@ export const count: Game = async (ctx) => {
         o.append(h('span.num-badge', String(counted)));
         blip(440 * Math.pow(2, counted / 12), 0.09, 'triangle');
         pop(o, 1.25);
-        say('num.' + counted);
+        say(numKey(counted));
         if (counted === n) setTimeout(resolve, 650);
       });
     }
   });
   await instr;
-  const opts = shuffle([...new Set([n, Math.max(1, n - 1), Math.min(10, n + 1), Math.min(10, n + 2)])].slice(0, 3));
+  const opts = shuffle([...new Set([n, Math.max(1, n - 1), Math.min(20, n + 1), Math.min(20, n + 2)])].slice(0, 3));
   if (!opts.includes(n)) opts[0] = n;
   wrap.classList.add('shrink');
   await choose(ctx, { ids: shuffle(opts).map((x) => 'n' + x), correct: 'n' + n, keys: ['ui.howMany'], text: 'Quantos são?', sayWrong: false });
-  await say('num.' + n);
+  await say(numKey(n));
 };
 
 export const more: Game = async (ctx) => {
   const pool = countables(ctx);
   const [a, b] = sample(pool, 2);
   const askMore = Math.random() < 0.6 || ctx.level === 0;
-  let na = between(1, [5, 7, 9][ctx.level]), nb = between(1, [5, 7, 9][ctx.level]);
-  const minDiff = [3, 2, 1][ctx.level];
-  while (Math.abs(na - nb) < minDiff) { na = between(1, [6, 8, 10][ctx.level]); nb = between(1, [6, 8, 10][ctx.level]); }
+  const top = [6, 8, 10, 12, 15, 18][ctx.level], low = [1, 1, 2, 4, 6, 8][ctx.level];
+  let na = between(low, top), nb = between(low, top);
+  const minDiff = [3, 2, 1, 1, 1, 1][ctx.level], maxDiff = [5, 5, 4, 3, 2, 2][ctx.level];
+  while (Math.abs(na - nb) < minDiff || Math.abs(na - nb) > maxDiff) { na = between(low, top); nb = between(low, top); }
   const sameKind = ctx.level < 2;
   const trays = [[na, a], [nb, sameKind ? a : b]].map(([n, id], i) => {
     const t = h('button.tray', { 'data-i': i });
@@ -132,7 +133,7 @@ function resample(pts: number[][], n: number) {
 }
 
 export const connect: Game = async (ctx) => {
-  const n = [5, 7, 10][ctx.level];
+  const n = [5, 7, 10, 12, 15, 20][ctx.level];
   const key = pick(Object.keys(OUTLINES).filter((k) => !(k === 'estrela' && n < 10) && !(k === 'triangulo' && n > 6)));
   const shape = OUTLINES[key];
   const pts = key === 'estrela' && n === 10 ? shape.pts : resample(shape.pts, n);
@@ -162,8 +163,8 @@ export const connect: Game = async (ctx) => {
       dots[i].classList.add('done');
       drawn.push(pts[i]);
       line.setAttribute('points', drawn.map((p) => p.join(',')).join(' '));
-      blip(392 * Math.pow(2, i / 8), 0.08, 'triangle');
-      say('num.' + (i + 1));
+      blip(392 * Math.pow(2, i / Math.max(8, n * 0.8)), 0.08, 'triangle');
+      say(numKey(i + 1));
       next++;
       if (next === n) {
         drawn.push(pts[0]);

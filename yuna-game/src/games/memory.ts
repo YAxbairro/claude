@@ -10,7 +10,7 @@ import { type Game, itemSound, testHook } from './types.ts';
 import { choose } from './choice.ts';
 
 export const memory: Game = async (ctx) => {
-  const pairs = [3, 4, 6][ctx.level];
+  const pairs = [3, 4, 6, 6, 8, 10][ctx.level];
   const ids = sample(ctx.island.items, Math.min(pairs, ctx.island.items.length));
   const deck = shuffle([...ids, ...ids]);
   const grid = h(`div.memory.p${deck.length}`);
@@ -70,15 +70,15 @@ export const memory: Game = async (ctx) => {
 };
 
 export const simon: Game = async (ctx) => {
-  const nTiles = [3, 4, 4][ctx.level];
-  const len = [2, 3, 4][ctx.level];
+  const nTiles = [3, 4, 4, 4, 5, 6][ctx.level];
+  const len = [2, 3, 4, 5, 5, 6][ctx.level];
   const tiles = sample(ctx.island.items, nTiles);
   const seq = Array.from({ length: len }, () => pick(tiles));
   for (let i = 1; i < seq.length; i++) if (seq[i] === seq[i - 1]) seq[i] = pick(tiles.filter((t) => t !== seq[i - 1]));
-  const tones = [523, 659, 784, 988];
+  const tones = [523, 659, 784, 988, 1175, 1319];
   const row = h(`div.simon.n${nTiles}`);
   const btns = tiles.map((id, i) => {
-    const b = h('button.stile', { 'data-id': id, '--hue': String(i * 85) }, art(id));
+    const b = h('button.stile', { 'data-id': id, '--hue': String(i * 62) }, art(id));
     row.append(b);
     return b;
   });
@@ -133,18 +133,19 @@ export const simon: Game = async (ctx) => {
 };
 
 export const pattern: Game = async (ctx) => {
-  const kinds = [['A', 'B'], ['A', 'B', 'C'], ['A', 'A', 'B'], ['A', 'B', 'B']];
-  const unit = ctx.level === 0 ? kinds[0] : ctx.level === 1 ? pick(kinds.slice(0, 3)) : pick(kinds.slice(1));
+  const unit = [...pick([['AB'], ['AB', 'ABC', 'AAB'], ['ABC', 'AAB', 'ABB'], ['AABB', 'ABBC', 'AABC'], ['ABAC', 'ABCB', 'AABBC'], ['ABCD', 'ABACB', 'AABCC']][ctx.level])];
   const letters = [...new Set(unit)];
   const ids = sample(ctx.island.items, letters.length);
   const map = Object.fromEntries(letters.map((l, i) => [l, ids[i]]));
   const reps = unit.length === 2 ? 3 : 2;
-  const seq = Array.from({ length: unit.length * reps }, (_, i) => map[unit[i % unit.length]]);
-  const answer = map[unit[seq.length % unit.length]];
-  const row = h('div.pattern-row', ...seq.map((id) => h('div.pcell', art(id))), h('div.pcell.blank', '?'));
+  const seq = Array.from({ length: unit.length * reps + 1 }, (_, i) => map[unit[i % unit.length]]);
+  // From level 4 the gap can be in the middle, not just at the end.
+  const gap = ctx.level >= 4 && Math.random() < 0.6 ? between(unit.length, seq.length - 2) : seq.length - 1;
+  const answer = seq[gap];
+  const row = h('div.pattern-row', ...seq.map((id, i) => (i === gap ? h('div.pcell.blank', '?') : h('div.pcell', art(id)))));
   ctx.stage.append(row);
   popIn([...row.children], 0.07);
-  const opts = shuffle([...new Set([answer, ...ids, ...sample(ctx.island.items.filter((x) => !ids.includes(x)), 1)])]).slice(0, 3);
+  const opts = shuffle([...new Set([answer, ...ids, ...sample(ctx.island.items.filter((x) => !ids.includes(x)), 1)])]).slice(0, ctx.level >= 3 ? 4 : 3);
   if (!opts.includes(answer)) opts[0] = answer;
   await choose(ctx, { ids: shuffle(opts), correct: answer, keys: [`i.pattern.${between(0, 1)}`], text: 'O que vem a seguir?', sayWrong: false });
   const blank = row.querySelector('.blank')!;
@@ -158,7 +159,7 @@ export const pattern: Game = async (ctx) => {
 export const size: Game = async (ctx) => {
   const pool = ctx.island.items.filter((id) => ITEMS[id].art !== 'color');
   const id = pick(pool);
-  const n = [3, 4, 5][ctx.level];
+  const n = [3, 4, 5, 5, 6, 7][ctx.level];
   const up = ctx.level === 0 || Math.random() < 0.6;
   const scales = Array.from({ length: n }, (_, i) => 0.42 + (i * 0.58) / (n - 1));
   const order = shuffle(scales.map((s, i) => ({ s, i })));
@@ -167,7 +168,7 @@ export const size: Game = async (ctx) => {
     const b = h('button.sitem', { 'data-i': String(i), style: { '--k': String(s) } }, art(id));
     return b;
   }));
-  ctx.stage.append(h('div.size-wrap', row, slots));
+  ctx.stage.append(h('div.size-wrap', { style: { '--n': String(n) } }, row, slots));
   popIn([...row.children], 0.07);
   ctx.mood('think');
   const instr = ctx.instruct([`i.size.${up ? 0 : 1}`], up ? 'Ordena do mais pequeno para o maior.' : 'Ordena do maior para o mais pequeno.');

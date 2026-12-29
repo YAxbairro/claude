@@ -30,8 +30,8 @@ export const bubbles: Game = async (ctx) => {
   const pool = ctx.island.items;
   const [target] = fresh(pool, 1);
   const others = pool.filter((x) => x !== target);
-  const need = [5, 6, 8][ctx.level];
-  const speed = [55, 75, 95][ctx.level];
+  const need = [5, 6, 8, 8, 9, 10][ctx.level];
+  const speed = [55, 75, 95, 110, 125, 140][ctx.level];
   const chip = targetChip(target, need);
   testHook({ pop: target });
   const arena = h('div.arena.sea');
@@ -50,7 +50,7 @@ export const bubbles: Game = async (ctx) => {
     const id = isT ? target : pick(others);
     const el = h('button.bubble', art(id));
     arena.append(el);
-    const size = Math.min(W(), H()) * [0.24, 0.21, 0.19][ctx.level];
+    const size = Math.min(W(), H()) * [0.24, 0.21, 0.19, 0.18, 0.17, 0.165][ctx.level];
     el.style.width = el.style.height = size + 'px';
     const b: B = { el, x: Math.random() * (W() - size), y: H() + 10, ph: Math.random() * 6, id, dead: false };
     list.push(b);
@@ -72,7 +72,7 @@ export const bubbles: Game = async (ctx) => {
   };
   await loop(ctx, (dt) => {
     spawnT -= dt;
-    if (spawnT <= 0 && list.filter((b) => !b.dead).length < 6) { spawn(); spawnT = [1.1, 0.9, 0.75][ctx.level]; }
+    if (spawnT <= 0 && list.filter((b) => !b.dead).length < 6 + ctx.level) { spawn(); spawnT = [1.1, 0.9, 0.75, 0.68, 0.6, 0.55][ctx.level]; }
     for (const b of list) {
       if (b.dead) continue;
       b.y -= speed * dt * (H() / 500);
@@ -91,8 +91,8 @@ export const catchGame: Game = async (ctx) => {
   const pool = ctx.island.items;
   const [target] = fresh(pool, 1);
   const others = pool.filter((x) => x !== target);
-  const need = [4, 5, 7][ctx.level];
-  const fall = [110, 150, 190][ctx.level];
+  const need = [4, 5, 7, 8, 9, 10][ctx.level];
+  const fall = [110, 150, 190, 215, 240, 265][ctx.level];
   const chip = targetChip(target, need);
   testHook({ catch: target });
   const arena = h('div.arena.sky');
@@ -126,7 +126,7 @@ export const catchGame: Game = async (ctx) => {
       el.style.width = el.style.height = size + 'px';
       arena.append(el);
       list.push({ el, x: 0.1 + Math.random() * 0.8, y: -size, id, dead: false, rot: (Math.random() - 0.5) * 90 });
-      spawnT = [1.4, 1.15, 0.9][ctx.level];
+      spawnT = [1.4, 1.15, 0.9, 0.85, 0.8, 0.72][ctx.level];
     }
     const by = H - basket.clientHeight * 0.9;
     for (const f of list) {
@@ -156,7 +156,7 @@ export const catchGame: Game = async (ctx) => {
 };
 
 export const peek: Game = async (ctx) => {
-  const n = [4, 6, 8][ctx.level];
+  const n = [4, 6, 8, 8, 8, 8][ctx.level];
   const ids = sample(ctx.island.items, Math.min(n, ctx.island.items.length));
   while (ids.length < n) ids.push(pick(ctx.island.items));
   const target = pick(ids);
