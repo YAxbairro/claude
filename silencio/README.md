@@ -51,3 +51,17 @@ A anatomia, a cor da pele, os dentes, as pestanas e o molde das sobrancelhas vê
 HUM=humano python retrato.py
 HUM=humano python anima.py 0 45
 ```
+
+## Pano Vivo
+
+Um estilo próprio: o mundo inteiro é feito de 70 faixas tecidas que nunca param de correr. O mar é pano, a tartaruga nasce do pano, o rosto levanta-se do pano e canta.
+Uma onda passa e, atrás dela, já está outra coisa. Não há cortes nem fusões.
+
+```bash
+HUM=humano LARG=1080 N=48 python pano.py 178      # uma imagem
+HUM=humano LARG=720 N=12 python pano.py 0:315:1   # a volta de 10,5 s, que fecha sem corte
+```
+
+- Cada cena devolve três mapas (altura, cor de fundo e cor do desenho). Para juntar um mundo novo basta escrever essa função e pô-la em `CENAS`.
+- Os motivos são geométricos e inventados, inspirados no pano di terra. Não copiam nenhum pano existente.
+- A boca segue sílabas inventadas. Para cantar uma música real, trocam-se `va`, `vo` e `vi` em `rosto()` pelos tempos da gravação.
