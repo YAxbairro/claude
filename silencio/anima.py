@@ -33,5 +33,5 @@ def main(quadros):
             ce = k.P[sorted({x for q in k.G[f'helper-{l}-eye'] for x in k.F[q]})].mean(0); lado = Vector(loc(-1.6, -1.6, top - .1)); mira = lado.lerp(C0, su((t - .42) / .3)); q = (mira - Vector(ce)).to_track_quat('Z', 'Y').to_euler()
             for o in olhos[l]: o.location = ce; o.rotation_euler = q
         for o in fl: i = int(o['i']); o.rotation_euler = (.16 * math.sin(t * 3.1 + i * .7), 0, 0)
-        cm.location = C0 + Vector(loc(-.05 + .05 * t / DUR, .03 - .07 * t / DUR, 0)); render(f'f{f:03d}', 640, 800, spp=int(os.environ.get('N', 30)), exp=.92, glowk=.09, sat=1.12, vin=.22, frio=0, grao=.004); os.remove(f'{OUT}/f{f:03d}.npy')
+        cm.location = C0 + Vector(loc(-.05 + .05 * t / DUR, .03 - .07 * t / DUR, 0)); render(f'f{f:03d}', int(os.environ.get('LARG', 640)), int(os.environ.get('LARG', 640)) * 5 // 4, spp=int(os.environ.get('N', 30)), exp=.92, glowk=.09, sat=1.12, vin=.22, frio=0, grao=.004); os.remove(f'{OUT}/f{f:03d}.npy')
 if __name__ == '__main__': main([int(x) for x in sys.argv[1].split(',')] if ',' in sys.argv[1] else range(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else NF))
