@@ -231,7 +231,7 @@ def ceu_anime(w=1080, h=1350, sem=5):
         for _ in range(n): u = rg.uniform(-1, 1); top = H * (1 - abs(u) ** p) * rg.uniform(.80, 1.0); y = rg.uniform(0, 1) ** .7 * top; r = L * rg.uniform(.10, .20) * (1.15 - .45 * y / H); B.append((cx + u * L * (1 - .25 * y / H), base - y, r))
         return sorted(B, key=lambda b: b[1])
     k = w / 1080; T = lambda *a: nuvem_(torre(a[0] * k, a[1] * k, a[2] * k, a[3] * k, a[4], a[5] if len(a) > 5 else 1.6), alfa=a[6] if len(a) > 6 else 1); T(150, 900, 420, 230, 60, 1.6, .75); T(980, 900, 330, 330, 60, 1.6, .85); T(690, 930, 470, 740, 210, 1.25); T(240, 950, 330, 250, 80)
-    for x, y, L in ((190, 190, 150), (330, 330, 90), (930, 120, 110)): nuvem_([(x * k + rg.uniform(-1, 1) * L * k, y * k + rg.normal(0, 9) * k, L * k * rg.uniform(.10, .22)) for _ in range(16)], alfa=.8)
+    for x, y, L in ((190, 190, 150), (330, 330, 90), (930, 120, 110)): nuvem_([(x * k + u * L * k, y * k + (rg.normal(0, 5) - 16 * (1 - u * u)) * k, L * k * rg.uniform(.07, .15) * (1.15 - .75 * u * u)) for u in rg.uniform(-1, 1, 46)], alfa=.8)
     return I
 def anime():
     s = bpy.context.scene; s.cycles.max_bounces = 0; s.cycles.use_denoising = True; world((0, 0, 0), 0); R = random.Random(12); w, h = int(960 * Q ** .5), int(1200 * Q ** .5); T = lambda c, k=(.55, .60, .80): toon(c, tuple(x * y for x, y in zip(c, k)))
