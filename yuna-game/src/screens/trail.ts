@@ -12,9 +12,11 @@ import { PLACES } from '../data/world.ts';
 import { go } from '../main.ts';
 import { runMission } from './play.ts';
 import { openParents } from './parents.ts';
+import { island3d } from './island3d.ts';
+import { webgl } from '../w3/world.ts';
 
 /** Missions in the order they are played. (1, the old 3D hunt, is gone.) */
-const STAGES = [
+export const STAGES = [
   { m: 3, name: 'Explorar', face: (i: number) => itemSrc(ISLANDS[i].rewardItem) },
   { m: 2, name: 'English', face: () => charSrc('polly') },
   { m: 0, name: 'Avô Tito', face: () => charSrc('tito') },
@@ -23,14 +25,16 @@ const STAGES = [
 const itemSrc = (id: string) => `${ASSET}items/${id}.webp`;
 /** Painted animals first; the rest still use the older portraits. */
 const PAINTED: Record<string, string> = { vaca: 'vaca', porco: 'porco', coelho: 'coelho', cao: 'cao', caranguejo: 'caranguejo', polvo: 'polvo', passaro: 'passaro', abelha: 'abelha', gatinho: 'gato', alien: 'extraterrestre', elefante: 'elefante', urso: 'peluche' };
-const friendSrc = (i: number) => { const k = PLACES[i].friend.kind; return PAINTED[k] ? itemSrc(PAINTED[k]) : `${ASSET}friends/${k}.webp`; };
-const doneCount = (i: number) => { let n = 0; while (n < 4 && missionStars(i, STAGES[n].m) > 0) n++; return n; };
-const starsOf = (i: number) => STAGES.reduce((s, x) => s + missionStars(i, x.m), 0);
+export const friendSrc = (i: number) => { const k = PLACES[i].friend.kind; return PAINTED[k] ? itemSrc(PAINTED[k]) : `${ASSET}friends/${k}.webp`; };
+export const doneCount = (i: number) => { let n = 0; while (n < 4 && missionStars(i, STAGES[n].m) > 0) n++; return n; };
+export const starsOf = (i: number) => STAGES.reduce((s, x) => s + missionStars(i, x.m), 0);
 
 /** Straight to the island where the story continues. */
-export const continueScreen = (root: HTMLElement) => islandScreen(root, nextIsland(ISLANDS.length));
+export const continueScreen = (root: HTMLElement) => openIsland(root, nextIsland(ISLANDS.length));
+/** The 3D island, or the drawn one on devices that can't show it (or when an adult prefers it). */
+export const openIsland = (root: HTMLElement, i: number, arriving = false) => progress.simple || !webgl() ? islandScreen(root, i, arriving) : island3d(root, i, arriving);
 
-function hud(left: HTMLElement, onSettings: () => void) {
+export function hud(left: HTMLElement, onSettings: () => void) {
   const gear = h('button.round-btn', { 'aria-label': 'Área dos adultos' }, '⚙');
   onTap(gear, () => openParents(onSettings));
   const fr = h('button.tr-pill.heart', { 'aria-label': 'Os meus amigos' }, h('i', '♥'), h('b', `${progress.friends.length}/35`));
@@ -54,12 +58,14 @@ function openFriends() {
 // Minutes played today, and a gentle reminder to rest.
 let nudged = 0;
 setInterval(() => {
-  if (document.hidden || !document.querySelector('.tr-map, .tr-island')) return;
+  if (document.hidden || !document.querySelector('.tr-map, .tr-island, .w3-screen')) return;
   const day = new Date().toDateString(), t = progress.today; if (t.day !== day) { t.day = day; t.min = 0; nudged = 0; }
   t.min++; save();
   if (progress.pauseMin && t.min >= nudged + progress.pauseMin) nudged = t.min, rest = true;
 }, 60000);
 let rest = false;
+/** True once when it is time for a break. */
+export const restDue = () => { const r = rest; rest = false; return r; };
 
 // ---------------------------------------------------------------- the sea map
 const STEP = 330;
@@ -107,7 +113,7 @@ export function mapScreen(root: HTMLElement, sailFrom?: number) {
     const hops = Math.abs(i - at), t = i === at ? 0.35 : Math.min(3, 1.3 + hops * 0.25);
     gsap.to(view, { scrollLeft: centre(i), duration: t, ease: 'power1.inOut' });
     await gsap.to(boat, { left: X(i) - 118, top: mapY(i) + 13 + '%', duration: t, ease: 'power1.inOut' });
-    progress.current = i; save(); go((r) => islandScreen(r, i, true));
+    progress.current = i; save(); go((r) => openIsland(r, i, true));
   }
   onTap(cont, () => { sfx('tap'); sail(next); });
   if (sailFrom !== undefined && next !== sailFrom) setTimeout(() => sail(next), 1100);

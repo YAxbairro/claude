@@ -59,14 +59,20 @@ if (only?.startsWith('island:')) {
   const i = Number(only.slice(7)), p = await b.newPage({ viewport: { width: W, height: H } }), errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.addInitScript((i) => { if (!localStorage.getItem('yuna-ilhas-v2')) localStorage.setItem('yuna-ilhas-v2', JSON.stringify({ v3: true, stars: {}, stickers: [], missions: Object.fromEntries([...Array(i).keys()].flatMap((k) => [0, 2, 3, 4].map((m) => [`${k}-${m}`, 3]))), friends: [...Array(i).keys()], coins: 0, tips: [], current: 0 })); }, i);
   await p.goto('http://127.0.0.1:5173/?fast=1'); await p.waitForSelector('.big-play'); await p.waitForTimeout(600); await p.click('.big-play', { force: true });
+  // software rendering is slow, so give the 3D world generous time
+  const label = (t, ms = 60000) => p.waitForFunction((t) => document.querySelector('.tr-play:not(.off)')?.textContent.includes(t) && !document.querySelector('.w3-load'), t, { timeout: ms });
+  const shot = (n) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/isl-${i}-${size}-${n}.jpg`, type: 'jpeg' });
   let ok = true;
   for (let k = 0; k < 4 && ok; k++) {
-    await p.waitForFunction((k) => document.querySelector('.tr-play')?.textContent.includes('Fase ' + (k + 1)), k, { timeout: 15000 }); await p.waitForTimeout(3200);
-    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/isl-${i}-${size}-${k + 1}.jpg`, type: 'jpeg' });
-    await p.click('.tr-play'); await p.waitForSelector('.play-screen', { timeout: 8000 });
+    await label('Fase ' + (k + 1)); await p.waitForTimeout(1200); await shot(k + 1);
+    await p.click('.tr-play'); await p.waitForSelector('.play-screen', { timeout: 40000 });
     const r = await play(p, '', () => p.evaluate(() => !document.querySelector('.play-screen'))); ok = r.ok; console.log(`island ${i + 1} stage ${k + 1}: ${r.ok ? 'finished' : 'STUCK'} ${r.s}s`, r.bad.join(' | '));
   }
-  if (ok) { await p.waitForSelector('.tr-resc'); await p.waitForTimeout(1500); if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/isl-${i}-${size}-5.jpg`, type: 'jpeg' }); await p.click('.tr-resc .big-go'); await p.waitForFunction((n) => document.querySelector('.tr-title .tr-num')?.textContent === String(n), i + 2, { timeout: 15000 }); console.log('sailed to island', i + 2); }
+  if (ok) {
+    await p.waitForTimeout(900); await shot('5a'); await label(i < 34 ? 'Ilha ' + (i + 2) : 'Mapa'); await p.waitForTimeout(600); await shot('5b'); await p.click('.tr-play');
+    if (i < 34) { await p.waitForTimeout(3500); await shot('6'); await p.waitForFunction((n) => document.querySelector('.tr-num')?.textContent === String(n + 2) && !document.querySelector('.w3-load'), i, { timeout: 90000 }); await p.waitForTimeout(1500); await shot('7'); await p.waitForFunction(() => window.__w?.walking === false, null, { timeout: 60000 }); await p.waitForTimeout(800); await shot('8'); console.log(`island ${i + 1}: friend saved, sailed on`); }
+    else { await p.waitForSelector('.tr-cont', { timeout: 20000 }); console.log('last island: back on the map'); }
+  }
   else if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/isl-${i}-stuck.jpg`, type: 'jpeg' });
   console.log('errors', JSON.stringify(errs)); await b.close(); process.exit(ok && !errs.length ? 0 : 1);
 }

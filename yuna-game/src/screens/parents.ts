@@ -9,12 +9,13 @@ import { MECH_TITLE, type Mech } from '../data/mechanics.ts';
 export function openParents(onChange?: () => void) {
   const a = between(3, 9), b = between(2, 8);
   const answer = a + b;
+  let changed = false;
   const opts = shuffle([answer, answer + 1, answer - 2, answer + 3]);
   const box = h('div.parents');
   const layer = h('div.modal-layer', box);
   const closeBtn = () => {
     const c = h('button.round-btn.close', { 'aria-label': 'Fechar' }, '✕');
-    onTap(c, () => gsap.to(layer, { opacity: 0, duration: 0.2, onComplete: () => layer.remove() }));
+    onTap(c, () => gsap.to(layer, { opacity: 0, duration: 0.2, onComplete: () => { layer.remove(); if (changed) onChange?.(); } }));
     return c;
   };
   box.append(h('div.album-head', h('h2', 'Área dos adultos'), closeBtn()),
@@ -51,6 +52,8 @@ export function openParents(onChange?: () => void) {
     pause.addEventListener('change', () => { progress.pauseMin = Number(pause.value); save(); });
     const lvl = h('select', ...([[0, 'Fácil'], [0.7, 'Normal (4 anos)'], [1.6, 'Esperta (já joga bem)']] as [number, string][]).map(([v, t]) => h('option', { value: String(v), selected: progress.boost === v }, t))) as HTMLSelectElement;
     lvl.addEventListener('change', () => { progress.boost = Number(lvl.value); save(); });
+    const check = (key: 'simple' | 'low', on: (v: boolean) => boolean) => { const c = h('input', { type: 'checkbox' }) as HTMLInputElement; c.checked = on(progress[key]); c.addEventListener('change', () => { progress[key] = on(c.checked); save(); changed = true; }); return c; };
+    const w3 = check('simple', (v) => !v), low = check('low', (v) => v);
     const reset = h('button.btn.danger', 'Apagar progresso');
     onTap(reset, () => {
       if (reset.dataset.confirm) { resetProgress(); layer.remove(); onChange?.(); return; }
@@ -65,6 +68,8 @@ export function openParents(onChange?: () => void) {
       h('label.row', h('span', 'Dificuldade'), lvl),
       h('label.row', h('span', 'Todas as ilhas abertas'), unlock),
       h('label.row', h('span', 'Lembrar a pausa'), pause),
+      h('label.row', h('span', 'Mundo 3D (desligar mostra as ilhas desenhadas)'), w3),
+      h('label.row', h('span', 'Gráficos leves (se o tablet ficar lento)'), low),
       h('p.note', 'O jogo adapta-se: quando um tipo de exercício corre bem, fica mais difícil; quando custa, fica mais fácil. As ilhas também vão subindo de nível, da 1 à 35. Tudo fica guardado só neste aparelho.'),
       reset,
       h('p.note.small', 'Ilustrações, vozes e música geradas com IA para a Yuna. Vozes: ElevenLabs, Piper (pt-PT) e Kokoro (inglês) · Música: Lyria · Imagens: FLUX e Nano Banana.'));

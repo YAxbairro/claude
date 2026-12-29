@@ -1,6 +1,6 @@
-# Ilhas da Yuna · v2.1
+# Ilhas da Yuna · v3.0
 
-Jogo educativo em português (com muito inglês) para crianças a partir dos 4 anos. Um livro ilustrado com 35 ilhas numeradas. Em cada ilha há quatro fases, por ordem, e um amigo para salvar.
+Jogo educativo em português (com muito inglês) para crianças a partir dos 4 anos. Um mundo 3D com 35 ilhas onde a Yuna e a gata Tanha andam. Em cada ilha há quatro fases, por ordem, e um amigo para salvar.
 
 ## Correr
 
@@ -16,16 +16,19 @@ npm run build    # gera dist/ (site estático)
 
 ## Como se joga
 
-- Há sempre uma só coisa a fazer a seguir, e é a que brilha: a pedra amarela dentro da ilha, a ilha amarela no mapa.
-- Fases de cada ilha: 1 Explorar (o tema da ilha), 2 English com a Polly, 3 desafio do Avô Tito, 4 salvar o amigo. Depois o barco segue sozinho para a ilha seguinte.
+- Há sempre uma só coisa a fazer a seguir, e é a que brilha: o disco amarelo dentro da ilha (com pegadas de luz até lá), a ilha amarela no mapa.
+- Fases de cada ilha: 1 Explorar (o tema da ilha), 2 English com a Polly, 3 desafio do Avô Tito, 4 salvar o amigo. Depois a Yuna entra no barco e segue para a ilha seguinte.
+- Tocar no chão faz a Yuna andar até lá; arrastar o dedo leva-a pela mão. As bolhas dizem uma palavra em português e em inglês. O botão grande "▶ Fase" leva-a sempre ao sítio certo.
+- Na área dos adultos pode-se desligar o 3D (voltam as ilhas desenhadas) ou pôr gráficos leves.
 - A dificuldade sobe da ilha 1 à 35 (níveis 0 a 5), com o ponto de partida escolhido na área dos adultos, e adapta-se a cada tipo de exercício (`src/games/session.ts`).
 
 ## Estrutura
 
-- `src/screens/` — `title`, `trail` (mapa e ilhas), `play` (uma fase), `parents` (área dos adultos).
+- `src/screens/` — `title`, `island3d` (a ilha 3D), `trail` (mapa e ilhas desenhadas), `play` (uma fase), `parents` (área dos adultos).
 - `src/games/` — 48 mini-jogos. `src/data/` — itens, ilhas, amigos, falas, sílabas, histórias.
 - `src/core/` — som, progresso (guardado só no aparelho), desenho dos itens.
-- O mundo 3D da v2.0 foi retirado; está no histórico do git (commit 84419b5).
+- `src/w3/` — o mundo 3D: `world` (ilha, caminho, câmara, barco), `actor` (Yuna e Tanha), `terrain` (chão, mar, relva), `scenes` (o que há em cada ilha), `models` (carregar modelos).
+- `scripts/blender/` — os modelos, feitos em código no Blender (`bpy`); `pack.sh` comprime-os para `public/assets/3d` e `scripts/pack-index.mjs` atualiza o índice.
 
 ## App Android (APK)
 
