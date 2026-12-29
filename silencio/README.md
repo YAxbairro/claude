@@ -18,3 +18,20 @@ AM=1 python cenas.py 1             # qualidade máxima, mais lento
 Sem placa gráfica, cada imagem leva alguns minutos num processador de 4 núcleos.
 Os textos 3D usam a fonte Inter Black; o caminho está em `FONT`, em `lab.py`.
 A onda da voz (`voz()` em `props.py`) é sintética, até haver uma gravação real.
+
+## A pessoa
+
+- `pessoa.py`: corpo, expressões, esqueleto, pele, olhos e cabelo
+- `retrato.py`: a mulher ao sol (vestido, brincos, casas, bandeirinhas, buganvília)
+- `anima.py`: a mesma mulher em movimento, imagem a imagem
+
+A anatomia, a cor da pele, os dentes, as pestanas e o molde das sobrancelhas vêm do MakeHuman (CC0). Descompactar numa pasta e indicá-la em `HUM`:
+
+- `sys/`: https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+- `fu/`: https://files.makehumancommunity.org/functional/faceunits01.zip
+- `mpfb/`: extensão MPFB 2.0.18, em https://extensions.blender.org (só se usam os dados)
+
+```bash
+HUM=humano python retrato.py
+HUM=humano python anima.py 0 45
+```
