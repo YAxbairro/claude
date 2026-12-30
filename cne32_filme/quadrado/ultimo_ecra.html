@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:NN;src:url(../cy/newsreader-latin-300-normal.ttf)}@font-face{font-family:NI;src:url(../cy/newsreader-latin-300-italic.ttf)}
+*{margin:0;padding:0}body{width:1080px;height:1080px;overflow:hidden;background:#fff}
+.l{position:absolute;left:0;top:0;width:1080px;height:1080px}.f{position:absolute;left:0;top:0;width:700px;height:700px;transform-origin:0 0;backface-visibility:visible}
+.f>*{position:absolute;left:0;top:0;width:700px;height:700px}img{display:block}
+.t{position:absolute;white-space:pre;line-height:1.3}
+</style><body><img class=l src=a3/limpo.png><div id=e1 class=l style="-webkit-mask-image:linear-gradient(90deg,#000 700px,transparent 740px)"><img src=a3/fim.png></div><div id=e2 class=l><img src=a3/fim.png></div>
+<div id=ink class=l></div>
+<div id=pg class=l style="filter:drop-shadow(12px 14px 14px rgba(18,16,34,.34))"><div id=po class=l><svg class=l><polygon id=rim fill="#fbfaf5"/></svg></div><div id=pc class=l><div id=pr class=l><img id=ft src=a3/foto.jpg style="width:1920px;height:1280px;position:absolute;transform-origin:0 0"></div></div></div>
+<svg id=ws class=l><polygon id=wr fill="#fbfaf5" style="filter:drop-shadow(0 6px 22px rgba(10,14,40,.5))"/></svg>
+<div id=q class=l style="background:radial-gradient(circle at 50% 36%,#2468b1 0,#184d89 55%,#0f335f 100%)"><img class=l src=plate.png style="object-fit:cover;opacity:.16;mix-blend-mode:multiply"><div id=wt class=l></div><svg id=qx class=l></svg><img id=lb src=lb.png style="position:absolute;right:48px;top:950px;height:66px"></div>
+<svg id=gs class=l><polygon id=gd fill="#08162e" style="filter:blur(26px)"/></svg>
+<div id=ob class=l><div class=f id=f1><img src=a3/f.jpg><b></b></div><div class=f id=f2><img src=a3/s.jpg><b></b></div><div class=f id=f0><img src=a3/t.jpg><b></b></div></div>
+<svg id=ov class=l></svg><div id=hw class=l><div id=hr class=l><img id=hd src=a3/mao.png style="width:1920px;height:1280px;position:absolute;transform-origin:0 0"></div></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lp=(a,b,k)=>a+(b-a)*k,P=(t,a,d)=>cl((t-a)/d),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,io2=k=>k*k*(3-2*k),oE=k=>1-Math.pow(1-k,3),oB=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),L2=(a,b,k)=>[lp(a[0],b[0],k),lp(a[1],b[1],k)];
+let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647-.5,pt=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' '),css=a=>'polygon('+a.map(p=>p[0].toFixed(2)+'px '+p[1].toFixed(2)+'px').join(',')+')';
+const E0=.54,OX=-4,OY=-6,PV=[540,420];
+const cam=t=>1+.035*io2(P(t,.9,2.6))+.0*t,ph=([x,y],t)=>{const z=cam(t),X=OX+x*E0,Y=OY+y*E0;return[PV[0]+(X-PV[0])*z,PV[1]+(Y-PV[1])*z]};
+// logótipo do ecrã final (medidas do ficheiro oficial)
+const LS=0.12054,lg=([x,y])=>[748.85+x*LS,84.40+y*LS],LN=[[[547,386],[964,130],[1387,381],[964,634]],[[536,456],[937,690],[930,1153],[521,917]],[[997,690],[1410,454],[1410,917],[1003,1153]]].map(f=>f.map(lg));
+const LB=[[849.1, 104.4], [871.1, 91.0], [871.1, 123.1], [849.1, 136.1]];
+// cubo azul
+const CX=540,CY=262,W=205,H=W*.577,Z=236,KQ=.82,CU={L:[CX-W,CY],B:[CX,CY-H],R:[CX+W,CY],F:[CX,CY+H],Lb:[CX-W,CY+Z],Fb:[CX,CY+H+Z],Rb:[CX+W,CY+Z]},FC=[['L','B','R','F'],['L','F','Fb','Lb'],['F','R','Rb','Fb']],BO=[[-82,47],[-82,-133],[82,-228],[82,-48]].map(p=>[CX+p[0]*KQ,CY+p[1]*KQ]);
+let G;const ripV=[];for(let i=0,v=0;i<=130;i++){v=v*.8+rn()*9;ripV.push([v,Math.sin(i*.7)*4+rn()*7])}
+const wv=[];{let v=0;const a=[];for(let i=0;i<220;i++){v=v*.82+rn()*.05;a.push(v)}for(let i=0;i<220;i++){const k=cl((i-180)/40);wv.push([a[i]*(1-k)+a[0]*k,rn()])}}
+const hom=(id,d)=>{const s=700,[a,b,c,e]=d,x1=b[0]-c[0],x2=e[0]-c[0],x3=a[0]-b[0]+c[0]-e[0],y1=b[1]-c[1],y2=e[1]-c[1],y3=a[1]-b[1]+c[1]-e[1],D=x1*y2-x2*y1,g=(x3*y2-x2*y3)/D,h=(x1*y3-x3*y1)/D;$(id).style.transform=`matrix3d(${[(b[0]-a[0]+g*b[0])/s,(b[1]-a[1]+g*b[1])/s,0,g/s,(e[0]-a[0]+h*e[0])/s,(e[1]-a[1]+h*e[1])/s,0,h/s,0,0,1,0,a[0],a[1],0,1].join(',')})`};
+const TX=[['A democracia',60,712,63,'NN',.82],['constrói-se com',60,780,63,'NN',1.42],['a participação de todos.',60,848,63,'NI',2.42],['Participe!',54,998,138,'NI',4.95]];
+const T_M=3.0,T_P=4.9; // transformação · Participe!
+function mkT(el,c){TX.forEach((q,i)=>{const d=document.createElement('div');d.className='t';d.textContent=q[0];d.style.cssText=`left:${q[1]-20}px;padding:0 30px 0 20px;top:${q[2]-q[3]*1.0}px;font:${q[3]}px/1.3 ${q[4]};color:${c}`;d.dataset.i=i;el.appendChild(d)})}
+const wipe=(el,t)=>[...el.children].forEach(d=>{const i=+d.dataset.i,k=P(t,TX[i][5],[.6,.65,.95,.55][i]);d.style.visibility=k>0?'visible':'hidden';const e=io2(k)*135;d.style.webkitMaskImage=k<1?`linear-gradient(90deg,#000 ${e-35}%,transparent ${e}%)`:'none';d.style.transform=`translateX(${(1-oE(k))*-16}px)`});
+async function init(){G=await(await fetch('a3/g.json')).json();mkT($('ink'),'#17171c');mkT($('wt'),'#fff');await document.fonts.load('80px NN');await document.fonts.load('80px NI');await Promise.all([...document.images].map(i=>i.decode()));$('e1').style.clipPath='inset(0 335px 460px 0)'}
+function F(t){
+ // 1 · o ecrã final do filme: as palavras saem, o cubo do logótipo solta-se
+ const out=P(t,.12,.42);$('e1').style.display=t<1.7?'':'none';$('e1').style.webkitMaskImage=t<.12?'none':'linear-gradient(90deg,#000 700px,transparent 740px)';$('e1').style.clipPath=t<.12?'none':'inset(0 335px 460px 0)';$('e1').style.opacity=1-io2(P(t,1.05,.4));
+ $('e2').style.display=out<1&&t>=.12?'':'none';$('e2').style.opacity=1-io2(out);$('e2').style.transform=`translateY(${-18*io2(out)}px)`;$('e2').style.filter=`blur(${out*5}px)`;$('e2').style.clipPath='polygon(728px 0,800px 0,800px 234px,948px 234px,948px 0,1080px 0,1080px 990px,0 990px,0 610px,728px 610px)';
+ // 2 · a folha com a fotografia entra e encaixa na urna
+ const e=[],r=[];for(let i=0;i<=130;i++){const y=-20+i*8.7;if(y>532)break;const x=lp(1022,985,i/64)+ripV[i][0]*.8;e.push([x,y]);r.push([x+13+ripV[i][1],y])}
+ {const x0=e.at(-1)[0],n=100;for(let i=1;i<=n;i++){const v=ripV[(i*7+31)%131],w=ripV[(i+20)%131],x=lp(x0,-60,i/n),y=lp(524,531,i/n)+w[0]*.55;e.push([x,y]);r.push([x+(i<4?10:0),y+13+w[1]])}}
+ const zc=cam(t),pk=P(t,.88,.85),pgOn=pk>0&&t<T_M+1.3,R1=1350*Math.pow(pk,1.6),wq=m=>wv.map((q,i)=>{const a=i/220*Math.PI*2+2.1,rr=R1*(1+q[0]*1.1)+m*(1+q[1]*.7);return[580+Math.cos(a)*rr,470+Math.sin(a)*rr*1.05]}),rad=wq(0);
+ $('pg').style.display=pgOn?'':'none';$('po').style.clipPath=css([[-60,-20],...r]);$('rim').setAttribute('points',pt(wq(16)));$('pc').style.clipPath=css([[-60,-20],...e]);$('pr').style.clipPath=pk<1?css(rad):'none';
+ const ox=PV[0]+(OX-PV[0])*zc,oy=PV[1]+(OY-PV[1])*zc,tr=`translate(${ox}px,${oy}px) scale(${E0*zc})`;$('ft').style.transform=tr;$('hd').style.transform=tr;
+ // 3 · onda azul que sai da ranhura e papel que se abre
+ const wk=P(t,T_M+.05,1.05),R=wk<=0?0:1750*Math.pow(wk,1.9),C=ph([987,664],t),wp=(m)=>wv.map((q,i)=>{const a=i/220*Math.PI*2,rr=R*(1+q[0]*1.1)+m*(1+q[1]*.7);return[C[0]+Math.cos(a)*Math.max(0,rr),C[1]+Math.sin(a)*Math.max(0,rr)*.94]});
+ const won=wk>0,w0=wp(0);$('q').style.display=$('ws').style.display=won?'':'none';if(won){$('q').style.clipPath=wk<1?css(w0):'none';$('wr').setAttribute('points',pt(wp(Math.min(16,R*.2))));$('ws').style.display=wk<1?'':'none'}
+ // 4 · o objeto: cubo do logótipo → urna verdadeira → cubo azul
+ const m1=io(P(t,.12,1.0)),arc=-Math.sin(m1*Math.PI)*70,tex=io2(P(t,.42,.34)),k2=P(t,T_M+.4,.88),m2=k2<=0?0:k2>=1?1:io(k2),st=k2>0&&k2<1.0?0:0;
+ const pop=1+.035*Math.sin(P(t,T_M+1.26,.32)*Math.PI)-.022*Math.sin(P(t,T_P+.33,.26)*Math.PI),bob=m2>=1?4*Math.sin((t-T_M-1.3)*1.5)*P(t,T_M+1.3,.6):0;
+ const V={};for(const k in CU){const u=ph(G[k],t),c=CU[k],q=L2(u,c,m2);V[k]=[CX+(q[0]-CX)*(m2>=1||k2>0?lp(1,pop,m2):1),(CY+140)+(q[1]-CY-140)*lp(1,pop,m2)+bob-Math.sin(m2*Math.PI)*34]}
+ const D=FC.map((f,i)=>f.map((k,j)=>{const a=LN[i][j],b=V[k],q=L2(a,b,m1);return[q[0],q[1]+arc]}));
+ $('ob').style.opacity=tex;$('ob').style.display=tex>0?'':'none';['f0','f1','f2'].forEach((id,i)=>hom(id,D[i]));
+ const col=io2(P(t,T_M+.1,.62));[['f0','#c8141f'],['f1','linear-gradient(#326fae,#2560a0)'],['f2','linear-gradient(#184a86,#123c70)']].forEach(([id,c])=>{const b=$(id).children[1];b.style.background=c;b.style.opacity=col});
+ // sombra
+ const sh=tex*(.36-.06*P(t,1.0,.4))*(1-P(t,T_M+.7,.6))+io2(P(t,T_M+.7,.6))*.42;$('gs').style.opacity=sh;$('gs').style.display=sh>0?'':'none';$('gd').setAttribute('points',pt([D[1][3],D[1][2],D[2][2],[D[2][1][0],D[2][1][1]+60],[D[1][0][0],D[1][0][1]+60]].map(p=>[p[0]+16,p[1]+26])));
+ let s='';const la=t<.12?0:1-io2(P(t,.66,.36)),w1=lp(28*LS,8,m1);
+ if(la>0)D.forEach((d,i)=>s+=`<polygon points="${pt(d)}" fill="none" stroke="${i?'#134a8e':'#e20613'}" stroke-width="${w1}" stroke-linejoin="round" opacity="${la}"/>`);
+ const wl=io2(P(t,T_M+.45,.6));if(wl>0)s+=`<path d="M${D[0].map(p=>p.join(' ')).join('L')}ZM${D[1][0].join(' ')}L${D[1][3].join(' ')}L${D[1][2].join(' ')}L${D[2][2].join(' ')}L${D[2][1].join(' ')}M${D[1][1].join(' ')}L${D[1][2].join(' ')}" fill="none" stroke="#fff" stroke-width="${7.5*wl}" stroke-linejoin="round" stroke-linecap="round" opacity="${wl}"/>`;
+ // ranhura do cubo
+ const O=[D[0][0][0]/2+D[0][2][0]/2-CX,D[0][0][1]/2+D[0][2][1]/2-CY];const q0_=D[0],sx=.2*(q0_[1][0]-q0_[0][0]+q0_[2][0]-q0_[3][0]),sy=.2*(q0_[1][1]-q0_[0][1]+q0_[2][1]-q0_[3][1]);if(wl>0)s+=`<path d="M${CX+O[0]-sx} ${CY+O[1]-sy}L${CX+O[0]+sx} ${CY+O[1]+sy}" stroke="#4d060b" stroke-width="${12.5*wl}" stroke-linecap="round" opacity="${wl}"/>`;
+ // boletim: o do logótipo → o da mão → cai na urna; depois o seu, no "Participe!"
+ const real=G.bl.map(p=>ph(p,t)),dr=P(t,T_M-.36,.36),dq=dr*dr;
+ if(dr<1&&t>=.12){const b=LB.map((p,i)=>{const q=L2(p,real[i],m1);return[q[0],q[1]+arc]}),fl=dq*112,q0=b[3],q1=b[2],cut=[[b[0][0],Math.min(b[0][1]+fl,q0[1])],[b[1][0],Math.min(b[1][1]+fl,q1[1])],q1,q0],fi=P(t,.12,.1);
+  const c=u=>[lp(lp(b[0][0],b[1][0],u[0]),lp(b[3][0],b[2][0],u[0]),u[1]),lp(lp(b[0][1],b[1][1],u[0]),lp(b[3][1],b[2][1],u[0]),u[1])];
+  s+=`<defs><linearGradient id="pp" x1="0" x2="1"><stop offset="0" stop-color="#dfe2ec"/><stop offset=".45" stop-color="#eef0f7"/><stop offset="1" stop-color="#f7f8fc"/></linearGradient></defs><polygon points="${pt(cut)}" fill="url(#pp)" fill-opacity="${fi}" stroke="#134a8e" stroke-width="${3.3*1}" stroke-opacity="${la}" stroke-linejoin="round"/>`;
+  if(la>0)s+=`<path d="M${c([.22,.42]).join(' ')}L${c([.78,.62]).join(' ')}M${c([.72,.28]).join(' ')}L${c([.3,.78]).join(' ')}M${lp(b[3][0],b[2][0],-.3)} ${lp(b[3][1],b[2][1],-.3)}L${lp(b[3][0],b[2][0],1.75)} ${lp(b[3][1],b[2][1],1.75)}" stroke="#134a8e" stroke-width="${lp(3.3,6,m1)}" stroke-linecap="round" opacity="${la}"/>`}
+ const bk=P(t,T_P-.05,.42);if(bk>0){const y=-(1-(bk<.8?Math.pow(bk/.8,2):1-.05*Math.sin((bk-.8)/.2*Math.PI)))*620,B=BO.map(p=>[p[0]+O[0],p[1]+O[1]+y]),a=cl(bk*6);const bx=CX+O[0],by=CY+O[1]+y,_=0,xk=P(t,T_P+.5,.22),xj=P(t,T_P+.68,.22),X1=[[bx-31,by-89],[bx+31,by-59]],X2=[[bx+30,by-123],[bx-30,by-23]];
+  s+=`<g opacity="${a}"><polygon points="${pt(B)}" fill="#fbfaf5" style="filter:drop-shadow(10px 12px 10px rgba(18,16,34,.4))"/>`+[[X1,xk],[X2,xj]].map(([p,k])=>k>0?`<path d="M${p[0].join(' ')}L${L2(p[0],p[1],io2(k)).join(' ')}" stroke="#1b5596" stroke-width="10" stroke-linecap="round"/>`:'').join('')+'</g>'}
+ $('ov').innerHTML=s;
+ // a mão fica à frente da urna até a onda passar
+ $('hw').style.display=pgOn&&wk<.75?'':'none';$('hw').style.clipPath=won?`path(evenodd,"M-60 -20${e.map(p=>'L'+p.join(' ')).join('')}ZM${w0.map(p=>p.join(' ')).join('L')}Z")`:css([[-60,-20],...e]);$('hr').style.clipPath=pk<1?css(rad):'none';
+ // 5 · texto
+ wipe($('ink'),t);wipe($('wt'),t);$('ink').style.display=t<T_M+1.2?'':'none';
+ const uk=P(t,T_P+.55,.55);let d='';if(uk>0)for(let i=0;i<=60*io2(uk);i++){const u=i/60;d+=(i?'L':'M')+(62+508*u).toFixed(1)+' '+(1030-5*u+Math.sin(u*9)*1.6+Math.sin(u*23)*.8).toFixed(1)}$('qx').innerHTML=`<path d="${d}" stroke="#f0424b" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ const lk=P(t,T_P+.95,.6);$('lb').style.opacity=io2(lk);$('lb').style.transform=`translateY(${(1-oE(lk))*14}px)`}
+</script>
