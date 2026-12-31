@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<!-- Cena 1 · storyboard em 3D cinzento com cor. Unidades: metros.
+     Balcão ao longo de X, tampo a 1,05 m, z de -0,35 a 0,35. Funcionária do lado -Z, passageiro do lado +Z.
+     ?f=1 dentro da impressora · 2 saída da impressora · 3 deitado no balcão, carimbo · 4 no bolso do Ivo -->
+<script type="module">
+import * as THREE from 'three';
+const F=+(new URLSearchParams(location.search).get('f')||1);
+const W=1920,H=1080;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xd9dde2);
+const cam=new THREE.PerspectiveCamera(56,W/H,0.005,200);   // 24 mm ≈ 74° horizontal ≈ 46-56° vertical
+const G=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+const COR={cinza:0xa3a3a3,cinzaE:0x6c6c6c,cinzaC:0xc8c8c8,navy:0x012776,lima:0xECFA4D,pele:0x8A5A3C,papel:0xFCF5E2,ecra:0x1E56C8,preto:0x1b1b1b};
+function box(w,h,d,x,y,z,c,par=S){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),G(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);return m}
+function cap(r,l,x,y,z,c,par=S){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,6,16),G(c));m.position.set(x,y,z);m.castShadow=true;par.add(m);return m}
+function sph(r,x,y,z,c,par=S){const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),G(c));m.position.set(x,y,z);m.castShadow=true;par.add(m);return m}
+function cil(r,h,x,y,z,c,par=S,rot){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),G(c));m.position.set(x,y,z);if(rot)m.rotation.set(...rot);m.castShadow=m.receiveShadow=true;par.add(m);return m}
+// luz
+S.add(new THREE.HemisphereLight(0xffffff,0x8a8a8a,1.0));
+const sol=new THREE.DirectionalLight(0xfff1d6,2.2);sol.position.set(6,8,4);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);
+Object.assign(sol.shadow.camera,{left:-8,right:8,top:8,bottom:-8,far:40});sol.shadow.bias=-0.0006;sol.shadow.normalBias=0.03;S.add(sol);
+// ---------------- átrio do check-in ----------------
+box(30,0.1,30,0,-0.05,-5,COR.cinzaC);                       // chão
+box(30,0.2,30,0,6,-5,0xe6e6e6);                              // teto
+for(let x=-6;x<=6;x+=2)for(let z=-10;z<=4;z+=2.5){const l=box(0.5,0.03,0.5,x,5.88,z,0xffffff);l.material=new THREE.MeshBasicMaterial({color:0xffffff})}
+box(30,6,0.2,0,3,-3.2,COR.cinzaC);                            // parede atrás da funcionária
+const ecr=box(1.3,0.75,0.06,0,2.55,-3.05,COR.preto);          // ecrã do check-in
+const pan=box(1.2,0.66,0.01,0,2.55,-3.01,0xffffff);pan.material=new THREE.MeshBasicMaterial({color:0xf4f6fa});
+box(1.2,0.12,0.012,0,2.28,-3.0,COR.ecra);box(0.5,0.07,0.012,-0.3,2.72,-3.0,COR.navy);box(0.6,0.07,0.012,-0.25,2.58,-3.0,COR.navy);
+box(1.4,1.6,0.3,-2.2,0.8,-3.0,COR.cinzaE);                    // tapete de bagagem
+for(let x=-9;x>-15;x-=0.01){} // (nada)
+for(const x of [4,7]){cil(0.35,6,x,3,-1.2,COR.cinza)}          // colunas
+for(let x=3;x<12;x+=2.6){box(1.6,1.05,0.7,x,0.525,-6,COR.cinza);cap(0.18,0.6,x,1.2,-6.6,COR.cinzaE);sph(0.1,x,1.68,-6.6,COR.cinzaE)} // balcões ao fundo
+for(let x=-10;x<-3;x+=2.2){box(0.12,5,0.12,x,2.5,3,COR.cinzaE)} // janelas à esquerda (montantes)
+// balcão principal
+box(2.4,1.05,0.7,0,0.525,0,COR.cinza);const tampo=box(2.5,0.04,0.8,0,1.07,0,0x5a5a5a);
+// impressora no balcão (lado do passageiro), ranhura virada para a funcionária
+const imp=new THREE.Group();imp.position.set(0.15,1.09,0.25);S.add(imp);
+box(0.34,0.16,0.30,0,0.08,0,COR.cinzaE,imp);
+// ---------------- funcionária ----------------
+const ag=new THREE.Group();ag.position.set(0,0,-0.75);S.add(ag);
+cap(0.21,0.5,0,1.22,0,COR.navy,ag);                            // tronco (casaco azul-marinho)
+const lenco=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.03,10,24),G(COR.lima));lenco.position.set(0,1.53,0.04);lenco.rotation.x=Math.PI/2.4;ag.add(lenco);
+cap(0.055,0.06,0,1.57,0,COR.pele,ag);                          // pescoço
+const cab=sph(0.11,0,1.70,0,COR.pele,ag);cab.scale.set(1,1.15,1.05);
+const cabelo=sph(0.115,0,1.74,-0.015,COR.preto,ag);cabelo.scale.set(1,1.05,1.05);
+sph(0.06,0,1.72,-0.12,COR.preto,ag);                           // carrapito
+sph(0.012,-0.04,1.71,0.105,COR.preto,ag);sph(0.012,0.04,1.71,0.105,COR.preto,ag); // olhos
+const braco=(lado,ombro,mao)=>{ // braço simples: ombro -> mão (coordenadas do mundo)
+  const a=new THREE.Vector3(...ombro),b=new THREE.Vector3(...mao),d=b.clone().sub(a),L=d.length();
+  const m=new THREE.Mesh(new THREE.CapsuleGeometry(0.04,Math.max(0.01,L-0.12),6,12),G(COR.navy));m.position.copy(a.clone().add(b.clone().sub(a).multiplyScalar(0.44)));
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;S.add(m);sph(0.045,...mao,COR.pele);return m};
+// ---------------- objetos ----------------
+function bilhete(x,y,z,rx=-Math.PI/2){const p=new THREE.Mesh(new THREE.PlaneGeometry(0.08,0.2),new THREE.MeshStandardMaterial({color:COR.papel,side:2}));p.position.set(x,y,z);p.rotation.x=rx;S.add(p);return p}
+function carimbo(x,y,z){const g=new THREE.Group();g.position.set(x,y,z);S.add(g);
+  cil(0.03,0.02,0,0,0,0x2a2a2a,g);cil(0.03,0.012,0,-0.016,0,0xc0392b,g);cil(0.012,0.07,0,0.045,0,0x8B5A2B,g);sph(0.022,0,0.09,0,0x8B5A2B,g);return g}
+// ---------------- poses por imagem ----------------
+const deg=THREE.MathUtils.degToRad;
+if(F===1){ // dentro da impressora: olhar para cima (pitch +70): teto com 2 rolos, fenda de luz
+  S.background=new THREE.Color(0x0d0d0d);S.fog=null;
+  const P=new THREE.Group();P.position.set(20,1,20);S.add(P);
+  box(0.30,0.005,0.30,0,0,0,0x2e2e2e,P);box(0.30,0.005,0.30,0,0.10,0,0x3a3a3a,P);       // chão e teto da impressora
+  box(0.005,0.10,0.30,-0.15,0.05,0,0x333333,P);box(0.005,0.10,0.30,0.15,0.05,0,0x333333,P); // paredes
+  const rm=new THREE.MeshStandardMaterial({color:0x2b2b2b,roughness:.35});[-0.03,0.03].forEach(z=>{const r=cil(0.015,0.24,0,0.075,z,0x2b2b2b,P,[0,0,Math.PI/2]);r.material=rm});for(const x of [-0.13,0.13]){cil(0.006,0.05,x,0.075,-0.03,0xcfcfcf,P,[0,0,Math.PI/2]);box(0.012,0.05,0.03,x,0.07,-0.03,0x9a9a9a,P)} // rolos de 3 cm
+  cil(0.004,0.28,0,0.075,-0.03,0xbbbbbb,P,[0,0,Math.PI/2]);
+  const fenda=box(0.22,0.006,0.002,0,0.04,-0.15,0xffffff,P);fenda.material=new THREE.MeshBasicMaterial({color:0xffd9a0});
+  const lz=new THREE.PointLight(0xffc88a,2.5,0.8,1.2);lz.position.set(20,1.03,19.88);const lz2=new THREE.PointLight(0x9fb4d0,0.6,0.6);lz2.position.set(20,1.09,20.1);S.add(lz2);S.add(lz);
+  S.children.filter(o=>o.isHemisphereLight)[0].intensity=0.25;sol.intensity=0;
+  cam.position.set(20,1.025,20.06);cam.rotation.order='YXZ';cam.rotation.set(deg(48),0,0);cam.fov=72;
+}
+if(F===2){ // saída da impressora: em frente, pitch -10; funcionária a 60 cm a estender a mão
+  braco('d',[0.18,1.42,-0.72],[0.12,1.12,-0.05]);braco('e',[-0.18,1.42,-0.72],[-0.25,1.12,-0.45]);
+  ag.rotation.x=deg(12);imp.visible=false;ag.position.z=-0.55;
+  const bl=bilhete(0.15,1.095,0.30);bl.scale.set(1.6,1.6,1);
+  // moldura da impressora à volta da câmara
+  
+  cam.position.set(0.12,1.16,0.70);cam.rotation.order='YXZ';cam.rotation.set(deg(13),0,0);cam.fov=62;
+}
+if(F===3){ // deitado no balcão a olhar para cima (pitch +80); ela inclinada, carimbo a 10 cm
+  ag.position.z=-0.55;ag.rotation.x=deg(14);imp.visible=false;
+  braco('d',[0.18,1.40,-0.50],[0.16,1.36,0.06]);braco('e',[-0.18,1.40,-0.50],[-0.2,1.12,-0.15]);
+  carimbo(0.16,1.27,0.06);
+  cam.position.set(0.0,1.10,0.16);cam.rotation.order='YXZ';cam.rotation.set(deg(60),0,0);cam.fov=72;
+}
+if(F===4){ // no bolso do Ivo: 1,31 m, pitch 0, a 1,4 m do balcão; ela acena
+  braco('d',[0.18,1.42,-0.75],[0.34,1.78,-0.70]);braco('e',[-0.18,1.42,-0.75],[-0.22,1.12,-0.40]);
+  // lapela do casaco do Ivo a entrar pela esquerda (desfocada na versão final)
+  box(0.06,0.5,0.02,-0.11,1.2,1.43,COR.navy);
+  cam.position.set(-0.08,1.31,1.40);cam.rotation.order='YXZ';cam.rotation.set(0,0,0);cam.fov=56;
+}
+cam.updateProjectionMatrix();R.render(S,cam);window.PRONTO=true;
+</script></body></html>
