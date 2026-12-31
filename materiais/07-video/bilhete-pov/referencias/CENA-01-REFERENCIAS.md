@@ -65,13 +65,13 @@ COMPLETELY EMPTY: absolutely no people, no hands, no body parts.
 
 Professional location reference sheet for a high-end TV drama (Netflix / BBC production standard). One single location, photographed for real as an empty film set, NOT illustrated, NOT CGI.
 
-LOCATION: the check-in area of the same modern small international airport in Praia, Cabo Verde, as the departures corridor: same polished light-grey terrazzo floor with fine dark flecks and a thin navy-blue (#012776) inlaid line, same pale sand-coloured stone walls, same light-oak wood, same tall floor-to-ceiling glass wall with slim white steel mullions on the left letting in warm morning sunlight, same high white gently curved ceiling with long slim linear LED strips. Late morning, calm, bright, elegant.
-THE CHECK-IN COUNTER: unmistakably an AIRPORT CHECK-IN DESK, not an office desk: a passenger-facing counter with a raised front ledge, 2 m wide, 1.05 m high, with a small backlit desk number "12" on a pole above it, a stainless-steel queue post with a retractable navy belt in front of it, and identical check-in desks continuing in a row on both sides, softly out of focus. The counter: front panel in light oak, top in matte charcoal stone; on the left side a low stainless-steel baggage belt with a black rubber surface and a built-in scale. The agent's workstation is behind the counter top: a flat black monitor, a slim keyboard, a small round black ink pad and a wooden-handled rubber stamp, and an empty black office chair. Nothing else on the counter top: NO printer, no devices, no clutter.
+LOCATION: the check-in area of the same modern small international airport in Praia, Cabo Verde, as the departures corridor: same polished light-grey terrazzo floor with fine dark flecks and a thin navy-blue (#012776) inlaid line, same pale sand-coloured stone walls, same light-oak wood, same tall floor-to-ceiling glass wall with slim white steel mullions on the left letting in warm morning sunlight, same high white gently curved ceiling with long slim linear LED strips. Morning, around 08:30, calm, bright, elegant.
+THE CHECK-IN COUNTER: unmistakably an AIRPORT CHECK-IN DESK, not an office desk: a passenger-facing counter with a raised front ledge, 2 m wide, 1.05 m high, with a small backlit desk number "12" on a pole above it, a stainless-steel queue post with a retractable navy belt in front of it, and identical check-in desks continuing in a row on both sides, softly out of focus. The counter: front panel in light oak, top in matte charcoal stone; on the left side a low stainless-steel baggage belt with a black rubber surface and a built-in scale. The agent's workstation is behind the counter top: a flat black monitor, a slim keyboard and an empty black office chair. Nothing else: NO printer, NO stamp, NO ink pad, no papers, no clutter.
 BEHIND THE COUNTER: the sand-coloured stone wall with a slim backlit navy-blue (#012776) panel, and above the desk a slim black digital screen showing "VR 601 · PRAIA (RAI) · CHECK-IN" in white on navy, no airline logo.
 
 SHEET LAYOUT (16:9 canvas, 4 frames in a 2 x 2 grid, no text except the flight screen, no labels):
 1) From the passenger side, 1.4 m in front of the counter, lens at 1.31 m high, level: the counter straight on, the baggage belt, the empty chair, the wall and the screen; the glass wall and sunlight at the left edge. 24 mm.
-2) From the counter top, lens 2 cm above the stone, looking at the agent's side: the ink pad and stamp, the keyboard, the empty chair, the wall and the screen. 24 mm.
+2) From the counter top, lens 2 cm above the stone, looking at the agent's side: the keyboard, the empty chair, the wall and the screen. 24 mm.
 3) From the counter top, looking straight UP: the curved ceiling, LED strips and the bottom edge of the screen. 24 mm.
 4) Wide shot from 6 m away, from the passenger queue: desk 12 in the centre with its baggage belt and number sign, the queue belts in front, the neighbouring check-in desks in a row on both sides, the terrazzo floor with the navy line, the glass wall with sunlight on the left. 35 mm.
 
@@ -122,3 +122,12 @@ First-person POV shot. The camera IS the eye of the boarding pass from the attac
 AUDIO: silence, a soft electronic beep at 0.6 s, printer motor whirr from 1.5 s, paper glide, airport murmur rising to -24 dB, Marta says softly "Bom dia!" at 7.0 s.
 LOOK: premium Netflix original series, shot on ARRI Alexa 35 with a Laowa 24 mm probe lens inside the printer, then Cooke S7/i 25 mm, 4K, HDR. Cinematic colour grade, rich natural skin tones, soft highlight roll-off, fine 35 mm film grain. No CGI look, no plastic skin, no text artifacts.
 ```
+
+---
+## Revisão de coerência (31/12)
+- R4: sem carimbo nem almofada de tinta (o carimbo vem só da R6). ✔ corrigido no texto.
+- R1 (Marta): os grandes planos 7 e 8 têm um carimbo e um papel diferentes da R6 → apagar ou cortar esses 2 quadros.
+- R2 (Ivo): os grandes planos 7 e 8 têm um papel branco sem a faixa azul em vez do bilhete da R6 → apagar ou cortar.
+- R1/R2: usar o ficheiro original, não a captura de ecrã (tem a barra da chamada).
+- Bolso: é o bolso EXTERIOR do peito esquerdo (R2). O clipe C tem de dizer isso.
+- Impressora: está do lado da Marta, embutida no balcão, com a ranhura virada para ela (R3, quadro 4).
