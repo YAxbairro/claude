@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+#bolso{position:absolute;inset:0;pointer-events:none}
+#grao{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:0}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head><body>
+<!-- Cena 4 · aeroporto · vista do bilhete no bolso da camisa.
+     Unidades: metros. Câmara = bilhete no bolso: altura 1,30 m, inclinação +4°, FOV vertical 52° (≈ 24 mm em 16:9).
+     Estilo por ?estilo=cinza|argila|toon|papel ; tempo por ?t=segundos (para renderizar fotograma a fotograma). -->
+<svg id="bolso" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+<div id="grao"></div>
+<script type="module">
+import * as THREE from 'three';
+const Q=new URLSearchParams(location.search);
+const ESTILO=Q.get('estilo')||'cinza', T=parseFloat(Q.get('t')||'2');
+const W=1920,H=1080;
+const C={navy:0x012776,lima:0xECFA4D,creme:0xFCF5E2,b3:0x1E56C8,sky:0x6E98E8,ceu:0xBFD6F5};
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(52,W/H,0.05,200);
+
+// ---------- materiais por estilo ----------
+const grad=(()=>{const c=document.createElement('canvas');c.width=4;c.height=1;const g=c.getContext('2d');['#5a5a5a','#9a9a9a','#e8e8e8','#ffffff'].forEach((v,i)=>{g.fillStyle=v;g.fillRect(i,0,1,1)});const t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.NearestFilter;return t})();
+const M=(cor,papel)=>{
+  if(ESTILO==='cinza') return new THREE.MeshStandardMaterial({color:papel==='vidro'?0xd8dde3:0x9c9c9c,roughness:.85});
+  if(ESTILO==='argila') return new THREE.MeshStandardMaterial({color:cor,roughness:.95,metalness:0});
+  if(ESTILO==='toon') return new THREE.MeshToonMaterial({color:cor,gradientMap:grad});
+  if(ESTILO==='papel') return new THREE.MeshLambertMaterial({color:cor,flatShading:true});
+};
+const contornos=[];
+function box(w,h,d,x,y,z,cor,papel){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(cor,papel));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;S.add(m);if(ESTILO==='toon')contornos.push(m);return m}
+function cil(r,h,x,y,z,cor,seg=20){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,ESTILO==='papel'?8:seg),M(cor));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;S.add(m);if(ESTILO==='toon')contornos.push(m);return m}
+
+// ---------- luz ----------
+S.add(new THREE.HemisphereLight(0xffffff,ESTILO==='cinza'?0x777777:0xC9B99A,ESTILO==='toon'?1.1:0.9));
+const sol=new THREE.DirectionalLight(0xfff1d6,ESTILO==='cinza'?2.0:2.6);
+sol.position.set(-14,12,6);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);
+Object.assign(sol.shadow.camera,{left:-25,right:25,top:25,bottom:-25,far:80});S.add(sol);
+S.background=new THREE.Color(ESTILO==='cinza'?0xcfd3d8:C.ceu);
+S.fog=new THREE.Fog(S.background,30,90);
+
+// ---------- corredor do aeroporto (eixo -Z = em frente) ----------
+const L=70;                    // comprimento do corredor
+box(14,0.1,L,0,-0.05,-L/2+6,ESTILO==='papel'?0xEFE6CF:C.creme);              // chão
+box(14,0.2,L,0,7,-L/2+6,0xF3EEE2);                                          // teto
+for(let z=4;z>-L+6;z-=4){box(14,0.35,0.25,0,6.8,z,0xE6E1D3);                 // vigas do teto
+  const l=box(2.2,0.05,0.35,2.5,6.75,z-2,0xffffff);l.material=new THREE.MeshBasicMaterial({color:0xffffff})}
+// parede de vidro à esquerda (x=-7): montantes + vidro
+for(let z=6;z>-L+6;z-=3){box(0.18,7,0.18,-7,3.5,z,ESTILO==='cinza'?0x8a8a8a:C.navy)}
+box(0.18,0.2,L,-7,0.9,-L/2+6,ESTILO==='cinza'?0x8a8a8a:C.navy);
+const vidro=box(0.05,7,L,-7.05,3.5,-L/2+6,0xffffff,'vidro');vidro.material.transparent=true;vidro.material.opacity=.15;vidro.castShadow=false;
+// lado de fora: pista + avião (fuselagem com 2 cores da marca)
+box(80,0.05,80,-48,-0.1,-30,ESTILO==='cinza'?0xa8a8a8:0x9FB0C2);
+const av=new THREE.Group();S.add(av);
+const fus=new THREE.Mesh(new THREE.CapsuleGeometry(2,26,8,24),M(ESTILO==='cinza'?0xb0b0b0:0xffffff));fus.rotation.z=Math.PI/2;av.add(fus);
+const asa=new THREE.Mesh(new THREE.BoxGeometry(6,0.3,30),M(ESTILO==='cinza'?0xa0a0a0:0xffffff));asa.position.set(-1,-0.8,0);av.add(asa);
+const der=new THREE.Mesh(new THREE.BoxGeometry(4,6,0.4),M(ESTILO==='cinza'?0x8c8c8c:C.navy));der.position.set(13,3.5,0);av.add(der);
+const fai=new THREE.Mesh(new THREE.BoxGeometry(26,0.5,4.1),M(ESTILO==='cinza'?0x8c8c8c:C.lima));fai.position.set(0,-0.6,0);av.add(fai);
+av.position.set(-30,3,-28);av.rotation.y=0.35;av.traverse(o=>{if(o.isMesh){o.castShadow=true;if(ESTILO==='toon')contornos.push(o)}});
+// parede direita (x=+7) com montras: blocos recuados + faixas de luz
+box(0.3,7,L,7.1,3.5,-L/2+6,ESTILO==='cinza'?0xb4b4b4:0xEDE7D8);
+for(let z=-2;z>-L+6;z-=9){box(0.2,2.6,6,6.9,1.3,z,ESTILO==='cinza'?0x8e8e8e:C.b3);box(0.25,0.5,6,6.85,2.9,z,ESTILO==='cinza'?0x6f6f6f:C.navy)}
+// colunas redondas à direita do corredor + bancos à esquerda
+for(let z=-4;z>-L+6;z-=8){cil(0.45,7,3.6,3.5,z,ESTILO==='cinza'?0xa5a5a5:0xE8E2D2)}
+for(let z=-6;z>-40;z-=7){box(0.6,0.45,3.2,-5.4,0.45,z,ESTILO==='cinza'?0x7d7d7d:C.navy);box(0.12,0.5,3.2,-5.65,0.9,z,ESTILO==='cinza'?0x7d7d7d:C.navy)}
+// painel de partidas (sem texto legível: só barras)
+const pp=box(4.2,1.6,0.2,0,4.6,-26,ESTILO==='cinza'?0x6a6a6a:C.navy);
+for(let i=0;i<5;i++)box(3.6,0.14,0.05,0,5.15-i*0.27,-25.88,i%2?(ESTILO==='cinza'?0xbbbbbb:C.lima):(ESTILO==='cinza'?0xdddddd:C.creme));
+
+// ---------- pessoas (cápsulas): cor = paleta da marca ----------
+const corP=[C.navy,C.b3,C.lima,C.sky,0xD98E5F,C.navy,C.b3];
+const pessoas=[];
+function pessoa(x,z,v,cor,mala){const g=new THREE.Group();
+  const corpo=new THREE.Mesh(new THREE.CapsuleGeometry(0.24,0.9,6,16),M(ESTILO==='cinza'?0x8f8f8f:cor));corpo.position.y=0.95;g.add(corpo);
+  const cab=new THREE.Mesh(new THREE.SphereGeometry(0.15,20,16),M(ESTILO==='cinza'?0xa9a9a9:0x8A5A3C));cab.position.y=1.72;g.add(cab);
+  if(mala){const m=new THREE.Mesh(new THREE.BoxGeometry(0.38,0.55,0.24),M(ESTILO==='cinza'?0x707070:C.navy));m.position.set(0.42,0.33,0.15);g.add(m)}
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true;if(ESTILO==='toon')contornos.push(o)}});
+  g.position.set(x,0,z);S.add(g);pessoas.push({g,z0:z,v});}
+[[-1.2,-9,1.1,1],[0.9,-12,1.0,1],[-2.4,-16,1.2,0],[2.2,-19,0.9,1],[-0.4,-23,1.05,1],[1.5,-28,1.1,0],[-2.8,-31,1.0,1]]
+ .forEach(([x,z,v,m],i)=>pessoa(x,z,v,corP[i],m));
+
+// ---------- contorno (toon): casca invertida ----------
+if(ESTILO==='toon')contornos.forEach(m=>{const o=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({color:C.navy,side:THREE.BackSide}));o.scale.setScalar(1.035);m.add(o)});
+
+// ---------- primeiro plano: bolso da camisa + lapela do casaco (SVG, desfocado) ----------
+const FG={cinza:{camisa:'#c9c9c9',costura:'#9a9a9a',casaco:'#6f6f6f',bilhete:'#e9e9e9',talao:'#bdbdbd',blur:7},
+ argila:{camisa:'#F7F4EC',costura:'#C9C2B0',casaco:'#0A2C7A',bilhete:'#FCF5E2',talao:'#ECFA4D',blur:7},
+ toon:{camisa:'#FFFFFF',costura:'#012776',casaco:'#012776',bilhete:'#FCF5E2',talao:'#ECFA4D',blur:2},
+ papel:{camisa:'#F6F1E4',costura:'#BFB59C',casaco:'#0B2D7C',bilhete:'#FCF5E2',talao:'#ECFA4D',blur:3}}[ESTILO];
+document.getElementById('bolso').innerHTML=`<defs><filter id="b"><feGaussianBlur stdDeviation="${FG.blur}"/></filter><filter id="b2"><feGaussianBlur stdDeviation="${Math.max(1,FG.blur*0.35)}"/></filter></defs>
+<g filter="url(#b)">
+ <path d="M-40,1120 L-40,610 C60,700 150,860 230,1120 Z" fill="${FG.casaco}"/>
+ <path d="M1960,1120 L1960,560 C1840,690 1740,880 1690,1120 Z" fill="${FG.casaco}"/>
+</g>
+<!-- bilhete na VERTICAL a sair do bolso: topo a y=700, largura 380 px, inclinado -3°; dados de voo genéricos -->
+<g transform="rotate(-3 960 1000)" filter="url(#b2)">
+ <rect x="770" y="700" width="380" height="460" rx="18" fill="${FG.bilhete}"/>
+ <rect x="770" y="700" width="380" height="74" rx="18" fill="${FG.casaco}"/><rect x="770" y="752" width="380" height="22" fill="${FG.casaco}"/>
+ <text x="796" y="746" font-family="Inter,Arial" font-weight="800" font-size="22" letter-spacing="4" fill="${FG.bilhete}">BOARDING PASS</text>
+ <text x="796" y="822" font-family="Inter,Arial" font-weight="700" font-size="15" letter-spacing="3" fill="${FG.costura}">FROM · TO</text>
+ <text x="796" y="872" font-family="Anton,Impact,Arial Black" font-size="52" fill="${FG.casaco}">LIS → RAI</text>
+ <text x="796" y="912" font-family="Inter,Arial" font-weight="700" font-size="15" letter-spacing="3" fill="${FG.costura}">FLIGHT · GATE · SEAT</text>
+ <text x="796" y="950" font-family="Inter,Arial" font-weight="800" font-size="28" fill="${FG.casaco}">4402 · 14 · 23A</text>
+ <rect x="1100" y="790" width="26" height="170" fill="${FG.talao}"/>
+</g>
+<g filter="url(#b)">
+ <path d="M380,1120 C390,1040 400,1012 412,1000 L1508,1000 C1520,1012 1530,1040 1540,1120 Z" fill="${FG.camisa}"/>
+ <path d="M420,1018 L1500,1018" stroke="${FG.costura}" stroke-width="5" stroke-dasharray="16 12"/>
+</g>`;
+if(ESTILO==='papel'){const g=document.getElementById('grao');g.style.opacity=.35;
+ g.style.backgroundImage=`url("data:image/svg+xml;utf8,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>")}")`}
+
+// ---------- animação (8 s): caminhada a 1,25 m/s com balanço de passo ----------
+function pose(t){
+  const z=-1.25*t, passo=t*1.9*Math.PI*2/2;           // 1,9 passos/s
+  cam.position.set(0.18*Math.sin(passo/2)*0.15, 1.30+0.018*Math.abs(Math.sin(passo)), z);
+  cam.rotation.order='YXZ';
+  cam.rotation.set(THREE.MathUtils.degToRad(4+0.6*Math.sin(passo)), THREE.MathUtils.degToRad(1.2*Math.sin(passo/2)), THREE.MathUtils.degToRad(1.0*Math.sin(passo/2)));
+  pessoas.forEach(p=>{p.g.position.z=p.z0+p.v*t;p.g.children[0].rotation.z=0.05*Math.sin(t*6+p.z0)});
+}
+pose(T);R.render(S,cam);window.PRONTO=true;
+window.frame=t=>{pose(t);R.render(S,cam)};
+</script></body></html>
