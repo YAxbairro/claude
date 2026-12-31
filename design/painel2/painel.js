@@ -6,9 +6,9 @@ const IMG=f=>f.endsWith('.svg')?'data:image/svg+xml;base64,'+fs.readFileSync(pat
 const ANTON=`@font-face{font-family:Anton;src:url(data:font/woff2;base64,${fs.readFileSync(path.resolve(__dirname,'../confirmacao/fontes/anton.woff2')).toString('base64')}) format('woff2')}`;
 const arc=(x0,y0,x1,y1,c,o,h=260)=>`<path d="M${x0},${y0} Q${(x0+x1)/2},${Math.min(y0,y1)-h} ${x1},${y1}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="${o}"/>`;
 const P=[
- {id:'pro-capital',logo:'pc-branco.svg',lw:520,papel:'ORADOR',nome:'EUGÉNIO ALEXANDRE MOEDA',cargo:'Presidente do Conselho de Administração',inst:'Pró-Capital · Sociedade de Capital de Risco'},
+ {id:'pro-capital',logo:'pc-branco.svg',lw:520,papel:'ORADOR',nome:'JOSÉ VARELA',cargo:'Analista Financeiro',inst:'Pró-Capital · Sociedade de Capital de Risco'},
  {id:'pro-garante',logo:'pg-branco.svg',lw:640,papel:'ORADORA',nome:'ANTÓNIA CARDOSO',cargo:'Presidente do Conselho de Administração',inst:'Pró-Garante · Sociedade de Garantia Mútua'},
- {id:'pro-empresa',logo:'pe-branco.png',lw:700,papel:'ORADOR',nome:'AILTON GOMES TAVARES MOREIRA',cargo:'Presidente do Conselho de Administração',inst:'Pró-Empresa · Instituto de Apoio e Promoção Empresarial'},
+ {id:'pro-empresa',logo:'pe-branco.png',lw:700,papel:'ORADORA',nome:'INDIRA ALMEIDA',cargo:'Diretora de Gestão de Programas',inst:'Pró-Empresa · Instituto de Apoio e Promoção Empresarial'},
 ];
 const html=p=>`<html><head><meta charset="utf-8"><style>${ANTON}*{margin:0;box-sizing:border-box}
 body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Inter;background:radial-gradient(1100px 900px at 85% 0%,#0A3A9E,${N} 55%,#011B57)}
