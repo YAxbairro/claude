@@ -38,3 +38,18 @@ No text, no labels, no numbers, no watermarks on the sheet.
 CAMERA AND LIGHT: large soft key light at 45 degrees front-left, gentle fill from the right, subtle rim light from behind, 5600 K, soft shadows on the floor. 85 mm lens for full-body views, 100 mm macro for the close-ups, f/5.6, everything sharp.
 LOOK: premium Netflix original series, shot on ARRI Alexa 35 with Cooke S7/i prime lenses, 4K, HDR. Cinematic colour grade: rich natural skin tones, soft highlight roll-off, deep but detailed shadows, fine 35 mm film grain. Realistic fabric textures and skin. No CGI look, no plastic skin, no oversharpening, no extra fingers, no text artifacts.
 ```
+
+## R3 · Local: a impressora de bilhetes (por dentro e por fora)
+```
+Professional location / prop reference sheet for a high-end TV drama (Netflix / BBC production standard). One single object: an airport check-in boarding-pass thermal printer, photographed for real in a studio and with a macro probe lens inside it, NOT illustrated, NOT CGI.
+
+THE PRINTER: compact desktop boarding-pass printer, 30 cm wide, 30 cm deep, 16 cm high, matte graphite-grey (#3A3D42) powder-coated metal housing with slightly rounded edges, a thin black plastic front bezel, a horizontal paper exit slot 9 cm wide and 1 cm high at the bottom of the front face, a small green status LED on the right of the slot, no logos and no text anywhere.
+INSIDE: a tight metal tunnel 9 cm wide and 4 cm high: brushed steel side walls with screw heads, cable ties and a thin ribbon cable; on the ceiling two black rubber feed rollers, 3 cm diameter, across the full width, with silver steel springs and small metal brackets at both ends; a thermal print head bar with a fine copper edge; the floor is a smooth steel paper guide; a continuous strip of cream thermal paper runs along the floor towards the slot. Fine dust particles, tiny scratches, realistic wear.
+
+SHEET LAYOUT (16:9 canvas, 6 frames, no text, no labels):
+Top row, exterior on a neutral grey studio sweep (#D9D9D9): 1) front three-quarter view, the slot visible; 2) top-down view; 3) close-up of the exit slot with a boarding pass coming out.
+Bottom row, interior, all seen from a camera lying on the paper inside the tunnel, 1 cm above the floor: 4) DARK: printer off, almost black, only a thin warm line of light leaking through the closed slot ahead; 5) LOOKING UP at 50 degrees: the two rubber rollers 4 cm above the lens, lit from below by warm light coming from the slot; 6) LOOKING FORWARD: the open slot ahead, bright airport light flooding in, the paper strip running out towards it, the blurred check-in hall beyond.
+
+CAMERA AND LIGHT: exterior frames with a large soft key light, 5600 K, 85 mm, f/8. Interior frames with a Laowa 24 mm probe macro lens, f/2.8, shallow depth of field, the only light coming from the slot (warm 3200 K) and a faint cool bounce (6000 K) from above.
+LOOK: premium Netflix original series, shot on ARRI Alexa 35, 4K, HDR. Cinematic colour grade, deep but detailed shadows, soft highlight roll-off, fine 35 mm film grain, realistic metal and rubber textures. No CGI look, no oversharpening, no text artifacts.
+```
