@@ -157,3 +157,12 @@ AUDIO: printer motor whirr with 8 clicks (1.6-4.6s), airport murmur at -24 dB, h
 ```
 Same agent, same uniform, same check-in desk and screen as the attached image. First-person POV from the eye of the boarding pass, now held up in her left hand at 1.25 m height, camera turned 90 degrees to the left (yaw +90): her face at 45 cm, at x 40-70%, y 15-55% of the frame, smiling at the lens. Her right hand holds a round rubber stamp, 6 cm diameter, 12 cm above the lens, entering the frame from the top: it covers x 30-75%, y 0-35%, its inked face visible, slightly out of focus. Photorealistic, 24 mm, f/2.8, focus on her eyes. Daylight from the right windows, 5600 K; ceiling lights 4000 K. Same screen in the background, out of focus.
 ```
+
+---
+
+## Ordem de trabalho (31/12): cena a cena
+1. **Cena 1** (impressora → carimbo → passaporte → bolso): `CENA-01.md`, 4 planos.
+2. Aeroporto: baixo, lado, cima, outro lado, frente.
+3. Avião: um lado, frente, janela, frente.
+4. Táxi: mesma lógica.
+5. Hotel: o passaporte vai para o balcão; o bilhete olha fixamente para o rececionista. Ele sente-se observado, olha para confirmar, continua a falar com o Ivo, volta a olhar e aproxima-se para ver de perto. **A vista passa para o rececionista**, que vê o bilhete e o anúncio do Conecta Diáspora 2027. (Fazemos depois.)
