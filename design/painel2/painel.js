@@ -6,7 +6,7 @@ const IMG=f=>f.endsWith('.svg')?'data:image/svg+xml;base64,'+fs.readFileSync(pat
 const ANTON=`@font-face{font-family:Anton;src:url(data:font/woff2;base64,${fs.readFileSync(path.resolve(__dirname,'../confirmacao/fontes/anton.woff2')).toString('base64')}) format('woff2')}`;
 const arc=(x0,y0,x1,y1,c,o,h=260)=>`<path d="M${x0},${y0} Q${(x0+x1)/2},${Math.min(y0,y1)-h} ${x1},${y1}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="${o}"/>`;
 const P=[
- {id:'pro-capital',logo:'pc-branco.svg',lw:520,papel:'ORADOR',nome:'JOSÉ VARELA',cargo:'Analista Financeiro',inst:'Pró-Capital · Sociedade de Capital de Risco'},
+ {id:'pro-capital',logo:'pc-branco.svg',lw:520,foto:'jose-varela-recorte.png',fs:1.05,fx:480,fy:5,papel:'ORADOR',nome:'JOSÉ VARELA',cargo:'Analista Financeiro',inst:'Pró-Capital · Sociedade de Capital de Risco'},
  {id:'pro-garante',logo:'pg-branco.svg',lw:640,papel:'ORADORA',nome:'ANTÓNIA CARDOSO',cargo:'Presidente do Conselho de Administração',inst:'Pró-Garante · Sociedade de Garantia Mútua'},
  {id:'pro-empresa',logo:'pe-branco.png',lw:700,papel:'ORADORA',nome:'INDIRA ALMEIDA',cargo:'Diretora de Gestão de Programas',inst:'Pró-Empresa · Instituto de Apoio e Promoção Empresarial'},
 ];
@@ -33,7 +33,7 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:In
 <div class="a top">${LG('logo-aviao-horizontal-sobre-escuro.svg')}<b>PAINEL II<i>Do projeto ao investimento</i></b></div>
 <div class="a card">
 <div class="a hd"><span>CARTÃO DE EMBARQUE · PAINEL II</span><span>CD 2027</span></div>
-<div class="a lp"><svg class="a" style="left:0;top:0" width="1000" height="300">${arc(-20,280,420,70,SKY,.45,200)}${arc(560,300,1010,90,L,.55,160)}</svg><img src="${IMG(p.logo)}"></div>
+<div class="a lp"><svg class="a" style="left:0;top:0" width="1000" height="300">${arc(-20,280,420,70,SKY,.45,200)}${arc(560,300,1010,90,L,.55,160)}</svg>${p.foto?`<img src="${IMG(p.logo)}" style="position:absolute;left:60px;top:50%;transform:translateY(-50%);width:${Math.min(p.lw,400)}px"><img src="${IMG(p.foto)}" style="position:absolute;max-height:none;width:${671*p.fs}px;left:${770-p.fx*p.fs}px;top:${22-p.fy*p.fs}px">`:`<img src="${IMG(p.logo)}">`}</div>
 <div class="a tag"><span class="t1">${p.papel}</span><span class="t2">PAINEL II</span></div>
 <div class="a nm" id="nm">${p.nome}</div>
 <div class="a cg"><b>${p.cargo}</b><span>${p.inst}</span></div>
