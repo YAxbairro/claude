@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+.ov{position:absolute;left:0;right:0;pointer-events:none}
+#pt,#pb{background:#000;height:50%;filter:blur(18px);transform-origin:center}#pt{top:-4%}#pb{bottom:-4%}
+#pl,#pr{position:absolute;top:0;bottom:0;background:#F3EBD6;filter:blur(10px);width:0}#pl{left:-2%}#pr{right:-2%}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}#pre{position:absolute;inset:0;background:#000;opacity:0}
+#tc{position:absolute;left:14px;top:10px;font:700 18px Inter,Arial;color:#ECFA4D;text-shadow:0 1px 2px #000}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<div id="pt" class="ov"></div><div id="pb" class="ov"></div><div id="pl"></div><div id="pr"></div><div id="pre"></div><div id="fl"></div><div id="tc"></div>
+<!-- Cena 1 animada (32 s = 4 planos de 8 s). window.frame(t) desenha o instante t (segundos).
+     Unidades: metros. Balcão ao longo de X (tampo a 1,07 m). Funcionária em -Z, passageiro (Ivo) em +Z.
+     A câmara é o olho do bilhete. Impressora no balcão, ranhura virada para a funcionária. -->
+<script type="module">
+import * as THREE from 'three';
+const W=+(new URLSearchParams(location.search).get('w')||960),H=Math.round(W*9/16);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xd9dde2);
+const cam=new THREE.PerspectiveCamera(60,W/H,0.004,200);cam.rotation.order='YXZ';
+const G=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+const COR={cinza:0xa3a3a3,cinzaE:0x6c6c6c,cinzaC:0xc8c8c8,navy:0x012776,lima:0xECFA4D,pele:0x8A5A3C,papel:0xFCF5E2,ecra:0x1E56C8,preto:0x1b1b1b,camisa:0xF2F2F2};
+const deg=THREE.MathUtils.degToRad, lerp=THREE.MathUtils.lerp;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const seg=(t,a,b)=>ease((t-a)/(b-a));                       // 0→1 entre a e b, suavizado
+function box(w,h,d,x,y,z,c,par=S){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),G(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);return m}
+function cap(r,l,x,y,z,c,par=S){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,6,16),G(c));m.position.set(x,y,z);m.castShadow=true;par.add(m);return m}
+function sph(r,x,y,z,c,par=S){const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),G(c));m.position.set(x,y,z);m.castShadow=true;par.add(m);return m}
+function cil(r,h,x,y,z,c,par=S,rot){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),G(c));m.position.set(x,y,z);if(rot)m.rotation.set(...rot);m.castShadow=m.receiveShadow=true;par.add(m);return m}
+// ---------- luz ----------
+const hemi=new THREE.HemisphereLight(0xffffff,0x8a8a8a,1.0);S.add(hemi);
+const sol=new THREE.DirectionalLight(0xfff1d6,2.2);sol.position.set(6,8,4);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);
+Object.assign(sol.shadow.camera,{left:-6,right:6,top:6,bottom:-6,far:40});sol.shadow.bias=-0.0006;sol.shadow.normalBias=0.03;S.add(sol);
+// ---------- átrio ----------
+box(30,0.1,30,0,-0.05,-5,COR.cinzaC);box(30,0.2,30,0,6,-5,0xe6e6e6);
+for(let x=-6;x<=6;x+=2)for(let z=-10;z<=4;z+=2.5){const l=box(0.5,0.03,0.5,x,5.88,z,0xffffff);l.material=new THREE.MeshBasicMaterial({color:0xffffff})}
+box(30,6,0.2,0,3,-3.2,COR.cinzaC);
+box(1.3,0.75,0.06,0,2.55,-3.05,COR.preto);const pan=box(1.2,0.66,0.01,0,2.55,-3.01,0xffffff);pan.material=new THREE.MeshBasicMaterial({color:0xf4f6fa});
+box(1.2,0.12,0.012,0,2.28,-3.0,COR.ecra);box(0.5,0.07,0.012,-0.3,2.72,-3.0,COR.navy);box(0.6,0.07,0.012,-0.25,2.58,-3.0,COR.navy);
+box(1.4,1.6,0.3,-2.2,0.8,-3.0,COR.cinzaE);
+for(const x of [4,7])cil(0.35,6,x,3,-1.2,COR.cinza);
+for(let x=3;x<12;x+=2.6){box(1.6,1.05,0.7,x,0.525,-6,COR.cinza);cap(0.18,0.6,x,1.2,-6.6,COR.cinzaE);sph(0.1,x,1.68,-6.6,COR.cinzaE)}
+for(let x=-10;x<-3;x+=2.2)box(0.12,5,0.12,x,2.5,3,COR.cinzaE);
+// balcão
+box(2.4,1.05,0.7,0,0.525,0,COR.cinza);box(2.5,0.04,0.8,0,1.07,0,0x5a5a5a);
+// almofada de tinta (à direita dela = à nossa esquerda, x -0,35)
+box(0.12,0.02,0.08,-0.38,1.10,-0.12,0x222222);
+// ---------- impressora oca: x 0..0.30, y 1.09..1.25, z 0.10..0.40; ranhura na parede da frente (z=0.10) ----------
+const IX=0.15, IY=1.09;
+box(0.30,0.006,0.30,IX,IY+0.003,0.25,0x2e2e2e);box(0.30,0.006,0.30,IX,IY+0.157,0.25,0x3a3a3a); // chão / teto
+box(0.006,0.16,0.30,IX-0.15,IY+0.08,0.25,0x333333);box(0.006,0.16,0.30,IX+0.15,IY+0.08,0.25,0x333333);box(0.30,0.16,0.006,IX,IY+0.08,0.40,0x333333);
+box(0.30,0.135,0.006,IX,IY+0.0895,0.10,0x444444); // parede da frente acima da ranhura (ranhura = 1,1 cm em baixo)
+const rm=new THREE.MeshStandardMaterial({color:0x2b2b2b,roughness:.35});const rolos=[];
+for(const z of [0.18,0.24]){const r=cil(0.015,0.24,IX,IY+0.105,z,0x2b2b2b,S,[0,0,Math.PI/2]);r.material=rm;rolos.push(r)}
+for(const x of [IX-0.13,IX+0.13]){cil(0.006,0.05,x,IY+0.105,0.18,0xcfcfcf,S,[0,0,Math.PI/2]);box(0.012,0.05,0.03,x,IY+0.10,0.18,0x9a9a9a)}
+const luzI=new THREE.PointLight(0xffc88a,0,0.6,1.2);luzI.position.set(IX,IY+0.06,0.30);S.add(luzI);
+// papel (fita que sai): plano creme no chão da impressora, acompanha a câmara
+const papel=new THREE.Mesh(new THREE.PlaneGeometry(0.08,0.20),new THREE.MeshStandardMaterial({color:COR.papel,side:2}));papel.rotation.x=-Math.PI/2;S.add(papel);
+for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(0.05,0.004),new THREE.MeshBasicMaterial({color:0x333333}));l.position.set(-0.01,-0.05+i*0.015,0.0005);papel.add(l)}
+// ---------- funcionária ----------
+const ag=new THREE.Group();ag.position.set(0,0,-0.82);S.add(ag);
+cap(0.21,0.5,0,1.22,0,COR.navy,ag);
+const lenco=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.03,10,24),G(COR.lima));lenco.position.set(0,1.53,0.04);lenco.rotation.x=Math.PI/2.4;ag.add(lenco);
+cap(0.055,0.06,0,1.57,0,COR.pele,ag);const cab=sph(0.11,0,1.70,0,COR.pele,ag);cab.scale.set(1,1.15,1.05);
+sph(0.115,0,1.74,-0.015,COR.preto,ag).scale.set(1,1.05,1.05);sph(0.06,0,1.72,-0.12,COR.preto,ag);
+sph(0.012,-0.04,1.71,0.105,COR.preto,ag);sph(0.012,0.04,1.71,0.105,COR.preto,ag);
+function mkBraco(){const m=new THREE.Mesh(new THREE.CapsuleGeometry(0.04,1,6,12),G(COR.navy));m.castShadow=true;S.add(m);const h=sph(0.045,0,0,0,COR.pele);return{m,h}}
+const bD=mkBraco(), bE=mkBraco();
+function setBraco(b,ombroLocal,maoMundo){const a=ombroLocal.clone().applyMatrix4(ag.matrixWorld),bb=maoMundo.clone(),d=bb.clone().sub(a),L=Math.max(0.05,d.length()-0.12);
+  b.m.scale.set(1,L,1);b.m.position.copy(a.clone().add(d.clone().multiplyScalar(0.44)));b.m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());b.h.position.copy(bb)}
+// carimbo
+const car=new THREE.Group();S.add(car);cil(0.03,0.02,0,0,0,0x2a2a2a,car);cil(0.03,0.012,0,-0.016,0,0xc0392b,car);cil(0.012,0.07,0,0.045,0,0x8B5A2B,car);sph(0.022,0,0.09,0,0x8B5A2B,car);
+// ---------- Ivo (passageiro) ----------
+const ivo=new THREE.Group();ivo.position.set(-0.02,0,0.98);ivo.rotation.y=Math.PI;S.add(ivo); // de frente para o balcão
+box(0.40,0.62,0.24,0,1.22,0,COR.camisa,ivo);box(0.11,0.66,0.26,-0.23,1.21,0,COR.navy,ivo);box(0.11,0.66,0.26,0.23,1.21,0,COR.navy,ivo);
+cap(0.06,0.06,0,1.58,0,COR.pele,ivo);const ch=sph(0.115,0,1.72,0,COR.pele,ivo);ch.scale.set(1,1.18,1.05);sph(0.118,0,1.76,-0.01,COR.preto,ivo).scale.set(1,0.8,1.05);
+sph(0.012,-0.04,1.73,-0.105,COR.preto,ivo);sph(0.012,0.04,1.73,-0.105,COR.preto,ivo);
+box(0.40,0.14,0.22,0,0.86,0,0x2B3A55,ivo);cap(0.075,0.62,-0.1,0.46,0,0x2B3A55,ivo);cap(0.075,0.62,0.1,0.46,0,0x2B3A55,ivo);
+const ivoMao=sph(0.045,0,0,0,COR.pele);
+// ---------- linha do tempo ----------
+const $=id=>document.getElementById(id);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const ombroD=V(-0.18,1.42,0.02), ombroE=V(0.18,1.42,0.02); // (a funcionária está virada para +Z: a mão direita dela fica do nosso lado esquerdo)
+function frame(t){
+  // valores por defeito
+  let cx=IX,cy=IY+0.012,cz=0.36,pitch=0,yaw=0,roll=0,fov=72;
+  let pal=0,pfl=0,pre=0,pag=0, agLean=0;
+  let maoD=V(-0.30,1.12,-0.40), maoE=V(0.30,1.12,-0.40), carP=V(-0.38,1.13,-0.12), papelOn=true, papelP=null, ivoM=V(-0.15,1.0,0.86);
+  hemi.intensity=1.0;sol.intensity=2.2;luzI.intensity=0;
+  // ===== PLANO 1.1 (0–8 s): acordar dentro da impressora =====
+  if(t<8){
+    hemi.intensity=lerp(0.02,0.25,seg(t,1.2,2.4));sol.intensity=0;luzI.intensity=lerp(0.15,2.5,seg(t,1.2,2.4));
+    pal=1-seg(t,1.2,2.4)*(t<1.8?1:1)+ (t>1.6&&t<2.0?0.5*Math.sin((t-1.6)/0.4*Math.PI):0); // pálpebras + meio pestanejo
+    pitch=lerp(0,70,seg(t,2.4,4.0)); if(t>4)pitch=lerp(70,-10,seg(t,4.0,5.2));
+    const passos=Math.min(4,Math.max(0,Math.floor((t-5.2)/0.7)+ (t>=5.2?1:0)));cz=0.36-0.01*passos;
+    if(t>=5.2&&((t-5.2)%0.7)<0.08)roll=0.5;
+    rolos.forEach(r=>r.rotation.x=t*3*(t>2.4?1:0));
+  }
+  // ===== PLANO 1.2 (8–16 s): sair da impressora =====
+  else if(t<16){
+    const u=t-8; luzI.intensity=2.5; hemi.intensity=lerp(0.25,1.0,seg(u,4.6,6.0)); sol.intensity=lerp(0,2.2,seg(u,4.6,6.0));
+    pitch=u<1?lerp(-10,-40,seg(u,0,1)):lerp(-40,-10,seg(u,1,1.6));
+    const passos=Math.min(8,Math.max(0,Math.floor((u-1.6)/0.375)+(u>=1.6?1:0)));cz=0.32-0.015*passos; if(u>=1.6&&u<4.6&&((u-1.6)%0.375)<0.08)roll=0.5;
+    rolos.forEach(r=>r.rotation.x=16*3+passos*0.52);
+    if(u>4.6){cz=lerp(0.20,0.05,seg(u,4.6,6.0));}
+    if(u>6.0){cz=lerp(0.05,0.0,seg(u,6.0,7.2));cy=lerp(IY+0.012,1.105,seg(u,6.0,7.2));pitch=lerp(-10,6,seg(u,6.0,7.2));fov=lerp(72,62,seg(u,6,7.2));agLean=lerp(0,8,seg(u,6,7.2));}
+    if(u>7.2){maoD=V(-0.02,1.10,-0.10).lerp(V(-0.30,1.12,-0.40),1-seg(u,7.2,8.0));}
+  }
+  // ===== PLANO 1.3 (16–24 s): o olho segue-a até ao carimbo =====
+  else if(t<24){
+    const u=t-16; cz=0.0;cy=1.105;fov=62;agLean=8;pitch=6;
+    // 0–1,2: ela levanta o bilhete 20 cm, o olho vira-se para o rosto
+    if(u<1.2){cy=lerp(1.105,1.30,seg(u,0,1.2));pitch=lerp(6,18,seg(u,0,1.2));maoD=V(-0.02,cy-0.02,-0.08)}
+    // 1,2–2,4: deita-o no balcão; o olho fica a olhar para cima
+    else if(u<2.4){cy=lerp(1.30,1.10,seg(u,1.2,2.4));pitch=lerp(18,62,seg(u,1.2,2.4));maoD=V(-0.02,cy-0.02,-0.08);agLean=lerp(8,9,seg(u,1.2,2.4));fov=70}
+    else{cy=1.10;pitch=62;fov=70;agLean=9;
+      // 2,4–3,6: vai buscar o carimbo à sua direita (nossa esquerda): o olho segue (yaw +35)
+      if(u<3.6){yaw=lerp(0,35,seg(u,2.4,3.6));maoD=V(-0.02,1.20,-0.08).lerp(V(-0.38,1.16,-0.12),seg(u,2.4,3.6));carP=V(-0.38,1.13,-0.12);if(u>3.3)carP=maoD.clone().add(V(0,0.01,0))}
+      // 3,6–4,6: traz o carimbo por cima do bilhete; o olho segue-o
+      else if(u<4.6){yaw=lerp(35,0,seg(u,3.6,4.6));maoD=V(-0.38,1.20,-0.12).lerp(V(0.0,1.36,0.0),seg(u,3.6,4.6));carP=maoD.clone().add(V(0,-0.09,0))}
+      // 4,6–8: paira e desce de 26 para 17 cm acima do olho
+      else{maoD=V(0.0,lerp(1.36,1.27,seg(u,4.6,7.5)),0.0);carP=maoD.clone().add(V(0,-0.09,0))}
+    }
+  }
+  // ===== PLANO 1.4 (24–32 s): carimbo, passaporte, Ivo, bolso =====
+  else{
+    const u=t-24; cz=0.0;cy=1.10;pitch=62;fov=70;agLean=9;
+    if(u<0.4){const k=seg(u,0,0.25);maoD=V(0,lerp(1.27,1.20,k),0);carP=maoD.clone().add(V(0,-0.09,0));pre=k;if(u>0.25){roll=1.5*Math.sin(u*120);}}
+    else if(u<1.6){pre=1-seg(u,0.4,0.55);pfl=0.2*(1-seg(u,0.4,0.8));maoD=V(0,lerp(1.20,1.45,seg(u,0.4,1.6)),0).lerp(V(-0.38,1.2,-0.12),seg(u,1.0,1.6));carP=maoD.clone().add(V(0,-0.09,0))}
+    else{carP=V(-0.38,1.13,-0.12);
+      // 1,6–3,2: levanta-o e mete-o no passaporte (páginas nas bordas, olho livre)
+      cy=lerp(1.10,1.25,seg(u,1.6,3.2));pitch=lerp(62,8,seg(u,1.6,3.2));maoD=V(-0.02,cy-0.03,-0.06);
+      pag=seg(u,1.8,3.2)*0.18;
+      // 3,2–4,2: fecha a meio
+      if(u>3.2)pag=lerp(0.18,0.25,seg(u,3.2,4.2));
+      // 4,2–5,4: entrega ao Ivo: o olho vira-se para ele (yaw 180)
+      if(u>4.2){cz=lerp(0.0,0.30,seg(u,4.2,5.4));yaw=lerp(0,180,seg(u,4.2,5.4));maoD=V(-0.02,1.25,cz-0.06);ivoM=V(-0.02,1.22,cz+0.06)}
+      // 5,4–7,2: o Ivo leva-o ao peito: arco até ao bolso (x -0,10; y 1,31; z 0,98-0,145)
+      if(u>5.4){const k=seg(u,5.4,7.2);cx=lerp(IX,-0.10,k);cz=lerp(0.30,0.835,k);cy=lerp(1.25,1.31,k)+0.18*Math.sin(k*Math.PI);
+        yaw=lerp(180,360,seg(u,5.9,7.2));roll=25*Math.sin(k*Math.PI);pag=lerp(0.25,0.0,seg(u,6.6,7.2));maoD=V(-0.30,1.12,-0.40);ivoM=V(cx,cy-0.03,cz+0.05)}
+      if(u>7.2){cx=-0.10;cz=0.835;cy=1.31;yaw=360;pitch=0;roll=0;fov=60;pag=0}
+      // ela acena no fim
+      if(u>6.4){maoE=V(0.34,lerp(1.12,1.78,seg(u,6.4,7.0))+0.04*Math.sin(u*10),-0.62)}
+    }
+  }
+  // aplicar
+  ag.rotation.x=deg(agLean);ag.updateMatrixWorld(true);
+  setBraco(bD,ombroD,maoD);setBraco(bE,ombroE,maoE);car.position.copy(carP);ivoMao.position.copy(ivoM);
+  cam.position.set(cx,cy,cz);cam.rotation.set(deg(pitch),deg(yaw),deg(roll));cam.fov=fov;cam.updateProjectionMatrix();
+  papel.position.set(cx,Math.min(cy-0.008,IY+0.008)+(t>14&&t<17.2?0:0),cz+0.06);papel.visible=t<17.2;
+  $('pt').style.transform=`translateY(${-100*(1-pal)}%)`;$('pb').style.transform=`translateY(${100*(1-pal)}%)`;
+  $('pl').style.width=`${pag*100+2}%`;$('pr').style.width=`${pag*100+2}%`;$('pl').style.opacity=$('pr').style.opacity=pag>0.01?1:0;
+  $('pre').style.opacity=pre;$('fl').style.opacity=pfl;
+  $('tc').textContent=`CENA 1 · ${t<8?'1.1':t<16?'1.2':t<24?'1.3':'1.4'} · ${t.toFixed(1)} s`;
+  R.render(S,cam);
+}
+window.frame=frame;frame(0);window.PRONTO=true;
+</script></body></html>
