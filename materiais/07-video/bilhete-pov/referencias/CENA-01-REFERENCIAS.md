@@ -59,24 +59,24 @@ LOOK: premium Netflix original series, shot on ARRI Alexa 35, 4K, HDR. Cinematic
 
 ✅ R3 gerada (31/12): `R3-impressora.jpg`.
 
-## R4 · Local: posto do check-in (SÓ o que o bilhete vê, sem pessoas) · v2
+## R4 · Local: balcão de check-in do MESMO aeroporto da R5, sem impressora, sem pessoas · v3
 ```
-Professional location reference sheet for a high-end TV drama (Netflix / BBC production standard). One single location, photographed for real as an empty film set, NOT illustrated, NOT CGI. NO people, no hands, no body parts anywhere.
+COMPLETELY EMPTY: absolutely no people, no hands, no body parts.
 
-LOCATION: one airport check-in workstation in Praia, Cabo Verde, morning. Only this one desk is visible; no other desks, no queues, no corridor.
-THE DESK: 2.4 m wide, 1.05 m high, 0.8 m deep; front panel in warm light oak wood; top in matte charcoal stone. On the top, at the passenger side, a compact graphite-grey boarding-pass printer (30 x 30 x 16 cm) with its paper slot facing the agent's side. On the agent's side: a flat black monitor seen from behind, a slim keyboard, a small round black ink pad and a rubber stamp with a round wooden handle, a few blank boarding passes in a neat stack. An empty black ergonomic office chair behind the desk.
-BEHIND THE DESK: a wall in pale sand-coloured stone; on it, 2.4 m above the floor, a slim black digital screen 1.3 m wide with a navy-blue (#0B1F4D) header and white lines reading "PRAIA (RAI)", "CHECK-IN", "VR 601", no airline logo. A tall potted plant at the right corner.
-CEILING: white, with square recessed LED panels in a regular grid.
-LIGHT: warm morning sunlight (5600 K) coming from the left, falling in a soft diagonal beam across the desk top; soft overhead LED (4000 K).
+Professional location reference sheet for a high-end TV drama (Netflix / BBC production standard). One single location, photographed for real as an empty film set, NOT illustrated, NOT CGI.
+
+LOCATION: the check-in area of the same modern small international airport in Praia, Cabo Verde, as the departures corridor: same polished light-grey terrazzo floor with fine dark flecks and a thin navy-blue (#012776) inlaid line, same pale sand-coloured stone walls, same light-oak wood, same tall floor-to-ceiling glass wall with slim white steel mullions on the left letting in warm morning sunlight, same high white gently curved ceiling with long slim linear LED strips. Late morning, calm, bright, elegant.
+THE CHECK-IN COUNTER: a real airport check-in desk, 2 m wide, 1.05 m high: front panel in light oak, top in matte charcoal stone; on the left side a low stainless-steel baggage belt with a black rubber surface and a built-in scale. The agent's workstation is behind the counter top: a flat black monitor, a slim keyboard, a small round black ink pad and a wooden-handled rubber stamp, and an empty black office chair. Nothing else on the counter top: NO printer, no devices, no clutter.
+BEHIND THE COUNTER: the sand-coloured stone wall with a slim backlit navy-blue (#012776) panel, and above the desk a slim black digital screen showing "VR 601 · PRAIA (RAI) · CHECK-IN" in white on navy, no airline logo.
 
 SHEET LAYOUT (16:9 canvas, 4 frames in a 2 x 2 grid, no text except the flight screen, no labels):
-1) From the printer's slot, lens 2 cm above the desk top, looking at the agent's side: the stone top, the ink pad and stamp, the keyboard, the empty chair, the wall and the flight screen. 24 mm.
-2) From the same point, looking straight UP: the ceiling lights and the bottom edge of the flight screen. 24 mm.
-3) From the same point, turned 90 degrees to the right: the ink pad and the rubber stamp close up, 40 cm away, the wall soft behind. 24 mm, f/2.8.
-4) From the passenger side, 1.4 m in front of the desk, lens at 1.31 m high, level: the whole desk straight on, the printer, the empty chair, the wall and the screen. 24 mm.
+1) From the passenger side, 1.4 m in front of the counter, lens at 1.31 m high, level: the counter straight on, the baggage belt, the empty chair, the wall and the screen; the glass wall and sunlight at the left edge. 24 mm.
+2) From the counter top, lens 2 cm above the stone, looking at the agent's side: the ink pad and stamp, the keyboard, the empty chair, the wall and the screen. 24 mm.
+3) From the counter top, looking straight UP: the curved ceiling, LED strips and the bottom edge of the screen. 24 mm.
+4) Wide shot from 6 m away showing the counter inside the hall: the same terrazzo floor with the navy line, the glass wall with sunlight on the left. 35 mm.
 
 CAMERA: ARRI Alexa 35, Cooke S7/i primes, f/2.8 to f/4, realistic exposure, practical lights only.
-LOOK: premium Netflix original series, 4K, HDR. Cinematic colour grade: warm sunlight, cool shadows, soft highlight roll-off, fine 35 mm film grain, realistic wood, stone and metal textures. No CGI look, no oversharpening, no text artifacts.
+LOOK: premium Netflix original series, 4K, HDR. Cinematic colour grade: warm sunlight, cool shadows, soft highlight roll-off, fine 35 mm film grain, realistic oak, stone, steel and terrazzo. No CGI look, no oversharpening, no text artifacts. Empty set: zero people in every frame.
 ```
 
 ## R6 · Objetos: bilhete, carimbo, passaporte (v2: cores do evento)
