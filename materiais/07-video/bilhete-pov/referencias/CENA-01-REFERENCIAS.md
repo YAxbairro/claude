@@ -53,3 +53,22 @@ Bottom row, interior, all seen from a camera lying on the paper inside the tunne
 CAMERA AND LIGHT: exterior frames with a large soft key light, 5600 K, 85 mm, f/8. Interior frames with a Laowa 24 mm probe macro lens, f/2.8, shallow depth of field, the only light coming from the slot (warm 3200 K) and a faint cool bounce (6000 K) from above.
 LOOK: premium Netflix original series, shot on ARRI Alexa 35, 4K, HDR. Cinematic colour grade, deep but detailed shadows, soft highlight roll-off, fine 35 mm film grain, realistic metal and rubber textures. No CGI look, no oversharpening, no text artifacts.
 ```
+
+✅ R2 gerada (31/12): `R2-ivo-captura.jpg`.
+
+## R4 · Local: balcão do check-in, Aeroporto da Praia
+```
+Professional location reference sheet for a high-end TV drama (Netflix / BBC production standard). One single location, photographed for real as a film set, NOT illustrated, NOT CGI, NO people.
+
+LOCATION: check-in hall of a modern small international airport in Praia, Cabo Verde, morning. Bright, clean and calm.
+THE COUNTER (hero element): one check-in desk, 2.4 m wide, 1.05 m high, 0.8 m deep; front panel in warm light oak wood; top in matte charcoal stone; on the agent's side, behind a low divider, a flat monitor, a keyboard, a small round ink pad and a wooden-handled rubber stamp; on the counter, at the passenger's side, a compact graphite-grey boarding-pass printer (30 x 30 x 16 cm) with its paper slot facing the agent; a stainless-steel baggage scale built into the floor to the left of the desk.
+BEHIND THE COUNTER: a wall in pale sand-coloured stone; above the desk, a slim black digital screen 1.3 m wide showing a clean flight panel: a navy-blue (#0B1F4D) header and white lines reading "PRAIA (RAI)", "CHECK-IN", "VR 601", no airline logo.
+THE HALL: polished light-grey terrazzo floor with soft reflections; high white ceiling with rows of square recessed LED panels; tall windows on the left with warm morning sunlight (5600 K) falling in long diagonal beams across the floor; outside the windows, palm trees, a blue sky and the tail of a parked white aircraft; more check-in desks in a row to the right, softly out of focus; a few potted plants; queue barriers with navy belts.
+
+SHEET LAYOUT (16:9 canvas, 6 frames, no text except the flight screen, no labels):
+Top row: 1) wide establishing shot of the hall from the passenger queue, 24 mm, eye level 1.65 m; 2) the counter, straight on from the passenger side, 35 mm, eye level 1.31 m; 3) the counter from the agent's side, looking out to the hall, 35 mm.
+Bottom row: 4) top of the counter seen from 1.05 m high, from the printer's slot, looking at the agent's empty chair and the screen, 24 mm; 5) looking straight UP from the counter top: the recessed ceiling lights and the top of the flight screen, 24 mm; 6) detail: the ink pad and the rubber stamp on the stone top, 100 mm macro.
+
+CAMERA AND LIGHT: natural sunlight from the left windows (5600 K) plus soft overhead LED (4000 K), realistic exposure, gentle contrast, practical lights only.
+LOOK: premium Netflix original series, shot on ARRI Alexa 35 with Cooke S7/i prime lenses, 4K, HDR. Cinematic colour grade: warm sunlight, cool shadows, soft highlight roll-off, fine 35 mm film grain, realistic materials. No CGI look, no oversharpening, no text artifacts.
+```
