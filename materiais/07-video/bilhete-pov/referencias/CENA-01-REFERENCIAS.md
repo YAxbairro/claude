@@ -57,6 +57,8 @@ LOOK: premium Netflix original series, shot on ARRI Alexa 35, 4K, HDR. Cinematic
 
 ✅ R2 gerada (31/12): `R2-ivo-captura.jpg`.
 
+✅ R3 gerada (31/12): `R3-impressora.jpg`.
+
 ## R4 · Local: posto do check-in (SÓ o que o bilhete vê, sem pessoas) · v2
 ```
 Professional location reference sheet for a high-end TV drama (Netflix / BBC production standard). One single location, photographed for real as an empty film set, NOT illustrated, NOT CGI. NO people, no hands, no body parts anywhere.
