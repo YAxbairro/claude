@@ -78,3 +78,27 @@ SHEET LAYOUT (16:9 canvas, 4 frames in a 2 x 2 grid, no text except the flight s
 CAMERA: ARRI Alexa 35, Cooke S7/i primes, f/2.8 to f/4, realistic exposure, practical lights only.
 LOOK: premium Netflix original series, 4K, HDR. Cinematic colour grade: warm sunlight, cool shadows, soft highlight roll-off, fine 35 mm film grain, realistic wood, stone and metal textures. No CGI look, no oversharpening, no text artifacts.
 ```
+
+## R6 · Objetos: bilhete, carimbo, passaporte
+```
+Professional prop reference sheet for a high-end TV drama (Netflix / BBC production standard). Three real physical props, photographed for real on a studio table, NOT illustrated, NOT CGI. No people, no hands.
+
+PROP 1, THE BOARDING PASS (hero prop): a VERTICAL paper boarding pass, 8 cm wide x 20 cm tall, slightly glossy cream thermal paper (#FCF5E2), soft rounded corners, a perforated tear-off stub on the bottom 5 cm. Top: a solid navy-blue (#0B1F4D) band 2.5 cm tall with "BOARDING PASS" in small white capitals. Below, printed in crisp black sans-serif, left aligned, generous spacing:
+"PASSENGER  IVO TAVARES"
+"FROM  LISBOA (LIS)"
+"TO  PRAIA (RAI)"
+"FLIGHT  VR 601"
+"DATE  04 JAN"
+"GATE  3     SEAT  14A"
+"BOARDING  09:40"
+Then a black barcode across the width. The stub repeats "VR 601 · 14A" in small type. No airline logo. Very slight real-world curl in the paper.
+PROP 2, THE RUBBER STAMP: a round desk stamp, 6 cm diameter, polished dark-walnut wooden handle with a round knob, a black rubber base; next to it its stamp imprint in navy ink: a simple circle 5 cm wide with "PRAIA · RAI" around the top edge, "04 JAN" in the centre and a small star below. Plus a small round black ink pad, lid open.
+PROP 3, THE PASSPORT: a generic dark-navy passport, 9 x 12.5 cm, soft-touch cover, gold foil "PASSPORT" in small capitals, no national emblem, slightly worn corners.
+
+SHEET LAYOUT (16:9 canvas, seamless light-grey #D9D9D9 table top, soft shadows, no labels, no extra text):
+Top row: 1) the boarding pass flat, front, straight from above, perfectly readable; 2) the same boarding pass with the navy stamp imprint on its lower half, slightly angled; 3) the boarding pass standing vertical, seen from the side, showing the paper thickness and slight curl.
+Bottom row: 4) the rubber stamp standing, three-quarter view, with the ink pad; 5) the passport closed, three-quarter view; 6) the passport closed with the boarding pass tucked inside, the top 4 cm of the boarding pass sticking out vertically.
+
+CAMERA AND LIGHT: large soft key light from the top-left, gentle fill, 5600 K, 100 mm macro, f/8, everything sharp, text crisp and correctly spelled.
+LOOK: premium Netflix original series, ARRI Alexa 35, 4K, HDR. Cinematic colour grade, realistic paper fibres, wood grain and leather texture, fine 35 mm film grain. No CGI look, no oversharpening, no misspelled or garbled text.
+```
