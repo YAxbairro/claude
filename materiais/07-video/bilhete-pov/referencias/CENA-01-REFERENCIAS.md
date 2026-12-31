@@ -131,3 +131,9 @@ LOOK: premium Netflix original series, shot on ARRI Alexa 35 with a Laowa 24 mm 
 - R1/R2: usar o ficheiro original, não a captura de ecrã (tem a barra da chamada).
 - Bolso: é o bolso EXTERIOR do peito esquerdo (R2). O clipe C tem de dizer isso.
 - Impressora: está do lado da Marta, embutida no balcão, com a ranhura virada para ela (R3, quadro 4).
+
+---
+## R1 v2 · Marta (refazer em alta, 6 quadros) · anexar `R1-marta-ficha.jpg`
+## R2 v2 · Ivo (refazer em alta, 6 quadros) · anexar `R2-ivo-ficha.jpg`
+## Clipe A v2 · anexos por ordem: R3 impressora, R4 balcão final, R1 Marta (+ vídeo 3D 0–9 s, se der). R6 não entra: o bilhete não se vê.
+(textos completos na conversa de 31/12)
