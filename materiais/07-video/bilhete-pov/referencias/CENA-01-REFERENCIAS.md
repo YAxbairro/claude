@@ -102,3 +102,23 @@ Bottom row: 4) the rubber stamp standing, three-quarter view, with the ink pad; 
 CAMERA AND LIGHT: large soft key light from the top-left, gentle fill, 5600 K, 100 mm macro, f/8, everything sharp, text crisp and correctly spelled.
 LOOK: premium Netflix original series, ARRI Alexa 35, 4K, HDR. Cinematic colour grade, realistic paper fibres, wood grain and leather texture, fine 35 mm film grain. No CGI look, no oversharpening, no misspelled or garbled text.
 ```
+
+✅ R6 gerada (31/12): `R6-objetos.jpg` (com as cores do evento).
+
+---
+# Cena 1 · VÍDEO (20 s = 3 clipes: A 8 s, B 6 s, C 6 s), 16:9
+
+## Clipe A (0–8 s) · Acordar na impressora → sair → a mão da Marta
+Anexos: R3 (impressora), R1 (Marta), R6 (bilhete). Se a ferramenta aceitar vídeo de referência: `previz/cena01/previz-cena01-20s.mp4`, 0–9 s (só para o movimento).
+```
+First-person POV shot. The camera IS the eye of the boarding pass from the attached props sheet; the boarding pass itself is never visible in the frame. The printer interior is exactly as in the attached printer sheet. The woman is MARTA, exactly as in the attached character sheet. 16:9, 8 seconds, one continuous shot, no cuts, smooth organic camera motion like a curious eye, no jitter.
+0.0-0.6 s: almost black inside the printer, a thin warm line of light under the closed slot ahead.
+0.6-1.5 s: the eye OPENS: soft blurred dark eyelid edges at the top and bottom of the frame open and disappear, one gentle half-blink; warm light fills the tunnel.
+1.5-2.6 s: the eye looks UP (tilt from 0 to +70 degrees, ease in-out): the two black rubber rollers 4 cm above, starting to turn.
+2.6-3.4 s: the eye looks back DOWN to the slot ahead (tilt to -10 degrees); the flap opens, bright light floods in.
+3.4-5.0 s: the paper glides forward smoothly towards the slot; the rollers turn.
+5.0-6.4 s: the eye slides out through the slot: the metal edges pass out of the frame on all four sides; the charcoal stone desk top, the screen and a pale sand-coloured wall appear.
+6.4-8.0 s: MARTA, seated behind the desk 60 cm away, leans in with a warm smile; her right hand comes from the left and her thumb and index finger gently pinch the edge of the boarding pass, just below the lens.
+AUDIO: silence, a soft electronic beep at 0.6 s, printer motor whirr from 1.5 s, paper glide, airport murmur rising to -24 dB, Marta says softly "Bom dia!" at 7.0 s.
+LOOK: premium Netflix original series, shot on ARRI Alexa 35 with a Laowa 24 mm probe lens inside the printer, then Cooke S7/i 25 mm, 4K, HDR. Cinematic colour grade, rich natural skin tones, soft highlight roll-off, fine 35 mm film grain. No CGI look, no plastic skin, no text artifacts.
+```
