@@ -151,7 +151,67 @@ function frame(t){
   $('pl').style.width=`${pag*100+2}%`;$('pr').style.width=`${pag*100+2}%`;$('pl').style.opacity=$('pr').style.opacity=0;
   $('pre').style.opacity=pre;$('fl').style.opacity=pfl;
   $('tc').textContent=`CENA 1 · ${t<8?'1.1':t<16?'1.2':t<24?'1.3':'1.4'} · ${t.toFixed(1)} s`;
-  R.render(S,cam);
+  if(COMIC)renderComic();else R.render(S,cam);
+}
+
+// ================= ESTILO BANDA DESENHADA (?estilo=comic) =================
+const COMIC=new URLSearchParams(location.search).get('estilo')==='comic';
+let renderComic=null;
+if(COMIC){
+  document.getElementById('tc').style.display='none';
+  const P={navy:0x012776,b3:0x1E56C8,sky:0x6E98E8,lima:0xECFA4D,creme:0xFCF5E2,tinta:0x0A1440};
+  const MAPA={0xa3a3a3:P.b3,0x6c6c6c:P.navy,0xc8c8c8:0xF4ECD6,0xe6e6e6:0xFFF9EC,0x5a5a5a:P.sky,0x012776:P.navy,0xECFA4D:P.lima,
+    0x8A5A3C:0x8A5A3C,0xFCF5E2:P.creme,0x1E56C8:P.b3,0x1b1b1b:P.tinta,0xF2F2F2:0xFFFDF6,0x2B3A55:0xE6D9B4,
+    0x2e2e2e:P.navy,0x3a3a3a:P.b3,0x333333:P.navy,0x444444:P.navy,0x2b2b2b:P.tinta,0xcfcfcf:P.lima,0x9a9a9a:P.sky,
+    0x2a2a2a:P.navy,0xc0392b:P.lima,0x8B5A2B:0xB07A45,0x222222:P.navy};
+  const g=new Uint8Array([150,150,150,255, 205,205,205,255, 255,255,255,255]);
+  const grad=new THREE.DataTexture(g,3,1);grad.minFilter=grad.magFilter=THREE.NearestFilter;grad.needsUpdate=true;
+  S.background=new THREE.Color(P.creme);S.add(new THREE.AmbientLight(0xffffff,0.9));
+  S.traverse(o=>{ if(!o.isMesh)return; const m=o.material; if(!m||!m.color)return;
+    const hex=m.color.getHex(); let c=MAPA[hex];
+    if(c===undefined){const l=m.color.r*.3+m.color.g*.59+m.color.b*.11; c=l<.25?P.navy:l<.5?P.b3:l<.75?P.sky:P.creme;}
+    if(m.isMeshBasicMaterial){ if(hex===0x333333)m.color.setHex(P.navy); return; }
+    const tm=new THREE.MeshToonMaterial({color:c,gradientMap:grad,side:m.side});tm.emissive=new THREE.Color(c).multiplyScalar(c===P.navy||c===P.tinta?0.55:0.42);o.material=tm;
+  });
+  // chão em azul-céu claro
+  S.traverse(o=>{ if(o.isMesh&&Math.abs(o.position.y+0.05)<1e-3&&o.geometry.parameters&&o.geometry.parameters.width===30) o.material.color.setHex(0xC9D8F6); });
+  const rt=new THREE.WebGLRenderTarget(W,H);rt.depthTexture=new THREE.DepthTexture(W,H);rt.depthTexture.type=THREE.UnsignedIntType;
+  const rtN=new THREE.WebGLRenderTarget(W,H);
+  const matN=new THREE.MeshNormalMaterial();
+  const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({
+    uniforms:{tC:{value:rt.texture},tD:{value:rt.depthTexture},tN:{value:rtN.texture},res:{value:new THREE.Vector2(W,H)},near:{value:cam.near},far:{value:cam.far},
+      ink:{value:new THREE.Color(P.tinta)},paper:{value:new THREE.Color(P.creme)}},
+    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:`precision highp float;varying vec2 v;uniform sampler2D tC,tD,tN;uniform vec2 res;uniform float near,far;uniform vec3 ink,paper;
+      float lin(float d){float z=d*2.-1.;return 2.*near*far/(far+near-z*(far-near));}
+      float dep(vec2 o){return lin(texture2D(tD,v+o/res).r);}
+      vec3 nor(vec2 o){return texture2D(tN,v+o/res).rgb;}
+      void main(){
+        vec3 c=texture2D(tC,v).rgb;
+        float d=dep(vec2(0.)); float e=0.;
+        float w=1.6;
+        for(int i=0;i<4;i++){vec2 o=i==0?vec2(w,0.):i==1?vec2(-w,0.):i==2?vec2(0.,w):vec2(0.,-w);
+          float dn=dep(o); e=max(e,smoothstep(0.035,0.09,abs(dn-d)/d));
+          e=max(e,smoothstep(0.18,0.4,length(nor(o)-nor(vec2(0.)))));}
+        // meio-tom nas sombras
+        float l=dot(c,vec3(.3,.59,.11));
+        vec2 p=gl_FragCoord.xy; mat2 r=mat2(.707,-.707,.707,.707); vec2 q=r*p/7.; vec2 f=fract(q)-.5;
+        float rad=clamp((0.42-l)*0.8,0.,0.38); float dot_=1.-smoothstep(rad-.06,rad+.06,length(f));
+        c=mix(c,ink,dot_*0.22);
+        // grão de papel
+        float n=fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
+        c=mix(c,paper,0.04)+(n-.5)*0.025;
+        c=mix(c,ink,e*0.92);
+        gl_FragColor=vec4(c,1.);
+      }`,depthTest:false,depthWrite:false}));
+  const sQ=new THREE.Scene();sQ.add(quad);const cQ=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  renderComic=()=>{
+    hemi.intensity*=1.4;
+    R.setRenderTarget(rt);R.render(S,cam);
+    const bg=S.background;S.background=new THREE.Color(0x8080ff);S.overrideMaterial=matN;R.setRenderTarget(rtN);R.render(S,cam);S.overrideMaterial=null;S.background=bg;
+    quad.material.uniforms.near.value=cam.near;quad.material.uniforms.far.value=cam.far;
+    R.setRenderTarget(null);R.render(sQ,cQ);
+  };
 }
 window.frame=frame;frame(0);window.PRONTO=true;
 </script></body></html>
