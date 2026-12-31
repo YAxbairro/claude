@@ -117,3 +117,23 @@ Camera 1.05 m above the car floor, pitch 0, yaw 0. Driver's headrest at 60 cm, a
 
 ## CENA 5 · Hotel → CENA 6 · Chegada ao evento
 Seguem a mesma lógica: em frente → olhar para um lado → para o outro → para cima (rosto) → em frente. Escrevo-as depois de escolhermos o estilo.
+
+---
+
+## Referência aprovada para a cena 1A (31/12)
+`cenas/ref-1A-impressora.jpg` = o momento dos **2,8 s** da cena 1A (olho em frente na ranhura, pitch −10°, o texto impresso visível na parte de baixo). Estilo: **E · fotorrealista**.
+
+**VÍDEO a partir desta imagem (8 s)**
+```
+Animate this exact image. First-person POV from the eye of the boarding pass coming out of the printer; the camera is the ticket's eye. Keep every element identical. Photorealistic, 24 mm, f/2.8, 8 seconds, no new text.
+0.0-0.8s: camera tilts down from pitch -10 to -45 degrees (ease in-out): the printed paper fills the bottom 45% of the frame, "BOARDING PASS" and the barcode sharp at 3 cm.
+0.8-1.4s: camera tilts back up to pitch 0.
+1.4-3.0s: the paper advances out of the slot in 6 steps of 1 cm, one step every 0.25 s, each step with a 2-frame jolt of 0.5 degrees; the rollers at the top turn 30 degrees per step; the slot opening grows from 45% to 70% of frame width.
+3.0-3.6s: the camera leaves the printer: the metal frame slides out of the frame edges; the check-in counter and hall are in full view, the agent's torso at 60 cm.
+3.6-4.4s: two fingers (thumb and index) enter from the top 10% of the frame and pinch; the camera rises 25 cm.
+4.4-5.0s: camera turns left, yaw 0 to +90 degrees: the agent's face at 45 cm, smiling.
+5.0-5.4s: a round rubber stamp, 6 cm diameter, comes down from above toward the lens, growing from 20% to 100% of the frame.
+5.4s: impact: 2 frames of shake (1.5 degrees) and a 20% brightness flash.
+5.4-8.0s: the stamp lifts away; the agent's face appears again at 45 cm, she smiles.
+AUDIO: printer motor whirr with 6 clicks (1.4-3.0s), airport murmur at -24 dB, a soft "thunk" at 5.4s.
+```

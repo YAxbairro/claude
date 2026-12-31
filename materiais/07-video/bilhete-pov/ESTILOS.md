@@ -58,3 +58,8 @@ PEOPLE: simple silhouettes with circle heads, no facial features.
 STYLE: handcrafted paper-cut diorama. Every element is layered cardstock 1-2 mm thick, visible paper fibres, slightly irregular cut edges, small drop shadows between layers (offset 0.5% of frame, 35% opacity), shallow macro depth of field.
 Palette: navy #012776, cream #FCF5E2, lime #ECFA4D, blues #1E56C8 and #6E98E8. The boarding pass is real printed paper.
 ```
+
+## ESTILO E · Fotorrealista cinematográfico (o da imagem da impressora, cenas/ref-1A-impressora.jpg)
+```
+STYLE: photorealistic cinematic still, shot on a full-frame cinema camera, 24 mm lens, f/2.8, ISO 400, shutter 1/50. Natural light only, colour temperature 4300 K inside, 5600 K daylight from windows. Subtle film grain (2%), slight halation on highlights, no colour filters. Real materials: brushed steel, black rubber, matte paper fibres visible at 3 cm. Background bokeh with circular highlights. Muted palette with navy #012776 and lime #ECFA4D only as small accents (uniform scarf, signage), never dominant.
+```
