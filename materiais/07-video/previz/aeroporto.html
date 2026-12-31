@@ -20,7 +20,7 @@ const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 R.setSize(W,H);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
 const S=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(52,W/H,0.05,200);
+const cam=new THREE.PerspectiveCamera(70,W/H,0.01,200);
 
 // ---------- materiais por estilo ----------
 const grad=(()=>{const c=document.createElement('canvas');c.width=4;c.height=1;const g=c.getContext('2d');['#5a5a5a','#9a9a9a','#e8e8e8','#ffffff'].forEach((v,i)=>{g.fillStyle=v;g.fillRect(i,0,1,1)});const t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.NearestFilter;return t})();
@@ -85,40 +85,33 @@ function pessoa(x,z,v,cor,mala){const g=new THREE.Group();
 // ---------- contorno (toon): casca invertida ----------
 if(ESTILO==='toon')contornos.forEach(m=>{const o=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({color:C.navy,side:THREE.BackSide}));o.scale.setScalar(1.035);m.add(o)});
 
-// ---------- primeiro plano: bolso da camisa + lapela do casaco (SVG, desfocado) ----------
-const FG={cinza:{camisa:'#c9c9c9',costura:'#9a9a9a',casaco:'#6f6f6f',bilhete:'#e9e9e9',talao:'#bdbdbd',blur:7},
- argila:{camisa:'#F7F4EC',costura:'#C9C2B0',casaco:'#0A2C7A',bilhete:'#FCF5E2',talao:'#ECFA4D',blur:7},
- toon:{camisa:'#FFFFFF',costura:'#012776',casaco:'#012776',bilhete:'#FCF5E2',talao:'#ECFA4D',blur:2},
- papel:{camisa:'#F6F1E4',costura:'#BFB59C',casaco:'#0B2D7C',bilhete:'#FCF5E2',talao:'#ECFA4D',blur:3}}[ESTILO];
-document.getElementById('bolso').innerHTML=`<defs><filter id="b"><feGaussianBlur stdDeviation="${FG.blur}"/></filter><filter id="b2"><feGaussianBlur stdDeviation="${Math.max(1,FG.blur*0.35)}"/></filter></defs>
-<g filter="url(#b)">
- <path d="M-40,1120 L-40,610 C60,700 150,860 230,1120 Z" fill="${FG.casaco}"/>
- <path d="M1960,1120 L1960,560 C1840,690 1740,880 1690,1120 Z" fill="${FG.casaco}"/>
-</g>
-<!-- bilhete na VERTICAL a sair do bolso: topo a y=700, largura 380 px, inclinado -3°; dados de voo genéricos -->
-<g transform="rotate(-3 960 1000)" filter="url(#b2)">
- <rect x="770" y="700" width="380" height="460" rx="18" fill="${FG.bilhete}"/>
- <rect x="770" y="700" width="380" height="74" rx="18" fill="${FG.casaco}"/><rect x="770" y="752" width="380" height="22" fill="${FG.casaco}"/>
- <text x="796" y="746" font-family="Inter,Arial" font-weight="800" font-size="22" letter-spacing="4" fill="${FG.bilhete}">BOARDING PASS</text>
- <text x="796" y="822" font-family="Inter,Arial" font-weight="700" font-size="15" letter-spacing="3" fill="${FG.costura}">FROM · TO</text>
- <text x="796" y="872" font-family="Anton,Impact,Arial Black" font-size="52" fill="${FG.casaco}">LIS → RAI</text>
- <text x="796" y="912" font-family="Inter,Arial" font-weight="700" font-size="15" letter-spacing="3" fill="${FG.costura}">FLIGHT · GATE · SEAT</text>
- <text x="796" y="950" font-family="Inter,Arial" font-weight="800" font-size="28" fill="${FG.casaco}">4402 · 14 · 23A</text>
- <rect x="1100" y="790" width="26" height="170" fill="${FG.talao}"/>
-</g>
-<g filter="url(#b)">
- <path d="M380,1120 C390,1040 400,1012 412,1000 L1508,1000 C1520,1012 1530,1040 1540,1120 Z" fill="${FG.camisa}"/>
- <path d="M420,1018 L1500,1018" stroke="${FG.costura}" stroke-width="5" stroke-dasharray="16 12"/>
-</g>`;
-if(ESTILO==='papel'){const g=document.getElementById('grao');g.style.opacity=.35;
- g.style.backgroundImage=`url("data:image/svg+xml;utf8,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>")}")`}
+// ---------- o homem (o bilhete está no bolso esquerdo do peito; câmara = olho do bilhete) ----------
+const HOM=new THREE.Group();S.add(HOM);
+const pele=ESTILO==='cinza'?0xb5b5b5:0x8A5A3C, camisa=ESTILO==='cinza'?0xd2d2d2:0xF7F4EC, casaco=ESTILO==='cinza'?0x7a7a7a:C.navy, calca=ESTILO==='cinza'?0x6c6c6c:0x2B3A55;
+const mk=(g,c,x,y,z)=>{const m=new THREE.Mesh(g,M(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;HOM.add(m);return m};
+mk(new THREE.BoxGeometry(0.40,0.62,0.24),camisa,0,1.22,0);                         // tronco (camisa)
+mk(new THREE.BoxGeometry(0.11,0.66,0.26),casaco,-0.23,1.21,0);mk(new THREE.BoxGeometry(0.11,0.66,0.26),casaco,0.23,1.21,0); // casaco aberto
+const bolso=mk(new THREE.BoxGeometry(0.13,0.15,0.012),ESTILO==='cinza'?0xe2e2e2:0xffffff,-0.10,1.215,-0.126); // bolso (topo a 1,29 m)
+mk(new THREE.CapsuleGeometry(0.06,0.06,4,12),pele,0,1.58,0.01);                    // pescoço
+const cab=mk(new THREE.SphereGeometry(0.115,24,18),pele,0,1.72,0.02);cab.scale.set(1,1.18,1.05); // cabeça
+mk(new THREE.BoxGeometry(0.40,0.14,0.22),calca,0,0.86,0);                          // anca
+const pernas=[-0.1,0.1].map(x=>{const g=new THREE.Group();g.position.set(x,0.86,0);HOM.add(g);
+  const p=new THREE.Mesh(new THREE.CapsuleGeometry(0.075,0.62,4,12),M(calca));p.position.y=-0.40;p.castShadow=true;g.add(p);
+  const sap=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.08,0.28),M(ESTILO==='cinza'?0x555555:0x5A3B26));sap.position.set(0,-0.82,-0.06);sap.castShadow=true;g.add(sap);return g});
+// pose do olhar: ?pose=frente|baixo|cima|esq|dir  (pitch/yaw em graus)
+const POSES={frente:[0,0],baixo:[-84,-6],cima:[76,-14],esq:[0,62],dir:[0,-62]};
+const [P0,Y0]=POSES[Q.get('pose')||'frente'];
 
 // ---------- animação (8 s): caminhada a 1,25 m/s com balanço de passo ----------
 function pose(t){
-  const z=-1.25*t, passo=t*1.9*Math.PI*2/2;           // 1,9 passos/s
-  cam.position.set(0.18*Math.sin(passo/2)*0.15, 1.30+0.018*Math.abs(Math.sin(passo)), z);
-  cam.rotation.order='YXZ';
-  cam.rotation.set(THREE.MathUtils.degToRad(4+0.6*Math.sin(passo)), THREE.MathUtils.degToRad(1.2*Math.sin(passo/2)), THREE.MathUtils.degToRad(1.0*Math.sin(passo/2)));
+  const z=-1.25*t, ciclo=t*0.95*Math.PI*2;            // 1,9 passos/s = 0,95 ciclos/s
+  HOM.position.set(0,0.018*Math.abs(Math.sin(ciclo)),z);HOM.rotation.y=THREE.MathUtils.degToRad(2*Math.sin(ciclo));
+  pernas[0].rotation.x=0.42*Math.sin(ciclo);pernas[1].rotation.x=-0.42*Math.sin(ciclo);
+  // olho do bilhete: no topo do bolso (x -0,10; y 1,30; 2 cm à frente do peito)
+  const olho=new THREE.Vector3(-0.10,1.31,-0.20).applyMatrix4(HOM.matrixWorld.compose(HOM.position,HOM.quaternion,HOM.scale));
+  cam.position.copy(olho);cam.rotation.order='YXZ';
+  cam.rotation.set(THREE.MathUtils.degToRad(P0+0.8*Math.sin(ciclo*2)),HOM.rotation.y+THREE.MathUtils.degToRad(Y0),THREE.MathUtils.degToRad(1.2*Math.sin(ciclo)));
+  cam.near=0.01;cam.updateProjectionMatrix();
   pessoas.forEach(p=>{p.g.position.z=p.z0+p.v*t;p.g.children[0].rotation.z=0.05*Math.sin(t*6+p.z0)});
 }
 pose(T);R.render(S,cam);window.PRONTO=true;
