@@ -63,3 +63,11 @@ Palette: navy #012776, cream #FCF5E2, lime #ECFA4D, blues #1E56C8 and #6E98E8. T
 ```
 STYLE: photorealistic cinematic still, shot on a full-frame cinema camera, 24 mm lens, f/2.8, ISO 400, shutter 1/50. Natural light only, colour temperature 4300 K inside, 5600 K daylight from windows. Subtle film grain (2%), slight halation on highlights, no colour filters. Real materials: brushed steel, black rubber, matte paper fibres visible at 3 cm. Background bokeh with circular highlights. Muted palette with navy #012776 and lime #ECFA4D only as small accents (uniform scarf, signage), never dominant.
 ```
+
+---
+
+## LOOK FINAL (31/12): "estilo Netflix", alta qualidade
+Acrescentar no fim de TODOS os comandos (imagens e vídeos):
+```
+LOOK: premium Netflix original series, shot on ARRI Alexa 35 with Cooke S7/i prime lenses, 4K, HDR. Cinematic colour grade: rich natural skin tones, soft highlight roll-off, deep but detailed shadows, subtle teal-and-warm contrast, fine 35 mm film grain. Motivated practical lighting, realistic textures, crisp focus on the subject, natural lens bokeh. No CGI look, no plastic skin, no oversharpening, no text artifacts.
+```
