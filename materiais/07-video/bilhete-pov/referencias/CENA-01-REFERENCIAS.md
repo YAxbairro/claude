@@ -39,24 +39,25 @@ CAMERA AND LIGHT: large soft key light at 45 degrees front-left, gentle fill fro
 LOOK: premium Netflix original series, shot on ARRI Alexa 35 with Cooke S7/i prime lenses, 4K, HDR. Cinematic colour grade: rich natural skin tones, soft highlight roll-off, deep but detailed shadows, fine 35 mm film grain. Realistic fabric textures and skin. No CGI look, no plastic skin, no oversharpening, no extra fingers, no text artifacts.
 ```
 
-## R3 · Local: a impressora de bilhetes (por dentro e por fora)
+## R3 · Local: interior da impressora (SÓ o que o bilhete vê) · v2
 ```
-Professional location / prop reference sheet for a high-end TV drama (Netflix / BBC production standard). One single object: an airport check-in boarding-pass thermal printer, photographed for real in a studio and with a macro probe lens inside it, NOT illustrated, NOT CGI.
+Professional location reference sheet for a high-end TV drama (Netflix / BBC production standard). One single location: the INSIDE of a boarding-pass thermal printer, filmed for real with a probe macro lens, NOT illustrated, NOT CGI. Only interior views; the outside of the printer is never shown.
 
-THE PRINTER: compact desktop boarding-pass printer, 30 cm wide, 30 cm deep, 16 cm high, matte graphite-grey (#3A3D42) powder-coated metal housing with slightly rounded edges, a thin black plastic front bezel, a horizontal paper exit slot 9 cm wide and 1 cm high at the bottom of the front face, a small green status LED on the right of the slot, no logos and no text anywhere.
-INSIDE: a tight metal tunnel 9 cm wide and 4 cm high: brushed steel side walls with screw heads, cable ties and a thin ribbon cable; on the ceiling two black rubber feed rollers, 3 cm diameter, across the full width, with silver steel springs and small metal brackets at both ends; a thermal print head bar with a fine copper edge; the floor is a smooth steel paper guide; a continuous strip of cream thermal paper runs along the floor towards the slot. Fine dust particles, tiny scratches, realistic wear.
+THE SPACE: a tight metal tunnel 9 cm wide, 4 cm high and 25 cm long. Brushed steel side walls with small screw heads, a thin ribbon cable and a cable tie on the right wall. On the ceiling, two black rubber feed rollers, 3 cm diameter, running across the full width, 6 cm apart, with silver steel springs and small metal brackets at both ends, and a thermal print-head bar with a fine copper edge. The floor is a smooth steel paper guide with a strip of cream thermal paper running along it towards the exit. At the far end, the exit slot: 9 cm wide, 1 cm high, with a thin black rubber flap. Fine dust particles in the air, tiny scratches, realistic wear.
 
-SHEET LAYOUT (16:9 canvas, 6 frames, no text, no labels):
-Top row, exterior on a neutral grey studio sweep (#D9D9D9): 1) front three-quarter view, the slot visible; 2) top-down view; 3) close-up of the exit slot with a boarding pass coming out.
-Bottom row, interior, all seen from a camera lying on the paper inside the tunnel, 1 cm above the floor: 4) DARK: printer off, almost black, only a thin warm line of light leaking through the closed slot ahead; 5) LOOKING UP at 50 degrees: the two rubber rollers 4 cm above the lens, lit from below by warm light coming from the slot; 6) LOOKING FORWARD: the open slot ahead, bright airport light flooding in, the paper strip running out towards it, the blurred check-in hall beyond.
+SHEET LAYOUT (16:9 canvas, 4 frames in a 2 x 2 grid, no text, no labels). Every frame is seen from a camera lying on the paper, 1 cm above the floor, 20 cm from the slot:
+1) DARK: printer off, almost black, only a thin warm line of light leaking under the closed slot flap ahead.
+2) LIGHT ON, LOOKING UP at 50 degrees: the two rubber rollers 4 cm above the lens, lit from below by warm light, the springs catching small highlights.
+3) LOOKING FORWARD: the slot ahead, the flap starting to open, warm light flooding in, the paper strip running towards it.
+4) LOOKING FORWARD, SLOT OPEN: through the slot, very out of focus, only what is directly beyond it: the charcoal stone top of a desk and, behind it, the soft shape of an empty office chair and a pale sand-coloured wall. Nothing else.
 
-CAMERA AND LIGHT: exterior frames with a large soft key light, 5600 K, 85 mm, f/8. Interior frames with a Laowa 24 mm probe macro lens, f/2.8, shallow depth of field, the only light coming from the slot (warm 3200 K) and a faint cool bounce (6000 K) from above.
+CAMERA AND LIGHT: Laowa 24 mm probe macro lens, f/2.8, shallow depth of field; the only light comes through the slot (warm 3200 K), plus a faint cool bounce (6000 K) from above.
 LOOK: premium Netflix original series, shot on ARRI Alexa 35, 4K, HDR. Cinematic colour grade, deep but detailed shadows, soft highlight roll-off, fine 35 mm film grain, realistic metal and rubber textures. No CGI look, no oversharpening, no text artifacts.
 ```
 
 ✅ R2 gerada (31/12): `R2-ivo-captura.jpg`.
 
-## R4 · Local: balcão do check-in, Aeroporto da Praia
+## R4 · (SUBSTITUIR: só o que o bilhete vê; v2 a seguir) · Local: balcão do check-in, Aeroporto da Praia
 ```
 Professional location reference sheet for a high-end TV drama (Netflix / BBC production standard). One single location, photographed for real as a film set, NOT illustrated, NOT CGI, NO people.
 
