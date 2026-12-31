@@ -137,3 +137,23 @@ Animate this exact image. First-person POV from the eye of the boarding pass com
 5.4-8.0s: the stamp lifts away; the agent's face appears again at 45 cm, she smiles.
 AUDIO: printer motor whirr with 6 clicks (1.4-3.0s), airport murmur at -24 dB, a soft "thunk" at 5.4s.
 ```
+
+## Segunda referência da cena 1A (31/12)
+`cenas/ref-1A-balcao.jpg` = o momento dos **3,6 s**: o bilhete já saiu e está no balcão; a funcionária pega nele. Esta funcionária passa a ser a referência dela para as cenas seguintes.
+**Continuidade:** o ecrã diz "VR 601"; o bilhete e todas as cenas seguintes usam o mesmo voo **VR 601 · PRAIA (RAI)**, e não "4402".
+
+**VÍDEO entre as duas imagens (1.ª imagem = ref-1A-impressora, última = ref-1A-balcao), 8 s**
+```
+First frame and last frame are given. First-person POV from the eye of the boarding pass; the camera is the ticket's eye and moves with it. Photorealistic, 24 mm, f/2.8, 8 seconds, keep every element of both frames identical, no new text.
+0.0-1.0s: inside the printer, camera tilts down from pitch -10 to -40 degrees: the printed paper fills the bottom 45% of the frame; then back to -10 degrees at 1.6s.
+1.6-4.6s: the paper advances out of the slot in 8 steps of 1.5 cm, one step every 0.375 s, each step with a 2-frame jolt of 0.5 degrees; the rollers turn 30 degrees per step.
+4.6-6.0s: the camera passes the slot: the steel frame slides out past all four frame edges (scale 100% to 160% over 1.4 s); the check-in desk, the screen and the agent come into full view.
+6.0-7.2s: the camera settles on the counter, pitch -10 degrees, height 1.05 m; the agent leans in, smiling.
+7.2-8.0s: her right hand enters from the left at x 28-40%, thumb and index pinch the ticket's far edge.
+AUDIO: printer motor whirr with 8 clicks (1.6-4.6s), airport murmur at -24 dB, her soft "Bom dia!" at 7.0s.
+```
+
+**IMAGEM seguinte (o carimbo, para fechar a cena 1A)**: anexar `ref-1A-balcao.jpg` como referência da funcionária e do cenário.
+```
+Same agent, same uniform, same check-in desk and screen as the attached image. First-person POV from the eye of the boarding pass, now held up in her left hand at 1.25 m height, camera turned 90 degrees to the left (yaw +90): her face at 45 cm, at x 40-70%, y 15-55% of the frame, smiling at the lens. Her right hand holds a round rubber stamp, 6 cm diameter, 12 cm above the lens, entering the frame from the top: it covers x 30-75%, y 0-35%, its inked face visible, slightly out of focus. Photorealistic, 24 mm, f/2.8, focus on her eyes. Daylight from the right windows, 5600 K; ceiling lights 4000 K. Same screen in the background, out of focus.
+```
