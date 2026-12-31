@@ -1,0 +1,47 @@
+ATTACHMENTS: IMAGE 1 = inside of the printer. IMAGE 2 = check-in counter. IMAGE 3 = MARTA. VIDEO 1 = 3D animatic with the exact camera path and timing: copy its camera movement second by second; use the images only for how things look.
+
+DIRECTOR'S SHOT, CLIP A, 8 seconds, 16:9, 24 fps, one continuous take, no cuts.
+POV: the camera itself is the main character, a tiny camera lying on a strip of paper. NO object in front of the lens, NO second camera, the camera never shows itself.
+LENS: Laowa 24 mm probe macro inside the printer, Cooke S7/i 25 mm look once outside. Aperture f/2.8. Camera height above the surface: 1 cm inside the printer, 2 cm on the counter.
+MOVES: all camera moves smooth, ease-in / ease-out, maximum 60 degrees per second, no shake, no jitter, no flying.
+
+BEAT 1 · 0.0-1.0 s (VIDEO 1, 0-1 s) · WAKE UP
+Camera: static, tilt 0 degrees, looking forward along the paper towards the closed exit slot 20 cm ahead (IMAGE 1).
+Light: exposure -4 EV, almost black; only a 2 mm line of warm 3200 K light under the slot.
+At 0.9 s the light switches on: exposure rises from -4 to 0 EV in 0.4 s, warm light fills the steel tunnel.
+Focus: on the slot, 20 cm.
+SFX: faint low electrical hum (60 Hz) inside a closed metal box; at 0.9 s a soft relay CLICK and a short clean electronic BEEP (1 kHz, 0.2 s).
+
+BEAT 2 · 1.0-2.5 s (VIDEO 1, 1-2.5 s) · LOOK UP
+Camera: stays in place, tilts UP from 0 to +70 degrees in 1.5 s.
+Frame at the end: the two black rubber rollers 4 cm above the lens fill the top 60% of the frame, the copper print-head bar between them, steel springs at both ends (IMAGE 1).
+Rollers: start turning at 1.5 s, one full turn per second.
+Focus: pulls from 20 cm to 4 cm; background soft.
+SFX: a small stepper motor spins up with a rising whirr (from 200 Hz to 600 Hz); light rubber squeak and a steady tick every 0.25 s; faint creak of metal springs.
+
+BEAT 3 · 2.5-3.5 s (VIDEO 1, 2.5-3.5 s) · LOOK AT THE EXIT
+Camera: tilts back DOWN from +70 to -10 degrees in 1.0 s.
+At 2.8 s the rubber flap of the slot opens; daylight (5600 K) floods in; exposure adjusts by -1 EV in 0.3 s; soft lens flare from the slot.
+Focus: pulls back to 20 cm, on the slot.
+SFX: soft plastic SNAP of the flap at 2.8 s; the sound opens up from a muffled box to an airy room tone.
+
+BEAT 4 · 3.5-5.0 s (VIDEO 1, 3.5-5 s) · SLIDE TO THE SLOT
+Camera: dolly forward with the paper, 15 cm in 1.5 s, constant slow speed, tilt stays at -10 degrees; the slot grows from 40% to 90% of the frame width.
+Through the slot, out of focus: the stone counter top, an empty black chair, a stone wall.
+SFX: dry paper sliding over steel, a crisp continuous hiss with tiny paper crackles; the motor whirr underneath; roller ticks.
+
+BEAT 5 · 5.0-6.5 s (VIDEO 1, 5-6.5 s) · OUT ONTO THE COUNTER
+Camera: passes through the slot; the steel edges slide out of the frame on all four sides in 0.6 s; the camera lands on the charcoal stone counter top (IMAGE 2), height 2 cm, tilt +5 degrees.
+Frame: keyboard at the left, monitor at the right, the empty black chair 70 cm away in the centre, the sand-coloured stone wall behind with the "VR 601 · PRAIA (RAI)" screen at the top of the frame.
+Light: soft daylight from the left windows, 5600 K; overhead LED 4000 K.
+Focus: on the chair, 70 cm.
+SFX: the motor winds down with a falling pitch and a final mechanical CLUNK at 5.4 s; the paper flaps softly onto stone with a light TAP at 5.8 s; a wide airport hall ambience fades in: soft reverb, distant footsteps on terrazzo, a faint rolling suitcase, a far-away announcement chime without words, at -24 dB.
+
+BEAT 6 · 6.5-8.0 s (VIDEO 1, 6.5-8 s) · MARTA
+Action: MARTA (IMAGE 3) sits down in the chair and leans towards the camera, from 70 cm to 45 cm, smiling warmly at the lens, without speaking; at 7.2 s her right hand enters from the left of the frame and her thumb and index finger reach to the edge just below the lens.
+Camera: tilts up from +5 to +15 degrees to keep her eyes in the upper third of the frame.
+Focus: rack focus to her eyes, 45 cm.
+SFX: fabric rustle of her uniform sleeve at 6.8 s; soft creak of the office chair at 6.6 s; at 7.5 s fingertips touch paper with a close, soft crinkle, and the sound lifts slightly as the camera is picked up.
+
+NO dialogue, NO voices, NO music: sound effects and ambience only.
+LOOK: photorealistic, premium Netflix original series, cinematic colour grade, natural skin tones, soft highlight roll-off, deep detailed shadows, fine 35 mm film grain. No CGI look, no plastic skin, no text artifacts.
