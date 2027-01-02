@@ -162,7 +162,8 @@ ${ppl.map(([f,n],i)=>{const x=150+i*330,rot=[-4,3,-2,4][i];return `<div class="p
 <div class="abs k" style="right:120px;bottom:50px;color:${CR}">04 · OS ORADORES EM RECORTE</div>`,Ccss,Cbg)};
 
 // ---------- render ----------
-(async()=>{const {chromium}=require('playwright');const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:H}});
+module.exports={base,q,penG,pen,cities,P0,Acss,Abg,symD,symC,sv,QR,noise,W,H,N,L,CR,B3,SKY};
+if(require.main===module)(async()=>{const {chromium}=require('playwright');const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:H}});
 const out={A:[A1,A2,A3,A4],B:[B1,B2,B3f,B4],C:[C1,C2,C3,C4]};
 for(const [k,fs_] of Object.entries(out)){for(let i=0;i<4;i++){const f=path.join(__dirname,`${k}${i+1}.html`);fs.writeFileSync(f,fs_[i]());await p.goto('file://'+f);await p.waitForTimeout(500);await p.screenshot({path:path.join(__dirname,`${k}${i+1}.png`)});}}
 await b.close();console.log('ok')})();
