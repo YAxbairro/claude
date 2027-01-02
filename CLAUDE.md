@@ -30,7 +30,7 @@
 
 ## Google Drive (entregas)
 - Pasta do cliente: https://drive.google.com/drive/folders/1zAjYw2jPYzosC5Ie7o8lqaem_dbUn2mq
-  - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6, `04 Convidados/<nome>/` com os posts de cada convidado (Alzira Pinto, Ana Mileida Leal, Dilma Vieira, Ariana Fernandes Tavares, Painel I (carrossel), Painel II), `05 Local (carrossel)/` 1–3, `06 Local (panorâmica)/` 1–3 + completo) · `03 Inscrição (QR)/` (QR + link; QR novo com o símbolo aprovado: post, story, só QR) · `04 Propostas de parceria/` (PDFs das propostas a patrocinadores).
+  - `01 Logo/` (Símbolo, Logo horizontal, Logo vertical, todas-as-versoes.png) · `02 Instagram/` (01 lançamento, 02 o que é, `03 Carrossel/` 1–6, `04 Convidados/<nome>/` com os posts de cada convidado (Alzira Pinto, Ana Mileida Leal, Dilma Vieira, Ariana Fernandes Tavares, Painel I (carrossel), Painel II), `05 Local (carrossel)/` 1–3, `06 Local (panorâmica)/` 1–3 + completo, `07 Vídeo (motion)/` motion vertical da linha contínua, 720p por causa do limite de ~7 MB do conector; o 1080p fica em `design/motion/linha/`) · `03 Inscrição (QR)/` (QR + link; QR novo com o símbolo aprovado: post, story, só QR) · `04 Propostas de parceria/` (PDFs das propostas a patrocinadores).
 - Cada peça nova aprovada: subir para a subpasta certa.
 
 ## Confirmação de inscrições (processo combinado)
