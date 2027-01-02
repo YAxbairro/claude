@@ -8,6 +8,7 @@ const arc=(x0,y0,x1,y1,c,o,h=260)=>`<path d="M${x0},${y0} Q${(x0+x1)/2},${Math.m
 const P=[
  {id:'pro-capital',logo:'pc-branco.svg',lw:520,foto:'jose-varela-busto-recorte.png',fs:0.354,fx:920,fy:20,papel:'ORADOR',nome:'JOSÉ VARELA',cargo:'Analista Financeiro',inst:'Pró-Capital · Sociedade de Capital de Risco'},
  {id:'pro-garante',logo:'pg-branco.svg',lw:640,papel:'ORADORA',nome:'ANTÓNIA CARDOSO',cargo:'Presidente do Conselho de Administração',inst:'Pró-Garante · Sociedade de Garantia Mútua'},
+ {id:'moderacao-monica',logoHtml:`<div style="position:absolute;left:60px;top:50%;transform:translateY(-50%)"><div style="font:800 20px Inter;letter-spacing:6px;color:${L}">PAINEL II</div><div style="font:400 76px/0.95 Anton;color:${CR};margin-top:12px">MODERAÇÃO</div><div style="font:600 24px/1.35 Inter;color:${SKY};margin-top:14px">Conduz a conversa<br>com as instituições</div></div>`,fotoCss:'width:560px;left:441px;top:-70px',foto:'monica-tavares-norm.png',papel:'MODERADORA',nome:'MÓNICA TAVARES',cargo:'Formadora e consultora em imagem profissional',inst:'Mestre em Gestão Empresarial · ISCAC Coimbra'},
  {id:'pro-empresa',logo:'pe-branco.png',lw:700,papel:'ORADORA',nome:'INDIRA ALMEIDA',cargo:'Diretora de Gestão de Programas',inst:'Pró-Empresa · Instituto de Apoio e Promoção Empresarial'},
 ];
 const html=p=>`<html><head><meta charset="utf-8"><style>${ANTON}*{margin:0;box-sizing:border-box}
@@ -34,7 +35,7 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:In
 <div class="a top">${LG('logo-aviao-horizontal-sobre-escuro.svg')}<b>PAINEL II<i>Do projeto ao investimento</i></b></div>
 <div class="a card">
 <div class="a hd"><span>CARTÃO DE EMBARQUE · PAINEL II</span><span>CD 2027</span></div>
-<div class="a lp"><svg class="a" style="left:0;top:0" width="1000" height="${p.foto?400:300}">${arc(-20,280,420,70,SKY,.45,200)}${p.foto?'':arc(560,300,1010,90,L,.55,160)}</svg>${p.foto?`<img src="${IMG(p.logo)}" style="position:absolute;left:60px;top:50%;transform:translateY(-50%);width:${Math.min(p.lw,380)}px"><img src="${IMG(p.foto)}" style="position:absolute;max-height:none;width:${1684*p.fs}px;left:${740-p.fx*p.fs}px;top:${34-p.fy*p.fs}px">`:`<img src="${IMG(p.logo)}">`}</div>
+<div class="a lp"><svg class="a" style="left:0;top:0" width="1000" height="${p.foto?400:300}">${arc(-20,280,420,70,SKY,.45,200)}${p.foto?'':arc(560,300,1010,90,L,.55,160)}</svg>${p.foto?`${p.logoHtml||`<img src="${IMG(p.logo)}" style="position:absolute;left:60px;top:50%;transform:translateY(-50%);width:${Math.min(p.lw,380)}px">`}<img src="${IMG(p.foto)}" style="position:absolute;max-height:none;${p.fotoCss||`width:${1684*p.fs}px;left:${740-p.fx*p.fs}px;top:${34-p.fy*p.fs}px`}">`:`<img src="${IMG(p.logo)}">`}</div>
 <div class="a tag"><span class="t1">${p.papel}</span><span class="t2">PAINEL II</span></div>
 <div class="a nm" id="nm">${p.nome}</div>
 <div class="a cg"><b>${p.cargo}</b><span>${p.inst}</span></div>
