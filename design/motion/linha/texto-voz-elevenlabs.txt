@@ -1,0 +1,11 @@
+Tudo começa num ponto. <break time="0.6s" />
+De Boston a Lisboa. De Paris a Roterdão. De São Tomé ao resto do mundo. <break time="0.4s" />
+Onde quer que estejas, levas Cabo Verde contigo. <break time="0.6s" />
+E todos os caminhos voltam a casa. <break time="0.8s" />
+Conecta Diáspora 2027. <break time="0.8s" />
+Segunda-feira, quatro de janeiro, das catorze às dezoito horas. <break time="0.4s" />
+Na Câmara Municipal da Praia, no Salão do Munícipe. <break time="0.6s" />
+Dois painéis. <break time="0.3s" /> Da ideia à conquista, com quem já fez o caminho. <break time="0.4s" />
+E do projeto ao investimento, com as instituições que o tornam possível. <break time="0.6s" />
+A inscrição é gratuita. <break time="0.3s" /> Garante o teu lugar. <break time="0.5s" />
+Embarca connosco.
