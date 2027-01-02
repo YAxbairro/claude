@@ -15,7 +15,7 @@ const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 let bars='';{let x=0;const ws=[3,1,2,1,4,1,1,3,2,1,1,2,3,1,2,4,1,1,2,1,3,1,2,2,1,4,1,2,1,3,1,1,2];for(const [i,w] of ws.entries()){if(i%2==0)bars+=`<rect x="${x}" y="0" width="${w*3}" height="200" fill="${N}"/>`;x+=w*3+3}}
 const W=1240,H=1748,PERF=1300;
 // papéis: cor do talão
-const COR={ORADOR:[L,N],ORADORA:[L,N],MODERADORA:[SKY,N],'ORADOR(A)':[L,N],PARTICIPANTE:[N,CR],ORGANIZAÇÃO:[B3,CR]};
+const COR={ORADOR:[L,N],ORADORA:[L,N],MODERADORA:[SKY,N],'ORADOR(A)':[L,N],PARTICIPANTE:[N,CR],ORGANIZAÇÃO:[B3,CR],'MESTRE DE CERIMÓNIAS':[SKY,N]};
 const css=`${ANTON}*{margin:0;padding:0;box-sizing:border-box}
 body{width:${W}px;height:${H}px;overflow:hidden;font-family:Inter;position:relative;background:${CR}}
 .hd{position:absolute;left:0;right:0;top:0;height:360px;background:radial-gradient(900px 500px at 80% 0%,#0A3A9E,${N} 60%,${DK});overflow:hidden}
@@ -49,7 +49,7 @@ function frente(o){ // o: {nome, papel, sub, cargo, foto, ini, num, tipo:'orador
  let body='';
  if(o.tipo==='orador'){
   const ph=o.foto?`<img src="${o.foto}" style="${o.fotoCss||''}">`:`<div class="ini">${esc(o.ini||'')}</div>`;
-  body=`<div class="ph" style="border-color:${bg===CR?L:bg}">${ph}</div>
+  body=`<div class="ph" style="border-color:${L}">${ph}</div>
   <div class="nm" data-fit="1080" data-lines="1" data-fs="104" style="margin-top:34px;max-width:1080px;white-space:nowrap">${esc(o.nome)}</div>
   <div class="cg">${esc(o.cargo||'')}</div>`;
  }else if(o.tipo==='branco'){
@@ -68,7 +68,7 @@ function frente(o){ // o: {nome, papel, sub, cargo, foto, ini, num, tipo:'orador
  <div class="rt"><b>DIÁSPORA</b><i></i>${simb}<i></i><b>PRAIA</b></div>
  <div class="fs"><div><small style="font-size:20px">DATA</small><b>04 JAN 2027</b></div><div><small style="font-size:20px">HORA</small><b>14H00</b></div><div><small style="font-size:20px">PORTA</small><b>SALÃO DO MUNÍCIPE</b></div></div>
  <div class="nt" style="left:-34px"></div><div class="nt" style="right:-34px"></div><div class="perf"></div>
- <div class="st" style="background:${bg};color:${fg}"><div><h2>${esc(o.papel)}</h2><p>${o.sub||''}</p></div>
+ <div class="st" style="background:${bg};color:${fg}"><div><h2 data-fit="800" data-fs="120" style="white-space:nowrap">${esc(o.papel)}</h2><p>${o.sub||''}</p></div>
   <div class="rgt">${o.num?`<div class="num" style="color:${o.tipo==='part'?L:fg}">Nº ${String(o.num).padStart(3,'0')}</div>`:''}<svg width="170" height="${o.num?110:190}" viewBox="0 0 180 200" preserveAspectRatio="none" style="margin-top:14px">${bars.replace(new RegExp(N,'g'),fg)}</svg></div></div>
  ${fit}</body></html>`;
 }
@@ -95,6 +95,7 @@ const ORADORES=[
  {nome:'ANTÓNIO DE PINA',papel:'ORADOR',sub:'PAINEL I<br>DA IDEIA À CONQUISTA',cargo:'Fundador da Cabo Verde Basketball League',foto:img(P1+'antonio.png')},
  {nome:'ANA MILEIDA LEAL',papel:'MODERADORA',sub:'PAINEL I<br>DA IDEIA À CONQUISTA',cargo:'Relações públicas · liderança juvenil',foto:img(P1+'ana.png')},
  {nome:'JOSÉ VARELA',papel:'ORADOR',sub:'PAINEL II<br>DO PROJETO AO INVESTIMENTO',cargo:'Analista Financeiro · Pró-Capital',foto:img('../painel2/img/jose-varela-busto-recorte.png'),fotoCss:'width:150%;left:-38%;top:-2%'},
+ {nome:'LARISSA MOREIRA',papel:'MESTRE DE CERIMÓNIAS',sub:'CONECTA DIÁSPORA 2027',cargo:'Comunicação · liderança juvenil',foto:img(P1+'larissa.png'),fotoCss:'width:150%;left:-25%;top:-14%'},
  {nome:'INDIRA ALMEIDA',papel:'ORADORA',sub:'PAINEL II<br>DO PROJETO AO INVESTIMENTO',cargo:'Diretora de Gestão de Programas · Pró-Empresa',ini:'IA'},
 ].map(o=>({...o,tipo:'orador'}));
 const BRANCOS=[{papel:'ORADOR(A)',sub:'CONFERÊNCIA INAUGURAL<br>PRAIA EMPREENDE',tipo:'branco',f:'orador-branco-conferencia'},{papel:'ORADOR(A)',sub:'PAINEL II<br>DO PROJETO AO INVESTIMENTO',tipo:'branco',f:'orador-branco-painel2'},
