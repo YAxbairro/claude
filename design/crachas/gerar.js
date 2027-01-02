@@ -95,6 +95,7 @@ const ORADORES=[
  {nome:'ANTÓNIO DE PINA',papel:'ORADOR',sub:'PAINEL I<br>DA IDEIA À CONQUISTA',cargo:'Fundador da Cabo Verde Basketball League',foto:img(P1+'antonio.png')},
  {nome:'ANA MILEIDA LEAL',papel:'MODERADORA',sub:'PAINEL I<br>DA IDEIA À CONQUISTA',cargo:'Relações públicas · liderança juvenil',foto:img(P1+'ana.png')},
  {nome:'JOSÉ VARELA',papel:'ORADOR',sub:'PAINEL II<br>DO PROJETO AO INVESTIMENTO',cargo:'Analista Financeiro · Pró-Capital',foto:img('../painel2/img/jose-varela-busto-recorte.png'),fotoCss:'width:150%;left:-38%;top:-2%'},
+ {nome:'MÓNICA TAVARES',papel:'MODERADORA',sub:'PAINEL II<br>DO PROJETO AO INVESTIMENTO',cargo:'Formadora e consultora em imagem profissional',foto:img(P1+'monica.png')},
  {nome:'LARISSA MOREIRA',papel:'MESTRE DE CERIMÓNIAS',sub:'CONECTA DIÁSPORA 2027',cargo:'Comunicação · liderança juvenil',foto:img(P1+'larissa.png'),fotoCss:'width:150%;left:-25%;top:-14%'},
  {nome:'INDIRA ALMEIDA',papel:'ORADORA',sub:'PAINEL II<br>DO PROJETO AO INVESTIMENTO',cargo:'Diretora de Gestão de Programas · Pró-Empresa',ini:'IA'},
 ].map(o=>({...o,tipo:'orador'}));
